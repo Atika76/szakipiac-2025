@@ -1,0 +1,4 @@
+# Publish only the already verified public build, using the existing hosting link.
+[build]
+command = "node scripts/build-360.cjs"
+publish = "dist"
