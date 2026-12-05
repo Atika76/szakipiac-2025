@@ -6,5 +6,9 @@
   "supabase/functions/360-notifications/index.ts": {
     "sha256_lf": "fb273c29936ba81f95df6f69dcecc95880106e31a52ca5e41c1b86e5d9ea7fab",
     "reason": "User-approved sender display name and configured Reply-To, with browser CORS compatibility"
+  },
+  "supabase/functions/generate-ad/index.ts": {
+    "sha256_lf": "9476d26ad14ecdf5e9309b34d5837b1cdc3d08da74cffe1eaba8bdff45d3eeb7",
+    "reason": "User-requested AI writer restoration: explicit Groq selection, existing user quotas, bounded structured output and safe provider errors; no calculation engine changed"
   }
 }
