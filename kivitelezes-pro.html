@@ -52,7 +52,7 @@
   <meta property="og:url" content="https://szakipiac-2025.hu/kivitelezes-pro.html" />
   <meta name="twitter:title" content="KivitelezésPRO – építőipari projekttervező | SzakiPiac" />
   <meta name="twitter:description" content="Tervezd meg a kivitelezést szakágakkal, munkafázisokkal, ellenőrzőlistákkal és költségekkel. Alvállalkozók, projektmentés és PDF-összefoglaló egy helyen." />
-<link rel="stylesheet" href="/360/app.css"><script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<link rel="stylesheet" href="/360/app.css"><script defer src="/360/config.js"></script><script defer src="/360/pricing.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
 
 <body class="sp-shell-page bg-slate-100 text-slate-900"><div id="sp-site-header" data-active=""></div><script>window.SP360_SHELL.mount();</script>
   <div id="toast" class="fixed top-5 right-5 z-[200] translate-x-[120%] transition-transform duration-300 text-white py-3 px-5 rounded-xl shadow-xl no-print"></div>
@@ -1185,7 +1185,7 @@ async function applyUsageGate() {
   }
   if (plan !== "admin" && typeof supa.rpc === "function") {
     const effective = await supa.rpc("sp360_access", {p_app:"kivitelezes"});
-    if (!effective.error && effective.data) plan = effective.data.individual ? "pro" : effective.data.plan;
+    if (!effective.error && effective.data) plan = effective.data.pro ? "pro" : "free";
   }
   if (!["pro", "bundle", "admin"].includes(plan)) {
     gate?.classList.remove("hidden");

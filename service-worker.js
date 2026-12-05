@@ -1,10 +1,10 @@
-const CACHE_NAME = 'sp360:root:20261204-1';
+const CACHE_NAME = 'sp360:root:20261205-pricing-1';
 
 const APP_SHELL_URLS = [
   "/rolunk.html", "/En/about.html", "/360/about.js", "/360/icons/piacter.svg", "/360/icons/munkafigyelo.svg",
   "/360/icons/gipszkarton.svg", "/360/icons/burkolat.svg", "/360/icons/energia.svg", "/360/icons/tudastar.svg", "/360/icons/napi-asszisztens.svg", "/360/icons/ajanlat.svg", "/360/icons/kivitelezes.svg", "/360/icons/eszkozok.svg", "/360/icons/haz3d.svg", "/360/icons/naplo.svg",
   "/360/shell.js", "/360/shell.css", "/szakipiac-logo-promo.png",
-  "/360/checkout.js",
+  "/360/checkout.js", "/360/pricing.js", "/360/premium-planner.js",
   '/',
   '/index.html',
   '/alkalmazasok.html',

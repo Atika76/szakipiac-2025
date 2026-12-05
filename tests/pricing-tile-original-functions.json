@@ -1,0 +1,20 @@
+{
+  "validateCalculationInputs": "ce04b25ac4b7383da0e685174ff56c6e32ca92a4cd9a90495b0535c67a50e108",
+  "createPieces": "1068fdb4311719c0cc1650419ea950db7255822e32c6f9c49ca9e810ff1589d4",
+  "createHalfBondPieces": "3c680bb31c39de738a5911ec423cdd0302fca65af3934c28548db7e449b9b53a",
+  "clonePieces": "3e43ac3c028bb127cceb0c2824ff33c20c588fcbeccc1946e22e79e6fb05e1d8",
+  "buildRowModel": "280a8bd7a83fe2d7b8122f5cbbb3e5255dcdb66d9d3ffa67b8d4abb25a07c8aa",
+  "aggregatePiecesFromRows": "0a7271bfbace1e70b4ea13c11d27ebed5743a234a72d46da983722122a622ba7",
+  "calculateSkirting": "23f94b840005290f744489225026c50e76a3374af31bf915af76445431bb8420",
+  "calculateBoxes": "f5eea285d2cf21827233560a9f2cb5bdd3ada0376380a9c61e1b4e4e67c13b65",
+  "estimateYieldFromFullTile": "916a06947e0bf96fe5d725c811748e465eda1fbb48a869e7720b5ea09dc9a336",
+  "calculateClipAndWedge": "248bd90623b6975f826c09c771b42f27f27cc1de588f8fbe395c6566b05cea26",
+  "calculate": "a976f83915ad96dba1b4d351856ccb666946fe655fce80914707b2e9a4249d98",
+  "validateQuickInputs": "8c813a1d71f01c10b0e3a27eb5abd538491ed4eb3275d1592b847e76d9b928f4",
+  "quickCalculate": "9a504307e067ceaf94cf4ba4b82d6fa359b605f1c1f1f85831b2045433fca076",
+  "getSurfaceTotals": "c3724b2b327b99ce0533ce79c191b6e78d2460e6b01291b11393b502884762ad",
+  "getMaterialGroups": "2946bfcc3a30cf77795c30f8c38723f7e3eab57662d9c9c89d67d03228caf6fc",
+  "sanitizeSurface": "0a8a761721f8f07d83f282506a037bbf9d2d2b77326693f429d3b031296457fe",
+  "sanitizeProject": "d891778802ae6561c39b3ee089f60638995ba5cc4e37223e5ce51554ddf856ac",
+  "renderOptimizationOriginal": "d46f65519aa42f99f140ba6383e4f2345e99611c89188424bd098368dd7b156f"
+}

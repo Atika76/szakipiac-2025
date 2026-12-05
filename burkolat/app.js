@@ -464,6 +464,11 @@ function estimateYieldFromFullTile(piece, tileLength, tileWidth) {
 }
 
 function renderOptimization(rows, tileLength, tileWidth, minCut, pattern, lengthLayout, widthLayout) {
+  if(window.SP360_PREMIUM)window.SP360_PREMIUM.tileOptimization({rows,tileLength,tileWidth,minCut,pattern,lengthLayout,widthLayout});
+  else $("optimizationResults").textContent="A PRO szabásjavaslathoz internetkapcsolat és aktív hozzáférés szükséges.";
+}
+
+function renderOptimizationOriginal(rows, tileLength, tileWidth, minCut, pattern, lengthLayout, widthLayout) {
   const pieces = aggregatePiecesFromRows(rows, tileLength, tileWidth);
   const cutPieces = pieces.filter((piece) => !piece.isFull);
   const reusablePieces = cutPieces.filter((piece) => piece.length >= minCut && piece.width >= minCut);
@@ -801,12 +806,14 @@ function quickToMain() {
   }
 }
 
-function addCurrentSurface() {
+async function addCurrentSurface() {
   if (!calculate() || !lastCalculation) {
     showFeedback("A felület nem adható hozzá, amíg hibás adat van.", "error");
     return false;
   }
-  surfaceList.push({ id: Date.now(), ...lastCalculation });
+  const candidate={id:Date.now(),...JSON.parse(JSON.stringify(lastCalculation))},before=JSON.stringify(surfaceList);
+  try{await window.SP360_PREMIUM.calculate('tile-summary',{surfaces:[...surfaceList,candidate]});if(JSON.stringify(surfaceList)!==before)throw Error('Közben megváltozott a felületlista. Ismételd meg a hozzáadást.')}catch(e){showFeedback(e.message,'error');return false}
+  surfaceList.push(candidate);
   saveJson(SURFACE_KEY, surfaceList);
   renderSurfaceSummary();
   showFeedback(`„${lastCalculation.name}” hozzáadva az összesítőhöz.`);

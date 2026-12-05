@@ -51,3 +51,8 @@ entrypoint = "./functions/sp360-notifications/index.ts"
 enabled = true
 verify_jwt = true
 entrypoint = "./functions/sp360-dispatch/index.ts"
+
+[functions.premium-planner]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/premium-planner/index.ts"

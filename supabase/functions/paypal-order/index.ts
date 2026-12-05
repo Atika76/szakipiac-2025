@@ -66,7 +66,14 @@ serve(async req => {
         const found=await admin.from('sp360_products').select('*').eq('code',productCode).eq('approved',true).eq('active',true).maybeSingle();
         if(found.error)return json({ok:false,error:'A szerveroldali termékkatalógus nem érhető el.'},503);
         product=found.data;
+        if(product){
+          // Older installed clients also receive today's server-calculated sale price.
+          const price=await admin.rpc('sp360_product_price',{p:product});
+          if(price.error)return json({ok:false,error:'A termék aktuális ára nem ellenőrizhető.'},503);
+          product={...product,list_amount:product.amount,amount:Number(price.data)};
+        }
       }
+      if(product&&(product.code==='plan_360_30d'||Number(product.amount)<=0))return json({ok:false,error:'Ez a termék nem vásárolható meg.'},409);
       if(!product)return json({ok:false,error:'Ismeretlen fizetési termék.'},400);
 
       const orderResponse = await fetch(`${apiBase}/v2/checkout/orders`, {

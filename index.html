@@ -165,7 +165,7 @@
   <link rel="alternate" hreflang="hu" href="https://szakipiac-2025.hu/" />
   <link rel="alternate" hreflang="en" href="https://szakipiac-2025.hu/en/" />
   <link rel="alternate" hreflang="x-default" href="https://szakipiac-2025.hu/" />
-<link rel="stylesheet" href="/360/app.css"><script defer src="/360/job-preferences-link.js"></script><script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<link rel="stylesheet" href="/360/app.css"><script defer src="/360/job-preferences-link.js"></script><script defer src="/360/config.js"></script><script defer src="/360/pricing.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
 
 <body class="sp-shell-page bg-gray-50 text-gray-800"><div id="sp-site-header" data-active="home" data-legacy="true"></div><script>window.SP360_SHELL.mount();</script>
 
@@ -1413,8 +1413,8 @@
                 <label class="font-bold mb-2 block">Csomag:</label>
                 <select id="csomag" aria-label="Hirdetési csomag kiválasztása" class="w-full border p-2 rounded mb-2" onchange="updatePackageInfo()" ${disabledAttr}>
                   <option value="alap">Alap (Ingyen, 2 kép)</option>
-                  <option value="premium">Prémium (990 Ft, 4 kép)</option>
-                  <option value="extra">Extra (1990 Ft, 8 kép)</option>
+                  <option value="premium" data-product-option="ad_premium" data-images="4">Prémium – ár betöltése…</option>
+                  <option value="extra" data-product-option="ad_extra" data-images="8">Extra – ár betöltése…</option>
                 </select>
                 <p id="package-info" class="text-sm text-gray-600"></p>
 
@@ -1500,7 +1500,7 @@
         }
       };
 
-      window.updatePackageInfo = () => {
+      window.updatePackageInfo = async () => {
         const val = document.getElementById("csomag").value;
         const vWrap = document.getElementById("video-wrapper");
         const info = document.getElementById("package-info");
@@ -1508,11 +1508,17 @@
         const sub = document.getElementById("submit-area");
         const pp = document.getElementById("paypal-container");
 
-        let m = 2, p = 0;
+        let m = 2, p = 0, productDays = packageDays(val);
+        window.SP360_PRICING?.refresh(document.getElementById('csomag'));
+        if(['premium','extra'].includes(val)&&!isAdminUploader&&!isPackageCoveredByGrant(val)){
+          if(pp){pp.style.display='none';pp.innerHTML='';}if(sub)sub.style.display='none';
+          try{const product=(await window.SP360_PRICING.load()).find(p=>p.code==='ad_'+val);if(!product?.active)throw Error('A kiválasztott hirdetési csomag most nem vásárolható.');p=Number(product.charge_amount);productDays=Number(product.days)}catch(e){showToast(e.message,'error');return}
+          if(document.getElementById('csomag').value!==val)return;
+        }
         vWrap.style.display = "none";
 
-        if (val === 'premium') { m = 4; p = 990; info.innerText = "4 kép, Videó, 14 nap"; vWrap.style.display = "block"; }
-        else if (val === 'extra') { m = 8; p = 1990; info.innerText = "8 kép, Videó, Kiemelt, 30 nap"; vWrap.style.display = "block"; }
+        if (val === 'premium') { m = 4; info.innerText = `4 kép, Videó, ${productDays} nap`; vWrap.style.display = "block"; }
+        else if (val === 'extra') { m = 8; info.innerText = `8 kép, Videó, Kiemelt, ${productDays} nap`; vWrap.style.display = "block"; }
         else { info.innerText = "2 kép, 7 nap (Videó nem elérhető)"; const v = document.getElementById("video"); if (v) v.value = ""; }
 
         if (isPackageCoveredByGrant(val)) {
@@ -1648,7 +1654,8 @@
         }
 
         const csomag = document.getElementById("csomag").value;
-        const days = packageDays(csomag);
+        const pricedProduct=['premium','extra'].includes(csomag)?(await window.SP360_PRICING.load()).find(p=>p.code==='ad_'+csomag):null;
+        const days = pricedProduct?Number(pricedProduct.days):packageDays(csomag);
         const lejarat = new Date();
         lejarat.setDate(lejarat.getDate() + days);
 

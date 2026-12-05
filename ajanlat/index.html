@@ -121,7 +121,7 @@
   <meta name="twitter:description" content="Tételes építőipari árajánlat anyag- és munkadíjjal, mennyiségekkel, rezsiórával és áfával. Saját adatok megadása, mentés és PDF a PRO+ kalkulátorban." />
   <meta name="twitter:image" content="https://szakipiac-2025.hu/og-szakipiac-2025.jpg" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-<link rel="stylesheet" href="/360/app.css"><link rel="manifest" href="/ajanlat/sp360.webmanifest"><link rel="stylesheet" href="/360/app.css"><script defer src="/360/install.js" data-scope="/ajanlat/" data-worker="/ajanlat/service-worker.js"></script><script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<link rel="stylesheet" href="/360/app.css"><link rel="manifest" href="/ajanlat/sp360.webmanifest"><link rel="stylesheet" href="/360/app.css"><script defer src="/360/install.js" data-scope="/ajanlat/" data-worker="/ajanlat/service-worker.js"></script><script defer src="/360/config.js"></script><script defer src="/360/pricing.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
 
 <body class="sp-shell-page bg-gray-50 text-gray-800"><div id="sp-site-header" data-active="apps"></div><script>window.SP360_SHELL.mount();</script>
 
@@ -1122,7 +1122,7 @@ async function applyUsageGate(session) {
   }
   if (plan !== "admin" && typeof supa.rpc === "function") {
     const effective = await supa.rpc("sp360_access", {p_app:"ajanlat"});
-    if (!effective.error && effective.data) plan = effective.data.individual ? "pro" : effective.data.plan;
+    if (!effective.error && effective.data) plan = effective.data.pro ? "pro" : "free";
   }
   const canSaveAndPdf = ["basic", "pro", "bundle", "admin"].includes(plan);
   gate?.classList.toggle("hidden", canSaveAndPdf);

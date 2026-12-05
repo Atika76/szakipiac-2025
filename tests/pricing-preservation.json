@@ -1,0 +1,42 @@
+{
+  "360/admin.js": {
+    "sha256_lf": "f4dabfb59f4dff1f1000efb1a54a841dba7f63dce0751e0129222cb507dd1063",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "360/drywall-account.js": {
+    "sha256_lf": "75d6fc5f11ebbb6cb8ac1503309210b8fa7804ec299073f82ea5450b3e4f075f",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "360/purchases.js": {
+    "sha256_lf": "f3b2ab6957fb0dd39d6c6c41a5c789157019c40b5f0891c7192798d859a675b4",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "burkolat/app.js": {
+    "sha256_lf": "333ae47801ca8c359e101d1001023b61019efc50ed8ce791ff144ef64bc7f2c5",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "gipszkarton/project.js": {
+    "sha256_lf": "5f5c774dd7114601cb96605770dace3356fc0d7660e617e8f08f6e69103b322c",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "supabase/config.toml": {
+    "sha256_lf": "c894999ec692064406bf6d3d1d25cd25c4856fbc18728c100e762b8776f54be1",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "supabase/functions/paypal-order/index.ts": {
+    "sha256_lf": "e918ebca8551fb96cfc4806c5c353c2820241a3ce70aed4db50d9e7012efb3f0",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "szakipiac-360-tools.js": {
+    "sha256_lf": "c274fbec73bd3714b7ee1352289808065da7b6f753dd60aab728bcac1e73065e",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "360/project-cloud.js": {
+    "sha256_lf": "bf9ce48369a1618d415827c86acd81ed640544d99c4b65530707314bb7e5cfb1",
+    "reason": "Bevezeto arak, kozponti jogosultsagok es szerveroldali PRO szamitas; a szamitomotorok megorzesevel."
+  },
+  "service-worker.js": {
+    "sha256_lf": "6929d85f1aacc98a36d7b32789f57db677286cd6cbf69b43c366eb3c0ed3531a",
+    "reason": "A kozponti alkalmazas uj arazasi moduljanak offline assetlistaja es sajat gyorsitotar-verzioja; mas alkalmazas cache-e nem torlodik."
+  }
+}
