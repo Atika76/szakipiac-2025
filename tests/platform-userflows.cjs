@@ -17,7 +17,7 @@ const out=path.resolve(process.env.SP360_TEST_OUTPUT||path.join(root,'tests/loca
   else if(u.pathname==='/auth/v1/user'){if(!user)throw Error('not_authenticated');data=user}
   else if(u.pathname==='/auth/v1/logout'){data={}}
   else if(u.pathname==='/functions/v1/admin-users'){if(user?.id!==A){status=403;data={error:'forbidden'}}else data={users:users.map(u=>({user_id:u.id,email:u.email}))}}
-  else if(u.pathname==='/functions/v1/360-dispatch'){data={ok:true,delivery_enabled:false}}
+  else if(u.pathname==='/functions/v1/sp360-dispatch'){data={ok:true,delivery_enabled:false}}
   else if(u.pathname==='/functions/v1/paypal-order'){data={configured:false}}
   else if(u.pathname.startsWith('/rest/v1/rpc/')){const name=u.pathname.split('/').pop();if(!/^sp360_/.test(name))throw Error('unsupported_test_rpc');const keys=Object.keys(body||{});const sql='select public.'+id(name)+'('+keys.map((k,i)=>id(k)+'=>$'+(i+1)).join(',')+') result';data=(await queue(()=>run(db,user?.id,user?'authenticated':'anon',sql,keys.map(k=>body[k]))))[0].result}
   else if(u.pathname==='/rest/v1/epitoipari_arak'){data=[]}

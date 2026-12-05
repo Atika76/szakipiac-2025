@@ -141,7 +141,7 @@ serve(async req => {
       const {data: activation,error: activationError}=await admin.rpc("sp360_finalize_payment",{p_order:orderId,p_user:userData.user.id,p_capture:capture});
       if(activationError) return json({ok:false,paid_pending_activation:true,error:"A fizetés aktiválása nem fejeződött be. Az ellenőrzés biztonságosan újrapróbálható."},503);
       // Durable outbox was committed with activation; a dispatch failure cannot revoke it.
-      const dispatch=fetch(supabaseUrl+"/functions/v1/360-notifications",{method:"POST",headers:{Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},body:"{}"}).catch(()=>undefined);
+      const dispatch=fetch(supabaseUrl+"/functions/v1/sp360-notifications",{method:"POST",headers:{Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},body:"{}"}).catch(()=>undefined);
       (globalThis as any).EdgeRuntime?.waitUntil(dispatch);
       return json({ok:true,...activation});
     }

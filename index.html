@@ -2080,7 +2080,7 @@
       if(!confirm("Hozzáférés módosításának előnézete:\n"+JSON.stringify(preview.data,null,2)+"\nA többi aktív alkalmazás- és vásárlási jog megmarad. Folytatod?"))return;
       const applied=await supaClient.rpc("sp360_admin_apply",{p_id:preview.data.command_id});
       if(applied.error)return showToast(applied.error.message,"error");
-      supaClient.functions.invoke("360-dispatch",{body:{}}).catch(()=>{});
+      supaClient.functions.invoke("sp360-dispatch",{body:{}}).catch(()=>{});
       showToast("A hozzáférés módosítását elmentettük és naplóztuk.","success");await showAdminPage();
     };
 

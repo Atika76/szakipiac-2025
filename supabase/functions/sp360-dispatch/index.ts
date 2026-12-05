@@ -6,6 +6,6 @@ serve(async req=>{if(req.method==='OPTIONS')return new Response('ok',{headers});
  const client=createClient(url,anon,{global:{headers:{Authorization:req.headers.get('Authorization')||''}}});const {data,error}=await client.auth.getUser();
  const role=await client.rpc('sp360_admin');
  if(error||!data.user?.id||role.error||role.data!==true)return new Response('{"error":"forbidden"}',{status:403,headers});
- const response=await fetch(url+'/functions/v1/360-notifications',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:'{}'});
+ const response=await fetch(url+'/functions/v1/sp360-notifications',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:'{}'});
  return new Response(await response.text(),{status:response.status,headers});
  }catch{return new Response('{"error":"dispatch_unavailable"}',{status:503,headers})}});

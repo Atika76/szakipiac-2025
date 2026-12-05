@@ -469,7 +469,7 @@ serve(async (req) => {
   }
 
   const logged=await supabase.from("sp360_source_runs").insert(results.map(result=>({source:result.source,result})));
-  const dispatch=fetch(supabaseUrl+"/functions/v1/360-notifications",{method:"POST",headers:{Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},body:"{}"}).catch(()=>undefined);
+  const dispatch=fetch(supabaseUrl+"/functions/v1/sp360-notifications",{method:"POST",headers:{Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},body:"{}"}).catch(()=>undefined);
       (globalThis as any).EdgeRuntime?.waitUntil(dispatch);
   return json({ ok: results.every(result => !result.error), results, audit_saved:!logged.error });
 });
