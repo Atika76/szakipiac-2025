@@ -1,0 +1,1 @@
+(async()=>{document.getElementById('header').innerHTML=SP360.header('apps');document.getElementById('footer').innerHTML=SP360.footer();try{const session=await SP360.session();await SzakiPiac360Tools.render(document.getElementById('tools'),{client:SP360.client,session,showToast:SP360.toast})}catch(e){SP360.notice(document.getElementById('tools'),e.message,true)}})();

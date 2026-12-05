@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d"><title id="t">Szelektív bontás felülről lefelé, megtartott szerkezetek védelmével</title><desc id="d">Bontási folyamat ábrája: előkészítés és leválasztás, tervezett felülről lefelé bontás, megtartott szerkezetek és hulladékválogatás.</desc><rect width="800" height="440" rx="18" fill="#f4f1e9"/><rect x="16" y="16" width="768" height="408" rx="14" fill="none" stroke="#ded8cb" stroke-width="2"/><text x="400" y="42" font-family="Arial,sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#263a34">BONTÁS · ELŐKÉSZÍTÉS ÉS ÜTEMEZÉS</text>
+<rect x="72" y="90" width="190" height="250" rx="7" fill="#fffdf7" stroke="#263a34" stroke-width="3"/>
+<rect x="306" y="90" width="190" height="250" rx="7" fill="#fffdf7" stroke="#263a34" stroke-width="3"/>
+<rect x="540" y="90" width="190" height="250" rx="7" fill="#fffdf7" stroke="#263a34" stroke-width="3"/>
+<text x="167" y="121" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#263a34">1 · ELŐKÉSZÍTÉS</text>
+<text x="401" y="121" font-family="Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" fill="#263a34">2 · SZAKASZOS BONTÁS</text>
+<text x="635" y="121" font-family="Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#263a34">3 · VÁLOGATÁS</text>
+<rect x="112" y="164" width="108" height="145" rx="0" fill="#d7cdb5" stroke="#263a34" stroke-width="3"/>
+<rect x="134" y="191" width="28" height="38" rx="0" fill="#f4f1e9" stroke="#263a34" stroke-width="3"/>
+<rect x="178" y="194" width="25" height="26" rx="0" fill="#7da3a0" stroke="#263a34" stroke-width="3"/>
+<line x1="104" y1="158" x2="228" y2="158" stroke="#5f8c64" stroke-width="5"/>
+<path d="M345 300 L345 270 L375 270 L375 240 L405 240 L405 210 L435 210 L435 180 L465 180 L465 300 Z" fill="#d7cdb5" stroke="#263a34" stroke-width="3"/>
+<path d="M335 165 L455 165" fill="none" stroke="#d98d58" stroke-width="4" marker-end="url(#arrow)"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d98d58"/></marker></defs>
+<rect x="570" y="174" width="42" height="90" rx="0" fill="#c77d4e" stroke="#263a34" stroke-width="3"/>
+<rect x="620" y="174" width="42" height="90" rx="0" fill="#9caea1" stroke="#263a34" stroke-width="3"/>
+<rect x="670" y="174" width="30" height="90" rx="0" fill="#d9c67e" stroke="#263a34" stroke-width="3"/>
+<text x="591" y="286" font-family="Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#263a34">tégla</text>
+<text x="641" y="286" font-family="Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#263a34">fém/fa</text>
+<text x="685" y="286" font-family="Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#263a34">külön</text>
+<text x="167" y="322" font-family="Arial,sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="#263a34">közmű · megtámasztás · védelem</text>
+<text x="401" y="322" font-family="Arial,sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="#263a34">felülről lefelé · ellenőrzés</text>
+<text x="400" y="382" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#263a34">Teherhordó szerkezetet csak jóváhagyott terv szerint bonts.</text><text x="780" y="428" font-family="Arial,sans-serif" font-size="11" font-weight="500" text-anchor="end" fill="#77766f">SZEMLÉLTETŐ ÁBRA · NEM MÉRETARÁNYOS</text></svg>

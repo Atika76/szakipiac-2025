@@ -1,0 +1,13 @@
+KŐMŰVESMESTER – V12 TELJES HÁZÉPÍTÉSI ÚTMUTATÓ
+
+Netlify kézi feltöltés
+1. Csomagold ki a V12-javított ZIP-et.
+2. A ZIP-ben lévő teljes mappa tartalmát töltsd fel a meglévő Netlify webhely Deploys felületére. Az index.html és a book.json közvetlenül a feltöltés gyökerében legyen.
+3. Nyisd meg a weboldalt és frissítsd Ctrl+F5-tel. A láblécben a V12 kiadást kell látnod.
+4. Próbáld ki a keresőt, fejezetnavigációt, ábrákat és a PDF/DOCX letöltéseket.
+5. A végleges ellenőrzésnél próbálj többek között „ytong falazás”, „kerítés alapozás”, „koszorú” és „tető” kifejezéseket.
+
+A webolvasó és a DOCX-forrás közös tananyaga a book.json. A Word-fájl a kiadas-epitese.py segítségével készül. A mostani PDF-et Microsoft Word exportálta a DOCX-ből. A webolvasó statikus; szerveroldali kód nem kell.
+
+Oktatási célú kiadás. Egy konkrét épület kivitelezésénél a jóváhagyott terv, az aktuális követelmények, a kiválasztott termék dokumentációja és az arra jogosult szakember döntése irányadó. Részletek: ELLENORZESI-JELENTES-V12.md.
+

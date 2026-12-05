@@ -1,8 +1,25 @@
-const CACHE_NAME = 'szakipiac-360-proplus-v3-20261023-sourced2';
+const CACHE_NAME = 'sp360:root:20261204-1';
 
 const APP_SHELL_URLS = [
+  "/rolunk.html", "/En/about.html", "/360/about.js", "/360/icons/piacter.svg", "/360/icons/munkafigyelo.svg",
+  "/360/icons/gipszkarton.svg", "/360/icons/burkolat.svg", "/360/icons/energia.svg", "/360/icons/tudastar.svg", "/360/icons/napi-asszisztens.svg", "/360/icons/ajanlat.svg", "/360/icons/kivitelezes.svg", "/360/icons/eszkozok.svg", "/360/icons/haz3d.svg", "/360/icons/naplo.svg",
+  "/360/shell.js", "/360/shell.css", "/szakipiac-logo-promo.png",
+  "/360/checkout.js",
   '/',
   '/index.html',
+  '/alkalmazasok.html',
+  '/360/platform.css',
+  '/360/catalog.json',
+  '/360/config.js',
+  '/360/common.js',
+  '/360/local-mode.js',
+  '/360/hub.js',
+  '/360/vendor/supabase.js',
+  '/360/vendor/tailwind.js',
+  '/360/vendor/html2pdf.js',
+  '/360/job-preferences-link.js',
+  '/munkafigyelo.js',
+  '/munkafigyelo-lezaras-gomb.js',
   '/szakipiac-360-tools.js',
   '/arakalkulator-pro.js',
   '/ajanlat-muhely.js',
@@ -21,7 +38,7 @@ const APP_SHELL_URLS = [
 ];
 
 self.addEventListener('install', event => {
-  self.skipWaiting();
+
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL_URLS).catch(() => undefined))
   );
@@ -31,7 +48,7 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     await self.clients.claim();
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name !== CACHE_NAME).map(name => caches.delete(name)));
+    await Promise.all(names.filter(name => (name.startsWith("sp360:root:") || name.startsWith("szakipiac-360-proplus-")) && name !== CACHE_NAME).map(name => caches.delete(name)));
   })());
 });
 
@@ -69,17 +86,22 @@ self.addEventListener('notificationclick', event => {
   })());
 });
 
+self.addEventListener('message', event => { if(event.data?.type === 'SP360_ACTIVATE') self.skipWaiting(); });
+
 self.addEventListener('fetch', event => {
+  if(event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if(url.origin !== self.location.origin || /^\/(gipszkarton|burkolat|energia|tudastar|ajanlat|kivitelezes|eszkozok|napi-asszisztens)\//.test(url.pathname)) return;
+  if(['/fiokom.html','/admin360.html','/leiratkozas.html'].includes(url.pathname)) return;
   const networkFirst = event.request.mode === 'navigate' ||
     url.pathname.endsWith('/index.html') ||
     url.pathname.endsWith('/munkafigyelo.js') ||
     url.pathname.endsWith('/service-worker.js');
 
   if (networkFirst) {
-    event.respondWith(fetch(event.request).catch(() => caches.match('/index.html')));
+    event.respondWith(fetch(event.request).catch(() => caches.open(CACHE_NAME).then(c => c.match(event.request, {ignoreSearch:true})).then(r => r || new Response('Ez az oldal offline nem érhető el.',{status:503}))));
     return;
   }
 
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
+  event.respondWith(caches.open(CACHE_NAME).then(c => c.match(event.request,{ignoreSearch:true})).then(cached => cached || fetch(event.request)));
 });

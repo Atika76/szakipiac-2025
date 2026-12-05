@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+tests/local-results/
+supabase/.temp/
+__pycache__/
+*.log

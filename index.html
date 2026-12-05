@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <html lang="hu">
-<head>
+<head><script src="/360/shell.js"></script><script src="/360/about.js"></script><script src="/360/checkout.js"></script><script src="/360/local-mode.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Szakemberkereső és építőipari árajánlat-készítő | SzakiPiac</title>
+  <title>SzakiPiac 360 – Szakemberkeresés, tervezés és kivitelezés</title>
 
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/logo.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/360/vendor/tailwind.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Supabase JS (EGYSZER!) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/360/vendor/supabase.js"></script>
 
   <!-- PayPal -->
   <script src="https://www.paypal.com/sdk/js?client-id=AQsaQCLj0og2wsfMoDKAqxJieD2cgXwWq5cssAJCJbO2KoYE8LGHCREyR4vMzMfKZK68qw6EY7IAxMYF&currency=HUF&components=buttons,funding-eligibility&enable-funding=card"></script>
 
   <!-- Image compression -->
   <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="/360/vendor/html2pdf.js" defer></script>
   <script src="./szakipiac-360-tools.js?v=20260726-bundle-6990" defer></script>
 
   <style>
@@ -124,23 +124,23 @@
     }
   </style>
 
-  <meta name="description" content="Szakemberkeresés kőműves, burkoló, festő és villanyszerelő munkákhoz. Hirdetések, tételes árajánlat-készítő és KivitelezésPRO a SzakiPiacon." />
+  <meta name="description" content="Magyar építőipari platform: szakemberkeresés, munkafigyelő, tervezők, árajánlatkészítés, kivitelezési eszközök és ingyenes szakmai tudástár." />
   <meta name="keywords" content="szakember keresés, szakember hirdetés, építőipari hirdetések, kőműves, burkoló, festő, villanyszerelő, vízszerelő, ács, tetőfedő, generálkivitelezés, felújítás, ajánlatkérés" />
   <meta name="author" content="SzakiPiac 360" />
   <meta name="theme-color" content="#16a34a" />
   <link rel="canonical" href="https://szakipiac-2025.hu/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SzakiPiac 360" />
-  <meta property="og:title" content="Szakemberkereső és építőipari árajánlat-készítő | SzakiPiac" />
-  <meta property="og:description" content="Szakemberkeresés kőműves, burkoló, festő és villanyszerelő munkákhoz. Hirdetések, tételes árajánlat-készítő és KivitelezésPRO a SzakiPiacon." />
+  <meta property="og:title" content="SzakiPiac 360 – Szakemberkeresés, tervezés és kivitelezés" />
+  <meta property="og:description" content="Magyar építőipari platform: szakemberkeresés, munkafigyelő, tervezők, árajánlatkészítés, kivitelezési eszközök és ingyenes szakmai tudástár." />
   <meta property="og:url" content="https://szakipiac-2025.hu/" />
   <meta property="og:image" content="https://szakipiac-2025.hu/og-facebook.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="hu_HU" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Szakemberkereső és építőipari árajánlat-készítő | SzakiPiac" />
-  <meta name="twitter:description" content="Szakemberkeresés kőműves, burkoló, festő és villanyszerelő munkákhoz. Hirdetések, tételes árajánlat-készítő és KivitelezésPRO a SzakiPiacon." />
+  <meta name="twitter:title" content="SzakiPiac 360 – Szakemberkeresés, tervezés és kivitelezés" />
+  <meta name="twitter:description" content="Magyar építőipari platform: szakemberkeresés, munkafigyelő, tervezők, árajánlatkészítés, kivitelezési eszközök és ingyenes szakmai tudástár." />
   <meta name="twitter:image" content="https://szakipiac-2025.hu/og-facebook.jpg" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <script type="application/ld+json">
@@ -165,78 +165,13 @@
   <link rel="alternate" hreflang="hu" href="https://szakipiac-2025.hu/" />
   <link rel="alternate" hreflang="en" href="https://szakipiac-2025.hu/en/" />
   <link rel="alternate" hreflang="x-default" href="https://szakipiac-2025.hu/" />
-</head>
+<link rel="stylesheet" href="/360/app.css"><script defer src="/360/job-preferences-link.js"></script><script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
 
-<body class="bg-gray-50 text-gray-800">
+<body class="sp-shell-page bg-gray-50 text-gray-800"><div id="sp-site-header" data-active="home" data-legacy="true"></div><script>window.SP360_SHELL.mount();</script>
 
-  <div class="fixed bottom-4 right-4 z-40 text-xs bg-white border border-gray-200 px-3 py-2 rounded-full shadow-lg flex gap-2 items-center opacity-90 hover:opacity-100 transition">
-    <span class="font-bold text-gray-900">HU</span>
-    <span class="text-gray-300">|</span>
-    <a href="/en/#home" class="text-gray-500 hover:text-green-600 font-medium">EN</a>
-  </div>
+  
 
-  <header class="bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm sticky top-0 z-50">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-4">
-
-        <div class="flex items-center flex-shrink-0">
-          <a href="#home" class="nav-link-logo nav-focus flex items-center gap-3 text-lg font-extrabold text-gray-900">
-            <img class="h-10 w-auto" src="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/szakipiac-logo-promo.png" alt="SzakiPiac 360 logó" width="160" height="40" decoding="async" fetchpriority="high">
-            <span class="hidden xl:inline leading-tight">SzakiPiac 360</span>
-          </a>
-        </div>
-
-        <div class="hidden lg:flex items-center gap-1 flex-1 justify-center min-w-0">
-          <a href="#home" class="nav-link nav-focus text-gray-700 hover:bg-gray-100 px-3 py-2 rounded-xl text-sm font-bold">Főoldal</a>
-          <a href="#rolunk" class="nav-link nav-focus text-gray-700 hover:bg-gray-100 px-3 py-2 rounded-xl text-sm font-bold">Rólunk</a>
-          <a href="#kapcsolat" class="nav-link nav-focus text-gray-700 hover:bg-gray-100 px-3 py-2 rounded-xl text-sm font-bold">Kapcsolat</a>
-          <a href="#munkafigyelo" class="nav-link nav-focus text-emerald-700 hover:bg-emerald-50 px-3 py-2 rounded-xl text-sm font-extrabold">🔔 Munkafigyelő</a>
-          <a href="#szakipiac360" class="nav-link nav-focus text-indigo-700 hover:bg-indigo-50 px-3 py-2 rounded-xl text-sm font-extrabold">360 Eszközök</a>
-
-          <div class="relative group">
-            <button type="button" class="nav-focus text-gray-800 hover:bg-gray-100 px-3 py-2 rounded-xl text-sm font-extrabold inline-flex items-center gap-2">
-              🧰 Eszközök
-              <span class="text-gray-400">▾</span>
-            </button>
-            <div class="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block w-72 z-[70]">
-              <div class="bg-white border border-gray-100 rounded-2xl shadow-xl p-2">
-                <a href="kalkulator.html" class="block rounded-xl px-4 py-3 hover:bg-orange-50 text-sm font-bold text-orange-700">🧮 Árajánlat-készítő PRO+ <span class="block text-xs font-medium text-gray-500 mt-1">Árajánlat, tételek, PDF</span></a>
-                <a href="kivitelezes-pro.html" class="block rounded-xl px-4 py-3 hover:bg-emerald-50 text-sm font-bold text-emerald-700">🏗️ KivitelezésPRO <span class="block text-xs font-medium text-gray-500 mt-1">Ütemezés, szakágak, költségek</span></a>
-                <a href="https://atika76.github.io/energia-advisor-3d/" target="_blank" rel="noopener" class="block rounded-xl px-4 py-3 hover:bg-indigo-50 text-sm font-bold text-indigo-700">⚡ Energia számítás <span class="block text-xs font-medium text-gray-500 mt-1">Energetikai segédoldal</span></a>
-              </div>
-            </div>
-          </div>
-
-          <a href="#feltoltes" class="nav-link nav-focus bg-green-600 text-white hover:bg-green-700 px-4 py-2 rounded-xl text-sm font-extrabold shadow-sm">Hirdetés feltöltése</a>
-        </div>
-
-        <div id="nav-auth-section" class="hidden lg:block shrink-0 text-sm max-w-[360px]"></div>
-
-        <div class="lg:hidden flex items-center ml-auto">
-          <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-xl text-gray-700 hover:text-black hover:bg-gray-100 focus:outline-none ring-1 ring-gray-300 shadow-sm bg-white" aria-label="Menü megnyitása" aria-controls="mobile-menu" aria-expanded="false">
-            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 z-50">
-        <div class="px-4 pt-4 pb-6 space-y-2">
-          <a href="#home" class="nav-link text-gray-800 hover:bg-gray-50 block px-3 py-3 rounded-xl text-base font-bold border border-gray-100">🏠 Főoldal</a>
-          <a href="#rolunk" class="nav-link text-gray-800 hover:bg-gray-50 block px-3 py-3 rounded-xl text-base font-bold border border-gray-100">ℹ️ Rólunk</a>
-          <a href="#kapcsolat" class="nav-link text-gray-800 hover:bg-gray-50 block px-3 py-3 rounded-xl text-base font-bold border border-gray-100">✉️ Kapcsolat</a>
-          <a href="#munkafigyelo" class="nav-link text-emerald-800 bg-emerald-50 block px-3 py-3 rounded-xl text-base font-extrabold border border-emerald-200">🔔 Munkafigyelő</a>
-          <a href="#szakipiac360" class="nav-link text-indigo-800 bg-indigo-50 block px-3 py-3 rounded-xl text-base font-extrabold border border-indigo-200">🧰 SzakiPiac 360 Eszközök</a>
-          <a href="kalkulator.html" class="text-orange-700 bg-orange-50 block px-3 py-3 rounded-xl text-base font-bold border border-orange-200">🧮 Árajánlat-készítő PRO+</a>
-          <a href="kivitelezes-pro.html" class="text-emerald-700 bg-emerald-50 block px-3 py-3 rounded-xl text-base font-bold border border-emerald-200">🏗️ KivitelezésPRO</a>
-          <a href="https://atika76.github.io/energia-advisor-3d/" target="_blank" rel="noopener" class="text-indigo-700 bg-indigo-50 block px-3 py-3 rounded-xl text-base font-bold border border-indigo-200">⚡ Energia számítás</a>
-          <a href="#feltoltes" class="nav-link bg-green-600 text-white block px-3 py-3 rounded-xl text-base font-extrabold mt-4 text-center shadow">📢 Hirdetés feltöltése</a>
-          <div id="mobile-nav-auth-section" class="pt-4 mt-4 border-t border-gray-200 text-center"></div>
-        </div>
-      </div>
-    </nav>
-  </header>
+  
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-screen">
     <div id="main-loader" class="page-content flex justify-center items-center py-20" style="display: none;"><div class="loader"></div></div>
@@ -294,14 +229,18 @@
     const supaClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     window.supaClient = supaClient;
 
-    const ADMIN_EMAIL = "atika.76@windowslive.com";
-    const CONTACT_EMAIL = "szakipiac2025@gmail.com";
+    async function hasAdmin(client, session) {
+      if (!session?.user?.id) return false;
+      const result = await client.rpc("sp360_admin");
+      return !result.error && result.data === true;
+    }
+
+    let CONTACT_EMAIL = "";
 
     const munkafigyelo = createMunkafigyelo({
       client: supaClient,
       showToast,
-      trackEvent,
-      adminEmail: ADMIN_EMAIL
+      trackEvent
     });
 
     let kivalasztottKepek = [];
@@ -544,7 +483,7 @@
     async function showSzakiPiac360Page() {
       const c = document.getElementById("szakipiac360-page");
       const { data: { session } } = await supaClient.auth.getSession();
-      let plan = session?.user?.email === ADMIN_EMAIL ? "admin" : "free";
+      let plan = await hasAdmin(supaClient, session) ? "admin" : "free";
       let usedToday = 0;
       let entitlementReady = true;
 
@@ -577,7 +516,7 @@
               <div class="max-w-3xl">
                 <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-black">SzakiPiac 360</span>
                 <h1 class="mt-4 text-3xl font-black md:text-5xl">Munkaszerzés és vállalkozói eszközök egy helyen</h1>
-                <p class="mt-4 text-indigo-100">A meglévő SzakiPiac funkciók rendezett központja. Minden oldal megtekinthető, a használathoz regisztráció vagy bejelentkezés szükséges.</p>
+                <p class="mt-4 text-indigo-100">A meglévő SzakiPiac funkciók rendezett központja. Az alkalmazások saját hozzáférési szabályaikkal működnek. A szakmai könyv regisztráció nélkül olvasható.</p>
               </div>
               <div class="min-w-[230px] rounded-2xl border border-white/15 bg-white/10 p-4">
                 <div class="text-xs font-black uppercase tracking-wider text-indigo-200">Jelenlegi hozzáférés</div>
@@ -587,7 +526,7 @@
             </div>
           </section>
 
-          <div id="sp360-workspace"></div>
+          <div class="rounded-2xl bg-white border p-5"><a class="font-bold text-emerald-800" href="/alkalmazasok.html">Összes alkalmazás, kedvencek és közvetlen telepítés</a> · <a href="/fiokom.html">Fiókom és értesítéseim</a></div><div id="sp360-workspace"></div>
 
           ${!entitlementReady ? `<div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"><b>A SzakiPiac 360 adatbázis-beállítása még nincs telepítve.</b> A meglévő eszközök ettől tovább működnek.</div>` : ""}
 
@@ -612,8 +551,7 @@
         await window.SzakiPiac360Tools.render(workspace, {
           client: supaClient,
           session,
-          showToast,
-          adminEmail: ADMIN_EMAIL
+          showToast
         });
       }
     }
@@ -667,10 +605,10 @@
                 🏗️ Építőipari munkaszerző és kivitelezést segítő platform
               </div>
               <h1 class="text-3xl md:text-5xl font-black leading-tight max-w-4xl">
-                 SzakiPiac 360 – szakemberkeresés, hirdetés, kalkuláció és kivitelezési segítség egy helyen.
+                 SzakiPiac 360 – A munkaszerzéstől a kivitelezésig, egy helyen.
               </h1>
               <p class="mt-5 text-lg text-green-50 max-w-3xl leading-relaxed">
-                A cél egyszerű: a szakember könnyebben találjon munkát, a megrendelő gyorsabban találjon megbízható szakembert, a kivitelezés pedig átláthatóbb legyen.
+                Magyar építőipari platform szakembereknek, vállalkozóknak, építkezőknek és felújítóknak. Szakemberkeresés, munkafigyelő, tervezők, kalkulátorok és ingyenes szakmai tudástár egy központban.
               </p>
               <div class="grid sm:grid-cols-3 gap-3 mt-7">
                 <a href="#home" onclick="setTimeout(()=>document.getElementById('search')?.focus(),150)" class="sp-card bg-white text-slate-900 rounded-2xl p-5 border border-white/50">
@@ -683,9 +621,9 @@
                   <div class="font-black text-lg">Hirdetést adok fel</div>
                   <p class="text-sm text-green-50 mt-1">AI szövegíróval, képekkel, kiemeléssel.</p>
                 </a>
-                 <a href="#szakipiac360" class="nav-link sp-card bg-white/10 text-white rounded-2xl p-5 border border-white/15">
+                 <a href="/alkalmazasok.html" class="sp-card bg-white/10 text-white rounded-2xl p-5 border border-white/15">
                    <div class="text-2xl mb-2">🏗️</div>
-                   <div class="font-black text-lg">360 Eszközök</div>
+                   <div class="font-black text-lg">Alkalmazások</div>
                    <p class="text-sm text-green-50 mt-1">Ajánlat, kivitelezés, energia és digitális segítség.</p>
                 </a>
               </div>
@@ -851,162 +789,11 @@
 
     /* --- RÓLUNK OLDAL --- */
     async function showRolunkPage() {
-      document.getElementById("rolunk-page").innerHTML = `
-        <div class="space-y-6">
-          <section class="relative overflow-hidden rounded-3xl border border-emerald-900/20 bg-gradient-to-br from-emerald-950 via-green-900 to-slate-950 text-white shadow-xl">
-            <div class="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-green-400/20 blur-3xl"></div>
-            <div class="absolute right-0 top-0 h-80 w-80 rounded-full bg-yellow-300/10 blur-3xl"></div>
-            <div class="absolute bottom-0 right-10 h-56 w-56 rounded-full bg-emerald-300/10 blur-3xl"></div>
-
-            <div class="relative p-7 md:p-10 lg:p-12">
-              <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-extrabold text-green-50 shadow-sm backdrop-blur">
-                🏗️ SzakiPiac 360 – magyar építőipari platform
-              </div>
-
-              <h1 class="mt-6 max-w-5xl text-3xl font-black leading-tight md:text-5xl lg:text-6xl">
-                Több mint hirdetési oldal: <span class="text-emerald-200">munka, ajánlat és kivitelezési segítség</span> egy helyen.
-              </h1>
-
-              <p class="mt-5 max-w-4xl text-base leading-relaxed text-green-50 md:text-xl">
-                A <b>SzakiPiac 360</b> azért készült, hogy az építőiparban egyszerűbb legyen munkát találni, szakembert keresni, hirdetést feladni, ajánlatot kérni és a kivitelezési feladatokat átláthatóbban kezelni.
-              </p>
-
-              <div class="mt-8 flex flex-wrap gap-3">
-                <a href="#feltoltes" class="nav-link inline-flex items-center justify-center rounded-xl bg-green-500 px-5 py-3 font-black text-white shadow-sm hover:bg-green-400">Hirdetés feladása</a>
-                <a href="#home" class="nav-link inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-5 py-3 font-black text-white hover:bg-white/15">Szakember keresése</a>
-                <a href="#munkafigyelo" class="nav-link inline-flex items-center justify-center rounded-xl border border-yellow-200/50 bg-yellow-300 px-5 py-3 font-black text-emerald-950 shadow-sm hover:bg-yellow-200">🔔 Munkafigyelő</a>
-                <a href="kivitelezes-pro.html" class="inline-flex items-center justify-center rounded-xl border border-emerald-200/40 bg-emerald-100 px-5 py-3 font-black text-emerald-950 hover:bg-white">KivitelezésPRO</a>
-              </div>
-
-              <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div class="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
-                  <div class="text-2xl font-black">📢</div>
-                  <div class="mt-2 font-extrabold">Hirdetés</div>
-                  <p class="mt-1 text-sm text-green-50">Szakiknak és vállalkozóknak.</p>
-                </div>
-                <div class="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
-                  <div class="text-2xl font-black">🔔</div>
-                  <div class="mt-2 font-extrabold">Munkafigyelő</div>
-                  <p class="mt-1 text-sm text-green-50">Új munkák és közbeszerzések egy helyen.</p>
-                </div>
-                <div class="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
-                  <div class="text-2xl font-black">🧮</div>
-                  <div class="mt-2 font-extrabold">Kalkuláció</div>
-                  <p class="mt-1 text-sm text-green-50">Árak, tételek, PDF ajánlatok.</p>
-                </div>
-                <div class="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
-                  <div class="text-2xl font-black">🏗️</div>
-                  <div class="mt-2 font-extrabold">Kivitelezés</div>
-                  <p class="mt-1 text-sm text-green-50">Szakágak és folyamatok átlátása.</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <div class="grid md:grid-cols-2 gap-6">
-            <section class="rounded-3xl border border-green-200 bg-green-50 p-6 md:p-7 shadow-sm">
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm">👷</div>
-              <h2 class="mt-4 text-2xl font-black text-green-900">Szakembereknek</h2>
-              <p class="mt-3 leading-relaxed text-gray-700">
-                Ha kőműves, burkoló, festő, villanyszerelő, vízszerelő, ács, bádogos, gépész vagy generálkivitelező vagy, itt könnyebben meg tudsz jelenni az érdeklődők előtt.
-              </p>
-              <ul class="mt-5 space-y-2 text-gray-700">
-                <li>✅ Ingyenes és kiemelt hirdetési lehetőség</li>
-                <li>✅ Képes bemutatkozás, referencia és leírás</li>
-                <li>✅ Üzenetküldés, ajánlatkérés és Facebook megosztás</li>
-                <li>✅ AI szövegíró, hogy jobb hirdetést tudj készíteni</li>
-              </ul>
-            </section>
-
-            <section class="rounded-3xl border border-blue-200 bg-blue-50 p-6 md:p-7 shadow-sm">
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm">🏡</div>
-              <h2 class="mt-4 text-2xl font-black text-blue-900">Megrendelőknek</h2>
-              <p class="mt-3 leading-relaxed text-gray-700">
-                Ha felújítást, javítást, építést vagy szakmunkát keresel, nem kell elveszni a Facebook-kommentek között. Kategóriák szerint tudsz keresni és közvetlenül kapcsolatba lépni a szakemberekkel.
-              </p>
-              <ul class="mt-5 space-y-2 text-gray-700">
-                <li>✅ Szakemberek keresése kategória és város alapján</li>
-                <li>✅ Hirdetések, képek, árak és elérhetőségek áttekintése</li>
-                <li>✅ Ajánlatkérés és üzenetküldés közvetlenül</li>
-                <li>✅ Térképes segítség, ahol van megadott város vagy cím</li>
-              </ul>
-            </section>
-          </div>
-
-          <section class="overflow-hidden rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-yellow-50 p-6 shadow-sm md:p-8">
-            <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-              <div>
-                <span class="inline-flex rounded-full bg-emerald-100 px-4 py-2 text-sm font-black text-emerald-800">🔔 Új lehetőség a SzakiPiacon</span>
-                <h2 class="mt-4 text-2xl font-black text-gray-900 md:text-3xl">Munkafigyelő: friss megrendelések és közbeszerzések egy helyen</h2>
-                <p class="mt-3 max-w-4xl leading-relaxed text-gray-700">
-                  A <b>Munkafigyelő</b> azért került be a SzakiPiac 360 rendszerbe, hogy a szakemberek ne csak saját hirdetést adhassanak fel, hanem lássák azokat a külső lehetőségeket is, ahol munkára, szakemberre vagy kivitelezőre van szükség.
-                </p>
-                <p class="mt-3 max-w-4xl leading-relaxed text-gray-700">
-                  A rendszer külön gyűjti és listázza a nyilvános forrásból érkező munkákat, partner lehetőségeket és a közbeszerzéseket. A találatoknál az eredeti forrás megnyitható, az értesítési beállításokkal pedig szakma és megye szerint kérhető jelzés az új lehetőségekről.
-                </p>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <a href="#munkafigyelo" class="nav-link inline-flex items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 font-black text-white shadow-sm hover:bg-emerald-800">Munkafigyelő megnyitása</a>
-                  <a href="#feltoltes" class="nav-link inline-flex items-center justify-center rounded-xl border border-emerald-200 bg-white px-5 py-3 font-black text-emerald-900 hover:bg-emerald-50">Saját hirdetés feltöltése</a>
-                </div>
-              </div>
-              <div class="rounded-3xl border border-white bg-white/80 p-5 shadow-sm">
-                <h3 class="text-lg font-black text-gray-900">Mire jó?</h3>
-                <ul class="mt-4 space-y-3 text-sm font-semibold text-gray-700">
-                  <li class="flex gap-2"><span>✅</span><span>Friss munkalehetőségek gyors áttekintése</span></li>
-                  <li class="flex gap-2"><span>✅</span><span>Közbeszerzések külön megjelenítése</span></li>
-                  <li class="flex gap-2"><span>✅</span><span>Eredeti forrás megnyitása egy kattintással</span></li>
-                  <li class="flex gap-2"><span>✅</span><span>Értesítés szakma, megye és sürgősség alapján</span></li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <section class="rounded-3xl border border-gray-100 bg-white p-6 md:p-8 shadow-sm">
-            <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h2 class="text-2xl font-black text-gray-900 md:text-3xl">Mit tud ma a SzakiPiac?</h2>
-                <p class="mt-2 max-w-3xl text-gray-600">Az oldal folyamatosan fejlődik: már nem csak hirdetési felület, hanem építőipari segédrendszer is.</p>
-              </div>
-              <span class="rounded-full bg-yellow-100 px-4 py-2 text-sm font-black text-yellow-800">Folyamatos fejlesztés alatt</span>
-            </div>
-
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">📢 Hirdetésfeladás</b><p class="mt-2 text-sm text-gray-600">Szakembereknek, vállalkozóknak és szolgáltatóknak egyszerű megjelenési lehetőség.</p></div>
-              <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5"><b class="text-gray-900">🔔 Munkafigyelő</b><p class="mt-2 text-sm text-gray-600">Külső forrásokból érkező munkák, megrendelői lehetőségek és közbeszerzések egy helyen.</p></div>
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">⭐ Kiemelt hirdetések</b><p class="mt-2 text-sm text-gray-600">A fontos hirdetések jobb helyen jelenhetnek meg, így több érdeklődőt érhetnek el.</p></div>
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">💬 Üzenetek és ajánlatkérés</b><p class="mt-2 text-sm text-gray-600">A megrendelők könnyebben tudnak kapcsolatba lépni a szakemberekkel.</p></div>
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">🧠 AI szövegíró</b><p class="mt-2 text-sm text-gray-600">Segít jobb, figyelemfelkeltőbb hirdetésszöveget készíteni.</p></div>
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">🧮 Árajánlat-készítő PRO+</b><p class="mt-2 text-sm text-gray-600">Árajánlat, tételek, munkadíj, anyagár és PDF készítés támogatása.</p></div>
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">⚡ Energia számítás</b><p class="mt-2 text-sm text-gray-600">Energetikai jellegű számításokhoz és előzetes tájékozódáshoz használható segédoldal.</p></div>
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">🏗️ KivitelezésPRO</b><p class="mt-2 text-sm text-gray-600">Munkafolyamatok, szakágak, ellenőrzőlisták, alvállalkozók és költségösszesítés kezelése.</p></div>
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">🛡️ Admin jóváhagyás</b><p class="mt-2 text-sm text-gray-600">A hirdetések kezelhetőek, ellenőrizhetőek és jóváhagyhatóak.</p></div>
-              <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5"><b class="text-gray-900">📱 Mobilbarát használat</b><p class="mt-2 text-sm text-gray-600">A cél, hogy telefonról is gyorsan használható legyen szakiknak és megrendelőknek.</p></div>
-            </div>
-          </section>
-
-          <section class="rounded-3xl bg-gradient-to-br from-green-950 via-emerald-950 to-slate-950 p-7 text-white shadow-sm md:p-8">
-            <h2 class="text-2xl font-black md:text-3xl">Miért hoztuk létre?</h2>
-            <p class="mt-4 max-w-4xl text-lg leading-relaxed text-green-50">
-              Mert az építőiparban sokszor nem a munka hiányzik, hanem az átlátható kapcsolat a megbízható szakember és a komoly megrendelő között. A SzakiPiac célja, hogy ezt egyszerűbbé tegye: hirdetéssel, kereséssel, ajánlatkéréssel, Munkafigyelővel, AI eszközökkel és kivitelezést segítő funkciókkal.
-            </p>
-            <div class="mt-7 grid gap-4 md:grid-cols-3">
-              <div class="rounded-2xl border border-white/10 bg-white/10 p-4"><b>Egyszerűbb munkaszerzés</b><p class="mt-1 text-sm text-green-50">A szakember láthatóbbá válik.</p></div>
-              <div class="rounded-2xl border border-white/10 bg-white/10 p-4"><b>Gyorsabb szakemberkeresés</b><p class="mt-1 text-sm text-green-50">A megrendelő könnyebben választ.</p></div>
-              <div class="rounded-2xl border border-white/10 bg-white/10 p-4"><b>Okosabb kivitelezés</b><p class="mt-1 text-sm text-green-50">A segédprogramok rendszerezik a munkát.</p></div>
-            </div>
-          </section>
-
-          <section class="rounded-3xl border border-yellow-200 bg-yellow-50 p-6 shadow-sm">
-            <h2 class="text-xl font-black text-yellow-900 md:text-2xl">Fontos</h2>
-            <p class="mt-3 leading-relaxed text-yellow-900">
-              A SzakiPiac egy fejlődő magyar építőipari platform. A cél nem az, hogy túlbonyolítsuk a szakemberek életét, hanem hogy egy helyen legyen hirdetés, kapcsolatfelvétel, árajánlat, kalkuláció és kivitelezési segítség — érthetően, magyarul, gyakorlati szemlélettel.
-            </p>
-          </section>
-        </div>`;
+      document.getElementById('rolunk-page').innerHTML = window.SP360_ABOUT.render('hu');
     }
-
-    /* --- KAPCSOLAT OLDAL --- */
     async function showKapcsolatPage() {
+      const contact = await supaClient.rpc("sp360_public_contact");
+      CONTACT_EMAIL = contact.data?.support_email || "";
       const c = document.getElementById("kapcsolat-page");
       const { data: { session } } = await supaClient.auth.getSession();
       const contactDisabled = session ? "" : "disabled";
@@ -1231,10 +1018,11 @@
         console.warn("session lekérés hiba", sessionError);
       }
 
+      const adminViewer = await hasAdmin(supaClient, session);
       function renderCard(h) {
         bumpLocalAdView(h.id);
         const isOwner = session && session.user.id === h.user_id;
-        const isAdmin = session && session.user.email === ADMIN_EMAIL;
+        const isAdmin = adminViewer;
         const video = getYouTubeEmbedUrl(h.video_url)
           ? `<div class="aspect-w-16 aspect-h-9 mt-4"><iframe src="${getYouTubeEmbedUrl(h.video_url)}" class="w-full h-full rounded" allowfullscreen></iframe></div>`
           : "";
@@ -1516,6 +1304,7 @@
     ========================= */
     async function showFeltoltesPage() {
       const { data: { session } } = await supaClient.auth.getSession();
+      const isAdminUploader = await hasAdmin(supaClient, session);
       const c = document.getElementById("feltoltes-page");
       const isLoggedIn = !!session;
       activeGrantedPackage = isLoggedIn ? await loadActiveGrantedPackage(session.user.id) : null;
@@ -1741,7 +1530,7 @@
         }
 
         // Fizetés csak nem-adminnak
-        if (p > 0 && session.user.email !== ADMIN_EMAIL) {
+        if (p > 0 && !isAdminUploader) {
           if (sub) sub.style.display = "none";
           if (pp) {
             pp.style.display = "block";
@@ -1755,7 +1544,7 @@
                 }
                 const productCode = val === "extra" ? "ad_extra" : "ad_premium";
                 const { data, error } = await supaClient.functions.invoke("paypal-order", {
-                  body: { action: "create", product_code: productCode }
+                  body: { action: "create", product_code: productCode, request_id: window.SP360_CHECKOUT.request(session.user.id,productCode) }
                 });
                 if (!error && data?.ok && data?.order_id) {
                   serverVerifiedOrder = true;
@@ -1777,6 +1566,7 @@
                 } else {
                   await a.order.capture();
                 }
+                window.SP360_CHECKOUT.clear(session.user.id,val === "extra" ? "ad_extra" : "ad_premium");
                 await processUpload();
               },
               onError: error => {
@@ -1812,7 +1602,7 @@
         if (!session) return showToast("Hirdetéshez előbb jelentkezz be!", "error");
         const selectedPackage = document.getElementById("csomag")?.value || "alap";
         const requiresPayment = ["premium", "extra"].includes(selectedPackage)
-          && session.user.email !== ADMIN_EMAIL
+          && !isAdminUploader
           && !isPackageCoveredByGrant(selectedPackage);
         if (requiresPayment) return showToast("Ehhez a csomaghoz használd a PayPal- vagy bankkártyás fizetési gombot.", "info");
         processUpload();
@@ -1946,7 +1736,7 @@
 
     async function showAdminPage() {
       const { data: { session } } = await supaClient.auth.getSession();
-      if (!session || session.user.email !== ADMIN_EMAIL) {
+      if (!session || !(await hasAdmin(supaClient, session))) {
         document.getElementById("admin-page").innerHTML = "<p class='text-center text-red-500'>Nincs jogod.</p>";
         return;
       }
@@ -2267,7 +2057,7 @@
 
     window.resetVisitorStats = async () => {
       const { data: { session } } = await supaClient.auth.getSession();
-      if (!session || session.user.email !== ADMIN_EMAIL) return showToast("Nincs admin jogosultságod.", "error");
+      if (!session || !(await hasAdmin(supaClient, session))) return showToast("Nincs admin jogosultságod.", "error");
       if (!confirm("Biztosan törlöd az összes oldalmegtekintési statisztikát? Az összes, az egyedi és a mai megtekintésszám is nullázódik. Ez nem vonható vissza.")) return;
 
       const { data: deletedCount, error } = await supaClient.rpc("admin_reset_pageview_stats");
@@ -2278,32 +2068,25 @@
     };
 
     window.save360Access = async (userId) => {
-      const { data: { session } } = await supaClient.auth.getSession();
-      if (!session || session.user.email !== ADMIN_EMAIL) return showToast("Nincs admin jogosultságod.", "error");
-      const plan = document.getElementById(`plan360-${userId}`)?.value || "free";
-      if (plan === "free") {
-        const { error } = await supaClient.from("szakipiac_360_entitlements").delete().eq("user_id", userId);
-        if (error) return showToast("A 360 hozzáférés visszavonása nem sikerült: " + error.message, "error");
-        showToast("A felhasználó ingyenes 360 csomagra állítva.", "success");
-        return showAdminPage();
-      }
-      const expiresRaw = document.getElementById(`plan360-exp-${userId}`)?.value;
-      if (!expiresRaw) return showToast("Adj meg 360 lejárati dátumot.", "error");
-      const { error } = await supaClient.from("szakipiac_360_entitlements").upsert({
-        user_id: userId,
-        plan,
-        expires_at: new Date(`${expiresRaw}T23:59:59`).toISOString(),
-        source: "admin",
-        updated_at: new Date().toISOString()
-      }, { onConflict: "user_id" });
-      if (error) return showToast("A 360 hozzáférés mentése nem sikerült: " + error.message, "error");
-      showToast("A SzakiPiac 360 hozzáférés mentve.", "success");
-      await showAdminPage();
+      const {data:{session}}=await supaClient.auth.getSession();
+      if(!session||!(await hasAdmin(supaClient,session)))return showToast("Nincs admin jogosultságod.","error");
+      const plan=document.getElementById(`plan360-${userId}`)?.value||"free";
+      const raw=document.getElementById(`plan360-exp-${userId}`)?.value;
+      if(plan!=="free"&&!raw)return showToast("Adj meg lejárati dátumot.","error");
+      const reason=prompt("A hozzáférés módosításának indoka:");if(!reason||reason.trim().length<3)return;
+      const payload={user_id:userId,plan,expires_at:raw?new Date(`${raw}T23:59:59`).toISOString():null,reason:reason.trim()};
+      const preview=await supaClient.rpc("sp360_admin_preview",{p_action:"legacy_access",p_payload:payload});
+      if(preview.error)return showToast(preview.error.message,"error");
+      if(!confirm("Hozzáférés módosításának előnézete:\n"+JSON.stringify(preview.data,null,2)+"\nA többi aktív alkalmazás- és vásárlási jog megmarad. Folytatod?"))return;
+      const applied=await supaClient.rpc("sp360_admin_apply",{p_id:preview.data.command_id});
+      if(applied.error)return showToast(applied.error.message,"error");
+      supaClient.functions.invoke("360-dispatch",{body:{}}).catch(()=>{});
+      showToast("A hozzáférés módosítását elmentettük és naplóztuk.","success");await showAdminPage();
     };
 
     window.saveUserPackage = async (userId) => {
       const { data: { session } } = await supaClient.auth.getSession();
-      if (!session || session.user.email !== ADMIN_EMAIL) return showToast("Nincs jogod.", "error");
+      if (!session || !(await hasAdmin(supaClient, session))) return showToast("Nincs jogod.", "error");
 
       const csomag = document.getElementById(`pkg-${userId}`)?.value || "alap";
       const expiresRaw = document.getElementById(`pkg-exp-${userId}`)?.value;
@@ -2311,14 +2094,16 @@
       if (!expiresRaw) return showToast("Adj meg lejárati dátumot.", "error");
 
       const expiresAt = new Date(`${expiresRaw}T23:59:59`).toISOString();
+      const reason=prompt("A hirdetési csomag módosításának indoka:");if(!reason||reason.trim().length<3)return;
       const payload = {
         user_id: userId,
         csomag,
         expires_at: expiresAt,
         created_by: session.user.id,
-        note: "Admin által beállítva"
+        note: reason.trim()
       };
 
+      if(!confirm("Hirdetési csomag módosításának előnézete:\n"+JSON.stringify(payload,null,2)+"\nAktív hirdetések frissítése: "+(syncAds?"igen":"nem")))return;
       const { error } = await supaClient.from("user_packages").upsert(payload, { onConflict: "user_id" });
       if (error) return showToast("Csomag mentési hiba: " + error.message, "error");
 
@@ -2338,7 +2123,7 @@
 
     window.revokeUserPackage = async (userId) => {
       const { data: { session } } = await supaClient.auth.getSession();
-      if (!session || session.user.email !== ADMIN_EMAIL) return showToast("Nincs jogod.", "error");
+      if (!session || !(await hasAdmin(supaClient, session))) return showToast("Nincs jogod.", "error");
       if (!confirm("Biztosan visszavonod a felhasználói csomagot?")) return;
 
       const { error } = await supaClient.from("user_packages").delete().eq("user_id", userId);
@@ -2411,12 +2196,12 @@
       (async () => {
         try {
           const { data: { session } } = await supaClient.auth.getSession();
-          if (session?.user?.email === ADMIN_EMAIL) {
+          if (await hasAdmin(supaClient, session)) {
             supaClient.functions.invoke("manage-ad-cleanup", {
               body: { action: "delete_expired" }
             }).catch(e => console.warn("Lejárt hirdetések takarítása kihagyva:", e));
           }
-          const adminLink = (session && session.user.email === ADMIN_EMAIL)
+          const adminLink = (session && await hasAdmin(supaClient, session))
             ? '<a href="#admin" class="text-yellow-600 font-bold text-sm ml-2">ADMIN</a>'
             : '';
 
@@ -2492,5 +2277,5 @@
       }).observe(document.documentElement, { childList: true, subtree: true });
     })();
   </script>
-</body>
+<div id="sp-site-footer"></div></body>
 </html>

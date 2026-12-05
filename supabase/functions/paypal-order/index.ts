@@ -1,15 +1,6 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const products: Record<string, { amount: string; currency: string; description: string }> = {
-  ad_premium: { amount: "990", currency: "HUF", description: "SzakiPiac 360 Prémium hirdetés" },
-  ad_extra: { amount: "1990", currency: "HUF", description: "SzakiPiac 360 Extra hirdetés" },
-  plan_360_basic_30d: { amount: "1990", currency: "HUF", description: "SzakiPiac 360 Alap - 30 napos hozzáférés" },
-  plan_360_pro_30d: { amount: "4990", currency: "HUF", description: "SzakiPiac 360 PRO - 30 napos hozzáférés" },
-  plan_bundle_30d: { amount: "6990", currency: "HUF", description: "Szaki Digitális Csomag - 30 napos hozzáférés" },
-  plan_360_30d: { amount: "3990", currency: "HUF", description: "Korábbi SzakiPiac 360 - 30 napos hozzáférés" },
-};
-
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -62,28 +53,46 @@ serve(async req => {
 
     if (action === "create") {
       const productCode = String(body?.product_code || "");
-      const product = products[productCode];
-      if (!product) return json({ ok: false, error: "Ismeretlen fizetési termék." }, 400);
+      const requestId = body?.request_id ? String(body.request_id) : '';
+      let checkout:any=null, product:any=null;
+      if(requestId){
+        if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId))return json({ok:false,error:'Érvénytelen rendeléskérés.'},400);
+        const prepared=await admin.rpc('sp360_prepare_checkout',{p_user:userData.user.id,p_request:requestId,p_product:productCode});
+        if(prepared.error)return json({ok:false,error:'A rendelés nem készíthető elő: '+prepared.error.message},409);
+        checkout=prepared.data;product=checkout.product_snapshot;
+        if(checkout.provider_order_id)return json({ok:true,configured:true,order_id:checkout.provider_order_id});
+      }else{
+        // Compatibility with already installed older clients, until they update.
+        const found=await admin.from('sp360_products').select('*').eq('code',productCode).eq('approved',true).eq('active',true).maybeSingle();
+        if(found.error)return json({ok:false,error:'A szerveroldali termékkatalógus nem érhető el.'},503);
+        product=found.data;
+      }
+      if(!product)return json({ok:false,error:'Ismeretlen fizetési termék.'},400);
 
       const orderResponse = await fetch(`${apiBase}/v2/checkout/orders`, {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${accessToken}`,
           "Content-Type": "application/json",
-          "PayPal-Request-Id": crypto.randomUUID(),
+          "PayPal-Request-Id": checkout ? `sp360-create-${checkout.id}` : crypto.randomUUID(),
         },
         body: JSON.stringify({
           intent: "CAPTURE",
           purchase_units: [{
             reference_id: productCode,
-            description: product.description,
-            amount: { currency_code: product.currency, value: product.amount },
+            description: product.name,
+            amount: { currency_code: product.currency, value: String(product.amount) },
           }],
         }),
       });
       const order = await orderResponse.json().catch(() => ({}));
       if (!orderResponse.ok || !order?.id) return json({ ok: false, error: order?.message || "A PayPal-rendelés létrehozása nem sikerült." }, 502);
 
+      if(checkout){
+        const saved=await admin.rpc('sp360_finish_checkout',{p_id:checkout.id,p_order:order.id});
+        if(saved.error)return json({ok:false,error:'A rendelés naplózása nem sikerült. Ugyanazzal a kéréssel biztonságosan újrapróbálható.'},503);
+        return json({ok:true,configured:true,order_id:order.id});
+      }
       const { error: insertError } = await admin.from("szakipiac_360_payments").insert({
         user_id: userData.user.id,
         provider: "paypal",
@@ -92,6 +101,7 @@ serve(async req => {
         amount: Number(product.amount),
         currency: product.currency,
         status: "pending",
+        product_snapshot: product,
       });
       if (insertError) return json({ ok: false, error: "A fizetési napló mentése nem sikerült: " + insertError.message }, 500);
       return json({ ok: true, configured: true, order_id: order.id });
@@ -107,62 +117,33 @@ serve(async req => {
         .eq("user_id", userData.user.id)
         .maybeSingle();
       if (paymentError || !payment) return json({ ok: false, error: "A fizetés nem található." }, 404);
-      if (["plan_360_basic_30d", "plan_360_pro_30d", "plan_360_30d"].includes(payment.product_code)) {
-        const { data: currentPlan } = await admin
-          .from("szakipiac_360_entitlements")
-          .select("plan,expires_at")
-          .eq("user_id", userData.user.id)
-          .maybeSingle();
-        const currentBundleIsActive = currentPlan?.plan === "bundle" && (!currentPlan.expires_at || new Date(currentPlan.expires_at).getTime() >= Date.now());
-        if (currentBundleIsActive) return json({ ok: false, error: "Aktív Szaki Digitális Csomag mellett alacsonyabb csomag nem vásárolható. A közös csomagot hosszabbítsd meg." }, 409);
-        const currentProIsActive = currentPlan?.plan === "pro" && (!currentPlan.expires_at || new Date(currentPlan.expires_at).getTime() >= Date.now());
-        if (payment.product_code === "plan_360_basic_30d" && currentProIsActive) {
-          return json({ ok: false, error: "Aktív PRO csomag mellett Alap csomag nem vásárolható. A PRO csomagot hosszabbítsd meg." }, 409);
+      if (payment.activated_at) return json({ok:true,verified:true,product_code:payment.product_code,already_activated:true});
+      if (payment.status === "refunded") return json({ok:false,error:"A fizetést visszatérítették."},409);
+      if (!payment.product_snapshot) return json({ok:false,error:"A korábbi fizetés kézi ellenőrzést igényel; új terhelést nem indítottunk."},409);
+      // Retrieve first: a previous capture may have succeeded despite a lost response.
+      const requestHeaders = {"Authorization":`Bearer ${accessToken}`,"Content-Type":"application/json"};
+      let verifiedResponse = await fetch(`${apiBase}/v2/checkout/orders/${encodeURIComponent(orderId)}`,{headers:requestHeaders});
+      let capture = await verifiedResponse.json().catch(()=>({}));
+      if (!verifiedResponse.ok) return json({ok:false,error:"A fizetés állapota most nem ellenőrizhető. Biztonságosan újrapróbálható."},502);
+      if (capture.status !== "COMPLETED") {
+        if (capture.status !== "APPROVED") return json({ok:false,error:"A fizetést még nem hagytad jóvá a PayPalon."},409);
+        verifiedResponse=await fetch(`${apiBase}/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`,{
+          method:"POST",headers:{...requestHeaders,"PayPal-Request-Id":`sp360-${payment.id}`},body:"{}"
+        });
+        capture=await verifiedResponse.json().catch(()=>({}));
+        if (!verifiedResponse.ok) {
+          // Includes ORDER_ALREADY_CAPTURED after a concurrent or interrupted request.
+          const recovered=await fetch(`${apiBase}/v2/checkout/orders/${encodeURIComponent(orderId)}`,{headers:requestHeaders});
+          capture=await recovered.json().catch(()=>({}));
+          if(!recovered.ok || capture.status!=="COMPLETED") return json({ok:false,error:"A fizetés ellenőrzése nem zárult le. Újrapróbálható, ismételt jóváírás nélkül."},502);
         }
       }
-
-      const captureResponse = await fetch(`${apiBase}/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`, {
-        method: "POST",
-        headers: { "Authorization": `Bearer ${accessToken}`, "Content-Type": "application/json" },
-      });
-      const capture = await captureResponse.json().catch(() => ({}));
-      const capturedAmount = capture?.purchase_units?.[0]?.payments?.captures?.[0]?.amount;
-      const valid = captureResponse.ok && capture?.status === "COMPLETED" &&
-        String(capturedAmount?.currency_code || "") === String(payment.currency) &&
-        Number(capturedAmount?.value || -1) === Number(payment.amount);
-      await admin.from("szakipiac_360_payments").update({
-        status: valid ? "completed" : "failed",
-        provider_payload: capture,
-        completed_at: valid ? new Date().toISOString() : null,
-      }).eq("id", payment.id);
-      if (!valid) return json({ ok: false, error: "A PayPal-fizetés ellenőrzése nem sikerült." }, 400);
-      let accessExpiresAt: string | null = null;
-      const purchasedPlan = payment.product_code === "plan_360_basic_30d"
-        ? "basic"
-        : payment.product_code === "plan_bundle_30d"
-          ? "bundle"
-        : ["plan_360_pro_30d", "plan_360_30d"].includes(payment.product_code)
-          ? "pro"
-          : null;
-      if (purchasedPlan) {
-        const { data: current } = await admin
-          .from("szakipiac_360_entitlements")
-          .select("plan,expires_at")
-          .eq("user_id", userData.user.id)
-          .maybeSingle();
-        const currentMs = current?.expires_at ? new Date(current.expires_at).getTime() : 0;
-        const baseMs = Math.max(Date.now(), Number.isFinite(currentMs) ? currentMs : 0);
-        accessExpiresAt = new Date(baseMs + 30 * 24 * 60 * 60 * 1000).toISOString();
-        const { error: accessError } = await admin.from("szakipiac_360_entitlements").upsert({
-          user_id: userData.user.id,
-          plan: purchasedPlan,
-          expires_at: accessExpiresAt,
-          source: "paypal",
-          updated_at: new Date().toISOString(),
-        }, { onConflict: "user_id" });
-        if (accessError) return json({ ok: false, error: "A fizetés megtörtént, de a 360 hozzáférés aktiválása hibát jelzett: " + accessError.message }, 500);
-      }
-      return json({ ok: true, verified: true, product_code: payment.product_code, access_expires_at: accessExpiresAt });
+      const {data: activation,error: activationError}=await admin.rpc("sp360_finalize_payment",{p_order:orderId,p_user:userData.user.id,p_capture:capture});
+      if(activationError) return json({ok:false,paid_pending_activation:true,error:"A fizetés aktiválása nem fejeződött be. Az ellenőrzés biztonságosan újrapróbálható."},503);
+      // Durable outbox was committed with activation; a dispatch failure cannot revoke it.
+      const dispatch=fetch(supabaseUrl+"/functions/v1/360-notifications",{method:"POST",headers:{Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},body:"{}"}).catch(()=>undefined);
+      (globalThis as any).EdgeRuntime?.waitUntil(dispatch);
+      return json({ok:true,...activation});
     }
 
     return json({ ok: false, error: "Ismeretlen fizetési művelet." }, 400);

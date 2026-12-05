@@ -1,0 +1,25 @@
+{
+  "id": "/napi-asszisztens/",
+  "name": "Napi kivitelezési asszisztens · SzakiPiac 360",
+  "short_name": "Napi kivitelezési asszis",
+  "lang": "hu",
+  "start_url": "/napi-asszisztens/",
+  "scope": "/napi-asszisztens/",
+  "display": "standalone",
+  "background_color": "#f7fafc",
+  "theme_color": "#16a34a",
+  "icons": [
+    {
+      "src": "sp360-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "sp360-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

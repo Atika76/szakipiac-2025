@@ -1,0 +1,3 @@
+/* Local review cannot accidentally write to the existing hosted database.
+   This is a development guard, not a server security boundary. */
+(function(){if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)||window.SP360_TEST_TRANSPORT)return;const original=window.fetch.bind(window);window.fetch=(input,init)=>{const u=new URL(input instanceof Request?input.url:String(input),location.href);if(u.hostname.endsWith('.supabase.co'))return Promise.reject(Error('Helyi előnézet: az éles háttérrendszer hívásai kikapcsolva. Elkülönített tesztkörnyezet szükséges.'));return original(input,init)};window.SP360_LOCAL_PREVIEW=true})();

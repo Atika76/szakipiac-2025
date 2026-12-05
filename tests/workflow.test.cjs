@@ -76,7 +76,7 @@ test('lost UPDATE response and uncommitted request can both be retried',async()=
 test('accepted quote row disables new client links, other rows remain usable',async()=>{
  for(const status of ['draft','sent','viewed','accepted','rejected','expired']){
   const list={innerHTML:'',querySelectorAll:()=>[]},note={classList:{add(){},remove(){},toggle(){}}};
-  const c={refreshSession:async()=>({user:{id:'u',email:'owner@example.test'}}),$:(id)=>id==='savedList'?list:note,ADMIN_EMAIL:'admin@example.test',escapeHtml:String,fmtMoney:String,
+  const c={refreshSession:async()=>({user:{id:'u',email:'owner@example.test'}}),$:(id)=>id==='savedList'?list:note,isAdminSession:()=>false,escapeHtml:String,fmtMoney:String,
    supa:{from:()=>query({data:[{id:'q',created_at:'2026-10-18',quote_status:status,payload:{}}]})}};
   vm.createContext(c);vm.runInContext(span(calc,'async function loadSaved()','async function shareQuoteWithClient('),c);await c.loadSaved();
   const button=list.innerHTML.match(/<button data-share="q"[^>]*>/)[0];assert.equal(/\sdisabled[\s>]/.test(button),status==='accepted',status);

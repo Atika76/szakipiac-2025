@@ -1,0 +1,25 @@
+{
+  "id": "/ajanlat/",
+  "name": "Árajánlat-készítő PRO+ · SzakiPiac 360",
+  "short_name": "Árajánlat-készítő PRO+",
+  "lang": "hu",
+  "start_url": "/ajanlat/",
+  "scope": "/ajanlat/",
+  "display": "standalone",
+  "background_color": "#f7fafc",
+  "theme_color": "#16a34a",
+  "icons": [
+    {
+      "src": "/ajanlat/sp360-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ajanlat/sp360-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

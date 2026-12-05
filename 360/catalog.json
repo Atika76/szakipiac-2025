@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gipszkarton",
+    "name": "Gipszkarton PRO",
+    "category": "Tervezés",
+    "description": "Falak, mennyezetek, lapkiosztás és részletes anyaglista.",
+    "url": "/gipszkarton/",
+    "version": "2.1",
+    "access": "free",
+    "status": "active",
+    "color": "#12665c",
+    "monogram": "GK"
+  },
+  {
+    "id": "burkolat",
+    "name": "Burkolattervező",
+    "category": "Tervezés",
+    "description": "Lapkiosztás, szabásterv és anyagszükséglet a meglévő motorral.",
+    "url": "/burkolat/",
+    "version": "5.0",
+    "access": "free",
+    "status": "active",
+    "color": "#245bb2",
+    "monogram": "BU"
+  },
+  {
+    "id": "ajanlat",
+    "name": "Árajánlat-készítő PRO+",
+    "category": "Kalkuláció",
+    "description": "Tételes ajánlat, árak, normaidők, PDF és mentett változatok.",
+    "url": "/ajanlat/",
+    "version": "PRO+ V3",
+    "access": "basic",
+    "status": "active",
+    "color": "#a34f10",
+    "monogram": "ÁR"
+  },
+  {
+    "id": "kivitelezes",
+    "name": "KivitelezésPRO",
+    "category": "Kivitelezés",
+    "description": "Projektek, ütemezés, szakágak és költségek egy munkatérben.",
+    "url": "/kivitelezes/",
+    "version": "2026.12",
+    "access": "pro",
+    "status": "active",
+    "color": "#7b3e9b",
+    "monogram": "KP"
+  },
+  {
+    "id": "energia",
+    "name": "Energia Advisor 3D",
+    "category": "Kalkuláció",
+    "description": "Épületenergetikai becslés és felújítási forgatókönyvek.",
+    "url": "/energia/",
+    "version": "2026.07",
+    "access": "free",
+    "status": "active",
+    "color": "#a25e08",
+    "monogram": "EN"
+  },
+  {
+    "id": "napi-asszisztens",
+    "name": "Napi kivitelezési asszisztens",
+    "category": "Kivitelezés",
+    "description": "Szerszámok, anyagok és indulás előtti személyes ellenőrzőlista.",
+    "url": "/napi-asszisztens/",
+    "version": "2026.12",
+    "access": "free",
+    "status": "active",
+    "color": "#246078",
+    "monogram": "NA"
+  },
+  {
+    "id": "tudastar",
+    "name": "Kőműves mester könyvsorozat",
+    "category": "Tudástár",
+    "description": "Szakmai felkészítő, ábrák és letölthető könyv. Ingyenes, fiók nélkül.",
+    "url": "/tudastar/",
+    "version": "V12",
+    "access": "free",
+    "status": "active",
+    "color": "#91412e",
+    "monogram": "KM"
+  },
+  {
+    "id": "eszkozok",
+    "name": "Anyag-, profit- és dokumentumeszközök",
+    "category": "Kalkuláció",
+    "description": "A meglévő 360 számolók és dokumentumkészítő közvetlenül.",
+    "url": "/eszkozok/",
+    "version": "2026.12",
+    "access": "existing",
+    "status": "active",
+    "color": "#345989",
+    "monogram": "360"
+  },
+  {
+    "id": "haz3d",
+    "name": "Lakás- és háztervező 3D",
+    "category": "Tervezés",
+    "description": "Alaprajzból szerkeszthető 3D vázlat. Értesítést kérhetsz a megjelenésről.",
+    "url": "/alkalmazasok.html#haz3d",
+    "version": "0.7.8",
+    "access": "unapproved",
+    "status": "development",
+    "color": "#485666",
+    "monogram": "3D"
+  },
+  {
+    "id": "naplo",
+    "name": "Építési Napló",
+    "category": "Kivitelezés",
+    "description": "Önálló alkalmazás saját fiókkal, adatbázissal és kreditrendszerrel.",
+    "url": "https://epitesi-naplo.eu/",
+    "version": "meglévő",
+    "access": "external",
+    "status": "active",
+    "color": "#41577a",
+    "monogram": "ÉN"
+  }
+]

@@ -43,7 +43,6 @@ serve(async (req) => {
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
     const endpoint = Deno.env.get("EPITESNAPLO_IMPORT_ENDPOINT") || "";
     const importSecret = Deno.env.get("EPITESNAPLO_IMPORT_SECRET") || "";
-    const adminEmail = (Deno.env.get("SZAKIPIAC_ADMIN_EMAIL") || "atika.76@windowslive.com").toLowerCase();
 
     if (!supabaseUrl || !anonKey || !serviceKey || !endpoint || !importSecret) {
       return json(req, { ok: false, error: "Hiányzó Supabase vagy Építési Napló secret. Ellenőrizd: EPITESNAPLO_IMPORT_ENDPOINT és EPITESNAPLO_IMPORT_SECRET." }, 200);
@@ -66,6 +65,8 @@ serve(async (req) => {
 
     const userEmail = String(userData.user.email || "").toLowerCase();
     const admin = createClient(supabaseUrl, serviceKey);
+    const role=await userClient.rpc?.("sp360_admin") || {data:false};
+    const isAdmin=!role.error && role.data===true;
     let importBody: Record<string, unknown> | null = null;
     const { data: sourceEntitlement } = await admin
       .from("szakipiac_360_entitlements")
@@ -83,7 +84,7 @@ serve(async (req) => {
       const { data: plan, error: planError } = await admin.from("kivitelezes_projektek")
         .select("*").eq("id", kivitelezesProjectId).maybeSingle();
       if (planError || !plan) return json(req, { ok: false, error: "Nem található a kivitelezési projekt." }, 404);
-      if (plan.user_id !== userData.user.id && userEmail !== adminEmail) return json(req, { ok: false, error: "Nincs jogosultság a projekthez." }, 403);
+      if (plan.user_id !== userData.user.id && !isAdmin) return json(req, { ok: false, error: "Nincs jogosultság a projekthez." }, 403);
       if (!plan.source_quote_id || (quoteId && quoteId !== plan.source_quote_id)) {
         return json(req, { ok: false, error: "Kapcsolj a projekthez egy elfogadott ajánlatot." }, 409);
       }
@@ -92,7 +93,7 @@ serve(async (req) => {
     }
     const { data: quote, error: quoteError } = await admin.from("ajanlatok").select("*").eq("id", resolvedQuoteId).maybeSingle();
     if (quoteError || !quote) return json(req, { ok: false, error: "Nem található az ajánlatverzió." }, 404);
-    if (quote.user_id !== userData.user.id && userEmail !== adminEmail) return json(req, { ok: false, error: "Ezt az ajánlatot nem küldheted át." }, 403);
+    if (quote.user_id !== userData.user.id && !isAdmin) return json(req, { ok: false, error: "Ezt az ajánlatot nem küldheted át." }, 403);
     const buildingEnabled = quote.payload?.building_budget?.enabled;
     if (buildingEnabled !== undefined && buildingEnabled !== null && buildingEnabled !== false) {
       return json(req, { ok: false, error: "A részletes költségvetési munkaváltozat naplóátadása még nem támogatott." }, 409);

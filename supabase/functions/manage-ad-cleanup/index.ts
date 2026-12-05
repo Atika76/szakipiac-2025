@@ -55,7 +55,6 @@ serve(async req => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-    const adminEmail = (Deno.env.get("SZAKIPIAC_ADMIN_EMAIL") || "atika.76@windowslive.com").toLowerCase();
     if (!supabaseUrl || !anonKey || !serviceKey) return json(req, { ok: false, error: "Hiányzó Supabase-beállítás." }, 500);
 
     const userClient = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: authHeader } } });
@@ -63,7 +62,8 @@ serve(async req => {
     if (userError || !userData?.user) return json(req, { ok: false, error: "Érvénytelen bejelentkezés." }, 401);
 
     const admin = createClient(supabaseUrl, serviceKey);
-    const isAdmin = String(userData.user.email || "").toLowerCase() === adminEmail;
+    const role=await userClient.rpc("sp360_admin");
+    const isAdmin=!role.error && role.data===true;
     const body = await req.json().catch(() => ({}));
     const action = String(body?.action || "delete_one");
 

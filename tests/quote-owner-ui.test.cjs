@@ -7,7 +7,7 @@ function fixture({admin=false,scope='own',session=true,deleteResult=[],deleteErr
  const btn={disabled:false,dataset:{del:'draft'},addEventListener:(name,fn)=>listeners[name]=fn};
  nodes.savedList.querySelectorAll=s=>s==='button[data-del]'?[btn]:[];
  const supa={from(){let mode='read',owner;const q={select(){return q},eq(k,v){calls.push([k,v]);if(k==='user_id')owner=v;return q},is(){return q},not(){return q},order(){return q},limit(){return q},delete(){mode='delete';return q},then(resolve,reject){return Promise.resolve(mode==='delete'?{data:deleteResult,error:deleteError}:{data:owner?rows.filter(r=>r.user_id===owner):rows}).then(resolve,reject)}};return q}};
- const c={$:id=>nodes[id],refreshSession:async()=>session?{user:{id:'owner',email:admin?'admin@example.test':'owner@example.test'}}:null,ADMIN_EMAIL:'admin@example.test',escapeHtml:String,fmtMoney:String,supa,toast:(...v)=>toasts.push(v),confirm:()=>true,currentQuoteId:'draft'};
+ const c={$:id=>nodes[id],refreshSession:async()=>session?{user:{id:'owner',email:admin?'admin@example.test':'owner@example.test'}}:null,isAdminSession:()=>admin,escapeHtml:String,fmtMoney:String,supa,toast:(...v)=>toasts.push(v),confirm:()=>true,currentQuoteId:'draft'};
  vm.createContext(c);vm.runInContext(html.slice(html.indexOf('async function loadSaved()'),html.indexOf('async function shareQuoteWithClient(')),c);
  return {c,nodes,calls,toasts,listeners,btn,rows};
 }
@@ -23,8 +23,8 @@ test('adatbázis-védelem hibája nem válik sikerüzenetté',async()=>{const x=
 test('bejelentkezés nem oldja fel az elfogadott ajánlat vagy hibás bevitel miatti tiltást',async()=>{
  const control=(disabled,title)=>{const attrs={};if(title!==undefined)attrs.title=title;return {disabled,dataset:{},closest:()=>null,hasAttribute:k=>Object.hasOwn(attrs,k),getAttribute:k=>attrs[k]??null,setAttribute:(k,v)=>attrs[k]=v,removeAttribute(k){delete attrs[k];if(k.startsWith('data-'))delete this.dataset[k.slice(5).replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]}}};
  const free=control(false),accepted=control(true,'Elfogadott ajánlat védett'),invalid=control(true,'Hiányzó mennyiség'),controls=[free,accepted,invalid];
- const c={document:{querySelectorAll:s=>s.startsWith('main ')?controls:controls.filter(x=>x.dataset.authLocked==='1'),querySelector:()=>({})},$:()=>null,ADMIN_EMAIL:'admin@example.test',MutationObserver:class{observe(){}disconnect(){}}};
+ const c={document:{querySelectorAll:s=>s.startsWith('main ')?controls:controls.filter(x=>x.dataset.authLocked==='1'),querySelector:()=>({})},$:()=>null,isAdminSession:s=>s?.user?.id==='admin-user',MutationObserver:class{observe(){}disconnect(){}}};
  vm.createContext(c);vm.runInContext(html.slice(html.indexOf('let guestGateObserver ='),html.indexOf('function renderAuthNav(')),c);
- await c.applyUsageGate(null);c.lockGuestControls();assert.ok(controls.every(x=>x.disabled));await c.applyUsageGate({user:{email:'admin@example.test'}});
+ await c.applyUsageGate(null);c.lockGuestControls();assert.ok(controls.every(x=>x.disabled));await c.applyUsageGate({user:{id:'admin-user',email:'changed@example.test'}});
  assert.equal(free.disabled,false);assert.equal(free.hasAttribute('title'),false);assert.equal(accepted.disabled,true);assert.equal(accepted.getAttribute('title'),'Elfogadott ajánlat védett');assert.equal(invalid.disabled,true);assert.equal(invalid.getAttribute('title'),'Hiányzó mennyiség');assert.ok(controls.every(x=>!x.dataset.authLocked));
 });

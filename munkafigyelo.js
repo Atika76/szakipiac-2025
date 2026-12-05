@@ -158,7 +158,7 @@ function urlBase64ToUint8Array(base64String) {
   return Uint8Array.from([...atob(base64)].map(char => char.charCodeAt(0)));
 }
 
-export function createMunkafigyelo({ client, showToast = () => {}, trackEvent = () => {}, adminEmail = "" }) {
+export function createMunkafigyelo({ client, showToast = () => {}, trackEvent = () => {} }) {
   let root = null;
   let activeType = "all";
   let allLeads = [];
@@ -539,8 +539,8 @@ export function createMunkafigyelo({ client, showToast = () => {}, trackEvent = 
 
   async function renderAdmin(panel, session) {
     if (!panel) return;
-    const email = (session?.user?.email || "").toLowerCase();
-    if (!session?.user || (adminEmail && email !== adminEmail.toLowerCase())) {
+    const role = session?.user?.id ? await client.rpc("sp360_admin") : {data:false};
+    if (!session?.user || role.error || role.data !== true) {
       panel.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-6 text-slate-600">A Munkafigyelő admin rész csak adminnak látszik.</div>`;
       return;
     }

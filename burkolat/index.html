@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head><script src="/360/shell.js"></script><script src="/360/local-mode.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Burkoló lapkiosztó</title>
+    <meta
+      name="description"
+      content="Burkoló lapkiosztás, vágáslista és anyagszükséglet számítása több felülethez."
+    />
+    <meta name="theme-color" content="#1497d4" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    
+    <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="/burkolat/sp360.webmanifest"><link rel="stylesheet" href="/360/app.css"><script defer src="/360/install.js" data-scope="/burkolat/" data-worker="/burkolat/service-worker.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+  <body class="sp-shell-page"><div id="sp-site-header" data-active="apps"></div><script>window.SP360_SHELL.mount();</script>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Burkoló segédprogram</p>
+          <h1>Burkoló lapkiosztó</h1>
+          <p>
+            Saját használatra készült gyors számoló: lapkiosztás, vágáslista, doboz, ragasztó,
+            fugázó, talp/papucs, ék, lábazat, nyíláslevonás és több felület összesítése.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel quick-panel">
+        <h2>Gyors számítás telefonra</h2>
+        <p class="panel-text">Ha csak gyorsan kell anyagot becsülni, ezt használd. Az „Átemelés” gombbal beteszi a fő számításba.</p>
+        <div class="grid quick-grid">
+          <label>Hossz
+            <span class="input-row"><input id="quickLength" type="number" min="0.1" step="0.01" value="7" /><small>m</small></span>
+          </label>
+          <label>Szélesség
+            <span class="input-row"><input id="quickWidth" type="number" min="0.1" step="0.01" value="3" /><small>m</small></span>
+          </label>
+          <label>Lap hosszabb oldala
+            <span class="input-row"><input id="quickTileLong" type="number" min="1" step="1" value="60" /><small>cm</small></span>
+          </label>
+          <label>Lap rövidebb oldala
+            <span class="input-row"><input id="quickTileShort" type="number" min="1" step="1" value="30" /><small>cm</small></span>
+          </label>
+          <label>Ráhagyás
+            <span class="input-row"><input id="quickWaste" type="number" min="0" step="1" value="10" /><small>%</small></span>
+          </label>
+          <label>Doboz tartalma
+            <span class="input-row"><input id="quickBoxM2" type="number" min="0" step="0.01" value="1.44" /><small>m²</small></span>
+          </label>
+          <label>Lap / doboz
+            <span class="input-row"><input id="quickBoxPieces" type="number" min="0" step="1" value="8" /><small>db</small></span>
+          </label>
+          <label>Ragasztó
+            <span class="input-row"><input id="quickAdhesiveRate" type="number" min="0" step="0.1" value="5" /><small>kg/m²</small></span>
+          </label>
+          <label>Zsák
+            <span class="input-row"><input id="quickBagSize" type="number" min="1" step="1" value="25" /><small>kg</small></span>
+          </label>
+        </div>
+        <div class="quick-actions">
+          <button id="quickToMainButton" type="button">Átemelés a fő számításba</button>
+        </div>
+        <div id="quickResults" class="quick-results"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Alap adatok</h2>
+        <div class="grid">
+          <label>Projekt neve
+            <input id="projectName" type="text" value="Burkolatszámítás" />
+          </label>
+          <label>Helyiség / felület neve
+            <input id="surfaceName" type="text" value="Fürdő padló" />
+          </label>
+          <label>Burkolandó felület hossza
+            <span class="input-row"><input id="areaLength" type="number" min="0.1" step="0.01" value="7" /><small>m</small></span>
+          </label>
+          <label>Burkolandó felület szélessége
+            <span class="input-row"><input id="areaWidth" type="number" min="0.1" step="0.01" value="3" /><small>m</small></span>
+          </label>
+          <label>Lap egyik oldala
+            <span class="input-row"><input id="tileLong" type="number" min="1" step="1" value="60" /><small>cm</small></span>
+          </label>
+          <label>Lap másik oldala
+            <span class="input-row"><input id="tileShort" type="number" min="1" step="1" value="30" /><small>cm</small></span>
+          </label>
+          <label>Fuga / papucs méret
+            <select id="joint">
+              <option value="1">1 mm</option>
+              <option value="2" selected>2 mm</option>
+              <option value="3">3 mm</option>
+              <option value="5">5 mm</option>
+            </select>
+          </label>
+          <label>Szélső dilatáció / hézag
+            <span class="input-row"><input id="edgeGap" type="number" min="0" step="1" value="0" /><small>mm</small></span>
+          </label>
+          <label>Minimum elfogadott vágás
+            <span class="input-row"><input id="minCut" type="number" min="0" step="1" value="80" /><small>mm</small></span>
+          </label>
+          <label>Lap iránya
+            <select id="orientation">
+              <option value="long-length" selected>Első megadott oldal a felület hosszában</option>
+              <option value="long-width">Első megadott oldal a felület szélességében</option>
+            </select>
+          </label>
+          <label>Mintázat
+            <select id="pattern">
+              <option value="straight" selected>Egyenes kiosztás</option>
+              <option value="running-bond">Kötésben rakás (félkötés)</option>
+              <option value="diagonal">Átlós kiosztás (becslés)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Kiosztás módja</h2>
+        <div class="grid two">
+          <label>Felület hossza irány
+            <select id="lengthMode">
+              <option value="center" selected>Középre igazítva, két oldalt egyforma</option>
+              <option value="full">Egész lappal indul</option>
+            </select>
+          </label>
+          <label>Felület szélessége irány
+            <select id="widthMode">
+              <option value="center">Középre igazítva, két oldalt egyforma</option>
+              <option value="full" selected>Egész lappal indul</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Anyag, doboz, talp és ék</h2>
+        <div class="grid">
+          <label>Ráhagyás
+            <span class="input-row"><input id="waste" type="number" min="0" step="1" value="10" /><small>%</small></span>
+          </label>
+          <label>Doboz tartalma
+            <span class="input-row"><input id="boxM2" type="number" min="0" step="0.01" value="1.44" /><small>m²</small></span>
+          </label>
+          <label>Lap / doboz
+            <span class="input-row"><input id="boxPieces" type="number" min="0" step="1" value="8" /><small>db</small></span>
+          </label>
+          <label>Ragasztófelhasználás
+            <span class="input-row"><input id="adhesiveRate" type="number" min="0" step="0.1" value="5" /><small>kg/m²</small></span>
+          </label>
+          <label>Ragasztó zsák
+            <span class="input-row"><input id="bagSize" type="number" min="1" step="1" value="25" /><small>kg</small></span>
+          </label>
+          <label>Lap vastagsága fugához
+            <span class="input-row"><input id="tileThickness" type="number" min="1" step="1" value="8" /><small>mm</small></span>
+          </label>
+          <label>Fugázó sűrűség szorzó
+            <span class="input-row"><input id="groutDensity" type="number" min="1" step="0.1" value="1.6" /><small></small></span>
+          </label>
+          <label>Papucs számítás
+            <select id="clipMode">
+              <option value="1" selected>Normál kiosztás</option>
+              <option value="1.35">Sűrűbb kiosztás nagyobb laphoz</option>
+              <option value="0.75">Takarékos becslés</option>
+            </select>
+          </label>
+          <label>Papucs osztástáv
+            <span class="input-row"><input id="clipSpacing" type="number" min="150" step="10" value="350" /><small>mm</small></span>
+          </label>
+          <label>Széleknél papucs
+            <select id="edgeClipMode">
+              <option value="no" selected>Csak belső fugáknál</option>
+              <option value="yes">Belső fugák + szélek</option>
+            </select>
+          </label>
+          <label>Papucs tartalék
+            <span class="input-row"><input id="clipWaste" type="number" min="0" step="1" value="10" /><small>%</small></span>
+          </label>
+          <label>Ék arány
+            <span class="input-row"><input id="wedgeRatio" type="number" min="5" max="100" step="5" value="25" /><small>%</small></span>
+          </label>
+          <label>Minimum ék készlet
+            <span class="input-row"><input id="wedgeMin" type="number" min="0" step="10" value="100" /><small>db</small></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Saját gyakori anyagbeállítások</h2>
+        <p class="panel-text">Itt elmentheted például a 60×30-as, 60×60-as vagy 120×60-as laphoz tartozó megszokott beállításokat.</p>
+        <div class="preset-row">
+          <input id="presetName" type="text" placeholder="Pl. 60×30 lap, 2 mm papucs" />
+          <select id="presetSelect"></select>
+          <button id="savePresetButton" type="button">Beállítás mentése</button>
+          <button id="loadPresetButton" type="button">Betöltés</button>
+          <button id="deletePresetButton" type="button">Törlés</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Nyíláslevonás és lábazat</h2>
+        <p class="panel-text">Falburkolásnál ide írd az ajtót, ablakot vagy más kivonandó részt. Padlónál hagyd nullán.</p>
+        <div class="openings-grid">
+          <div class="small-head">Kivonandó rész</div>
+          <div class="small-head">Szélesség</div>
+          <div class="small-head">Magasság</div>
+          <div class="small-head">Darab</div>
+          <input id="opening1Name" type="text" value="Ajtó" aria-label="Első nyílás neve" />
+          <span class="input-row"><input id="opening1Width" type="number" min="0" step="0.01" value="0" aria-label="Első nyílás szélessége méterben" /><small>m</small></span>
+          <span class="input-row"><input id="opening1Height" type="number" min="0" step="0.01" value="0" aria-label="Első nyílás magassága méterben" /><small>m</small></span>
+          <input id="opening1Count" type="number" min="0" step="1" value="1" aria-label="Első nyílás darabszáma" />
+          <input id="opening2Name" type="text" value="Ablak" aria-label="Második nyílás neve" />
+          <span class="input-row"><input id="opening2Width" type="number" min="0" step="0.01" value="0" aria-label="Második nyílás szélessége méterben" /><small>m</small></span>
+          <span class="input-row"><input id="opening2Height" type="number" min="0" step="0.01" value="0" aria-label="Második nyílás magassága méterben" /><small>m</small></span>
+          <input id="opening2Count" type="number" min="0" step="1" value="1" aria-label="Második nyílás darabszáma" />
+          <input id="opening3Name" type="text" value="Egyéb" aria-label="Harmadik nyílás neve" />
+          <span class="input-row"><input id="opening3Width" type="number" min="0" step="0.01" value="0" aria-label="Harmadik nyílás szélessége méterben" /><small>m</small></span>
+          <span class="input-row"><input id="opening3Height" type="number" min="0" step="0.01" value="0" aria-label="Harmadik nyílás magassága méterben" /><small>m</small></span>
+          <input id="opening3Count" type="number" min="0" step="1" value="1" aria-label="Harmadik nyílás darabszáma" />
+        </div>
+        <div class="grid skirting-grid">
+          <label>Lábazat / szegély
+            <select id="skirtingEnabled">
+              <option value="no" selected>Nem számolom</option>
+              <option value="yes">Számolja hozzá</option>
+            </select>
+          </label>
+          <label>Lábazat hossza
+            <span class="input-row"><input id="skirtingPerimeter" type="number" min="0" step="0.01" value="0" /><small>m</small></span>
+            <small class="help">0 esetén a program a helyiség kerületével számol.</small>
+          </label>
+          <label>Ajtónyílás levonás
+            <span class="input-row"><input id="skirtingDoor" type="number" min="0" step="0.01" value="0" /><small>m</small></span>
+          </label>
+          <label>Lábazat magasság
+            <span class="input-row"><input id="skirtingHeight" type="number" min="1" step="1" value="10" /><small>cm</small></span>
+          </label>
+          <label>Lábazat ráhagyás
+            <span class="input-row"><input id="skirtingWaste" type="number" min="0" step="1" value="10" /><small>%</small></span>
+          </label>
+        </div>
+      </section>
+
+      <section id="validationMessages" class="validation-messages" aria-live="polite" hidden></section>
+
+      <section class="calculate-box">
+        <div class="action-buttons">
+          <button id="calculateButton" type="button">Számítás / frissítés</button>
+          <button id="addSurfaceButton" type="button">Felület hozzáadása</button>
+          <button id="saveProjectButton" type="button">Projekt mentése</button>
+          <button id="exportProjectButton" type="button">Mentés fájlba</button>
+          <button id="importProjectButton" type="button">Projekt megnyitása</button>
+          <button id="copySummaryButton" type="button">Összesítő másolása</button>
+          <button id="printButton" type="button">Nyomtatás / PDF</button>
+        </div>
+        <div>
+          <p>
+            A számítás gépelés közben is frissül. A mentett projekt és a JSON fájl tartalmazza a több felület összesítőt is.
+          </p>
+          <div class="save-row">
+            <select id="savedProjects"></select>
+            <button id="loadProjectButton" type="button">Betöltés</button>
+            <button id="deleteProjectButton" type="button">Törlés</button>
+          </div>
+        </div>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+      </section>
+
+      <section id="eredmenyek" class="results">
+        <article class="card primary">
+          <h2>Lapkiosztás</h2>
+          <div id="layoutResults"></div>
+        </article>
+        <article class="card">
+          <h2>Anyagok</h2>
+          <div id="materialResults"></div>
+        </article>
+        <article class="card wide">
+          <h2>Vágáslista</h2>
+          <div id="cutListResults"></div>
+        </article>
+        <article class="card wide optimization-card">
+          <h2>Hulladék optimalizálás</h2>
+          <div id="optimizationResults"></div>
+        </article>
+        <article class="card wide summary-card">
+          <h2>Több felület összesítő</h2>
+          <div id="surfaceSummaryResults"></div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="visual-head">
+          <h2>Egyszerű rajz</h2>
+          <p>Nem méretarányos műszaki terv, de gyorsan megmutatja, hol vannak a vágások.</p>
+        </div>
+        <div id="drawing" class="drawing"></div>
+      </section>
+    </main>
+
+    <div id="actionToast" class="action-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="calculation-core.js"></script>
+    <script src="app.js"></script>
+  <script defer src="/360/vendor/supabase.js"></script><script defer src="/360/config.js"></script><script defer src="/360/common.js"></script><script defer src="/360/project-cloud.js" data-app="burkolat"></script><div id="sp-site-footer"></div></body>
+</html>

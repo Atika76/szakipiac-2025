@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="hu">
-<head>
+<head><script src="/360/shell.js"></script><script src="/360/local-mode.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Szakember profil – SzakiPiac 360</title>
   <link rel="icon" type="image/png" href="logo.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/360/vendor/tailwind.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/360/vendor/supabase.js"></script>
   <style>body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f7fafc}</style>
 
   <meta name="description" content="Nyilvános szakember profil, értékelések és kapcsolatfelvétel a SzakiPiacon." />
@@ -26,10 +26,10 @@
   <meta name="twitter:description" content="Nyilvános szakember profil, értékelések és kapcsolatfelvétel a SzakiPiacon." />
   <meta name="twitter:image" content="https://szakipiac-2025.hu/og-szakipiac-2025.jpg" />
   <meta name="robots" content="noindex,follow" />
-</head>
-<body class="text-gray-900">
+<script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<body class="sp-shell-page text-gray-900"><div id="sp-site-header" data-active=""></div><script>window.SP360_SHELL.mount();</script>
 
-<header class="bg-white shadow sticky top-0 z-40">
+<header class="sp-app-toolbar bg-white shadow sticky top-0 z-40">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
     <a href="index.html#home" class="flex items-center gap-2 font-bold text-lg">
       <img src="szakipiac-logo-promo.png" class="h-9" alt="SzakiPiac" />
@@ -160,7 +160,7 @@
   // ====== Supabase config (ugyanaz, mint index.html) ======
   const SUPABASE_URL = "https://bxtpnotswnwrbycvfypz.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Mb8TFdTfXZqemImigup9Ig_RpJhUrx8";
-  const ADMIN_EMAIL = "atika.76@windowslive.com";
+
 
   const supaClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
@@ -461,5 +461,5 @@
   };
 })();
 </script>
-</body>
+<div id="sp-site-footer"></div></body>
 </html>

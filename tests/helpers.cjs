@@ -4,7 +4,7 @@ const { stripTypeScriptTypes } = require('node:module');
 function edge(path, deps) {
  let handler;
  const code = fs.readFileSync(path,'utf8').replace(/^import .*;\r?\n/gm,'');
- const context = { Response, Request, Headers, TextEncoder, crypto: require('node:crypto').webcrypto,
+ const context = { Response, Request, Headers, URL, atob, btoa, TextEncoder, crypto: require('node:crypto').webcrypto,
    console, Deno: { env: { get: key => deps.env?.[key] || 'test-only' } },
    serve: fn => {handler=fn}, ...deps };
  vm.runInNewContext(stripTypeScriptTypes(code),context,{filename:path});

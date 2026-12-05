@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="hu">
-<head>
+<head><script src="/360/shell.js"></script><script src="/360/local-mode.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,follow" />
   <title>Árajánlat megtekintése | SzakiPiac</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/360/vendor/supabase.js"></script>
   <style>
     :root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#172033;background:#f4f7f6}*{box-sizing:border-box}body{margin:0}
     .wrap{width:min(920px,calc(100% - 28px));margin:28px auto 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
@@ -22,8 +22,8 @@
     .notice.success{background:#eaf8f1;color:#086b4c}.hidden{display:none}.prose{white-space:pre-wrap;line-height:1.6}.empty{text-align:center;padding:30px 10px}
     @media(max-width:600px){th:nth-child(2),td:nth-child(2){display:none}.actions button{width:100%}}
   </style>
-</head>
-<body>
+<script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<body class="sp-shell-page"><div id="sp-site-header" data-active=""></div><script>window.SP360_SHELL.mount();</script>
   <main class="wrap">
     <div class="brand"><div class="logo">SZ</div><div><strong>SzakiPiac</strong><div class="muted">Online árajánlat</div></div></div>
     <div id="state" class="card empty"><strong>Az ajánlat betöltése folyamatban…</strong></div>
@@ -83,5 +83,5 @@
       feedback(decision==="accepted"?"Köszönjük, az ajánlat elfogadását rögzítettük.":"Az ajánlat elutasítását rögzítettük.","success");setTimeout(load,700)}
     $("acceptBtn").addEventListener("click",()=>decide("accepted"));$("rejectBtn").addEventListener("click",()=>decide("rejected"));load();
   </script>
-</body>
+<div id="sp-site-footer"></div></body>
 </html>

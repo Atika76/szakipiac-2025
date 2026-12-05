@@ -1,0 +1,11 @@
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization,apikey,content-type","Access-Control-Allow-Methods":"POST,OPTIONS","Content-Type":"application/json"};
+serve(async req=>{if(req.method==='OPTIONS')return new Response('ok',{headers});if(req.method!=='POST')return new Response('{}',{status:405,headers});
+ try{const url=Deno.env.get('SUPABASE_URL')||'',anon=Deno.env.get('SUPABASE_ANON_KEY')||'',key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'';
+ const client=createClient(url,anon,{global:{headers:{Authorization:req.headers.get('Authorization')||''}}});const {data,error}=await client.auth.getUser();
+ const role=await client.rpc('sp360_admin');
+ if(error||!data.user?.id||role.error||role.data!==true)return new Response('{"error":"forbidden"}',{status:403,headers});
+ const response=await fetch(url+'/functions/v1/360-notifications',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:'{}'});
+ return new Response(await response.text(),{status:response.status,headers});
+ }catch{return new Response('{"error":"dispatch_unavailable"}',{status:503,headers})}});

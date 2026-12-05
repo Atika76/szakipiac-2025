@@ -112,8 +112,8 @@
     const client = options.client;
     const session = options.session;
     const toast = options.showToast || (() => {});
-    const adminEmail = String(options.adminEmail || "").toLowerCase();
-    const isAdmin = String(session?.user?.email || "").toLowerCase() === adminEmail;
+    const adminRole = session?.user?.id ? await client.rpc("sp360_admin") : {data:false};
+    const isAdmin = !adminRole.error && adminRole.data === true;
     let entitlement = null;
     let usage = 0;
     let workspace = [];
@@ -225,16 +225,18 @@
         window.paypal.Buttons({
           style: { layout: "vertical", shape: "rect", label: "pay" },
           createOrder: async () => {
-            const { data, error } = await client.functions.invoke("paypal-order", { body: { action: "create", product_code: productCode } });
+            const { data, error } = await client.functions.invoke("paypal-order", { body: { action: "create", product_code: productCode, request_id: window.SP360_CHECKOUT.request(session.user.id,productCode) } });
             if (error || !data?.order_id) throw new Error(data?.error || error?.message || "A PayPal-rendelés nem indult el.");
             return data.order_id;
           },
           onApprove: async data => {
             const result = await client.functions.invoke("paypal-order", { body: { action: "capture", order_id: data.orderID } });
             if (result.error || !result.data?.verified) return toast(result.data?.error || result.error?.message || "A fizetés ellenőrzése nem sikerült.", "error");
+            window.SP360_CHECKOUT.clear(session.user.id,productCode);
             toast(successText, "success");
             await render(container, options);
           },
+          onCancel: () => window.SP360_CHECKOUT.clear(session.user.id,productCode),
           onError: error => toast(error?.message || "PayPal-hiba történt.", "error")
         }).render(selector);
       };

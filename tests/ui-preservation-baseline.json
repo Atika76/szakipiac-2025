@@ -1,0 +1,614 @@
+[
+  {
+    "file": "360/account.js",
+    "sha256": "74ea46a3027d1522dcc92f1cebb002e17d9de10b4d0db7d839b05498da0627e8",
+    "sha256_lf": "50cccf713ed8679a22da271302ac70b8a6c78c3eb400cad99d8e9cb72e5cd6ba"
+  },
+  {
+    "file": "360/admin.js",
+    "sha256": "090a56a24105d4866a447c8ee6d53f0ca9d7d52e45c1e74cc954e2a61b1129b1",
+    "sha256_lf": "682c13d5be2a637d03ab27de37fa06569aaf8beb7cc932824f9d6d442270b620"
+  },
+  {
+    "file": "360/checkout.js",
+    "sha256": "c526cdd463e967ee6924baade71e65ab53828a65623dbe23c26a4306aabd1713",
+    "sha256_lf": "c526cdd463e967ee6924baade71e65ab53828a65623dbe23c26a4306aabd1713"
+  },
+  {
+    "file": "360/config.js",
+    "sha256": "69e23ec4688278e7d1c4932011ec1c16af401f9af075ab9a4928b30893793e33",
+    "sha256_lf": "7f3c1f09c93374bce77dbf0fb395273b048bd851dc136b8a2682f492d547a87d"
+  },
+  {
+    "file": "360/drywall-account.js",
+    "sha256": "e2e624d53086f95cb686c52f02a48d7c4460cb057ac1ef685ecf5f450be7aec5",
+    "sha256_lf": "2eba7ecb5beec5eeac9aed0294ea3c9acca7ee8ad49ca82fb19b4639e65b2264"
+  },
+  {
+    "file": "360/local-mode.js",
+    "sha256": "f2cb5e48089c9628ea1178de11786c04d4534557abfee546f7d6fa533083d5ae",
+    "sha256_lf": "054a23e39f8c719cc655d1131aa26b4ad7525125de575f4039288e0c8ad949cd"
+  },
+  {
+    "file": "360/purchases.js",
+    "sha256": "e05966edde39a6d6dddd80ba472f362aa2784f9604a27cf632d66316b1ad4fb2",
+    "sha256_lf": "b01304b52bdecfdde7b4034fa9a7657ce8c8015c68ae6b123cb475ae26a170ba"
+  },
+  {
+    "file": "burkolat/app.js",
+    "sha256": "6d3052a7a17da550527065bb0d3c80a776d06adca415721ddfe2811e97ffde1f",
+    "sha256_lf": "6d3052a7a17da550527065bb0d3c80a776d06adca415721ddfe2811e97ffde1f"
+  },
+  {
+    "file": "burkolat/calculation-core.js",
+    "sha256": "47044f4572f90e97445621fc2cad0cfc92bb14f3f7be7a7e77c28e4757375901",
+    "sha256_lf": "47044f4572f90e97445621fc2cad0cfc92bb14f3f7be7a7e77c28e4757375901"
+  },
+  {
+    "file": "energia/main.js",
+    "sha256": "7036623be9fd0e73a55fc1c528433f409dc930470b86a49036c72cb3d9f79a5e",
+    "sha256_lf": "3706e24f7b7cae93bda471ddfa995a2d90384c06f9a0ee5456967b5d094469f5"
+  },
+  {
+    "file": "gipszkarton/account.js",
+    "sha256": "55e53a87233616c70e92cff86d3c96ccc5b0ca54e411be9a74065a03bbeda6d4",
+    "sha256_lf": "55e53a87233616c70e92cff86d3c96ccc5b0ca54e411be9a74065a03bbeda6d4"
+  },
+  {
+    "file": "gipszkarton/advanced.js",
+    "sha256": "d3147de0d8883e86e7b1fb774e6c42cb1ad2d5298f52bbcc2ce11961d210eb11",
+    "sha256_lf": "d3147de0d8883e86e7b1fb774e6c42cb1ad2d5298f52bbcc2ce11961d210eb11"
+  },
+  {
+    "file": "gipszkarton/app.js",
+    "sha256": "411a36e6917a4ee41a0c879e698f317bb03d67951b4a88ab751498dab796dc06",
+    "sha256_lf": "411a36e6917a4ee41a0c879e698f317bb03d67951b4a88ab751498dab796dc06"
+  },
+  {
+    "file": "gipszkarton/ceiling-rules.js",
+    "sha256": "d16cf7008914201c25d7bda2eb7e60a680e5704d1f13b9c78c2b851776de2289",
+    "sha256_lf": "d16cf7008914201c25d7bda2eb7e60a680e5704d1f13b9c78c2b851776de2289"
+  },
+  {
+    "file": "gipszkarton/engine.js",
+    "sha256": "7a1053c631a33eb0304dee194fd33f06a43d152031ce1a64fd5c5ba06a50ab9e",
+    "sha256_lf": "7a1053c631a33eb0304dee194fd33f06a43d152031ce1a64fd5c5ba06a50ab9e"
+  },
+  {
+    "file": "gipszkarton/experience.js",
+    "sha256": "daea184c96af96dab3c2568055de4eee398b9a4e4fcbc84784d1c5d268adfea6",
+    "sha256_lf": "daea184c96af96dab3c2568055de4eee398b9a4e4fcbc84784d1c5d268adfea6"
+  },
+  {
+    "file": "gipszkarton/plans.js",
+    "sha256": "50a5e1ff22c8fb3fcf06553ee21c23586f0c1ffff0910eebd75b83cdb4c33319",
+    "sha256_lf": "50a5e1ff22c8fb3fcf06553ee21c23586f0c1ffff0910eebd75b83cdb4c33319"
+  },
+  {
+    "file": "gipszkarton/project-bridge.js",
+    "sha256": "832aeea942c343b9c047d83fd234563a5ff52b9f0f98500e7a090bef3175e5ea",
+    "sha256_lf": "832aeea942c343b9c047d83fd234563a5ff52b9f0f98500e7a090bef3175e5ea"
+  },
+  {
+    "file": "gipszkarton/project-engine.js",
+    "sha256": "1a1daabbe166a40e8ba5e4c2d1b5c54d9ceaf52e6d356e762892949594ab2e1f",
+    "sha256_lf": "1a1daabbe166a40e8ba5e4c2d1b5c54d9ceaf52e6d356e762892949594ab2e1f"
+  },
+  {
+    "file": "gipszkarton/project.js",
+    "sha256": "6de194163b0a9dd4043b20f9bb93a66bbeab2cc6ce93c390a93198a9f5d4fbd7",
+    "sha256_lf": "6de194163b0a9dd4043b20f9bb93a66bbeab2cc6ce93c390a93198a9f5d4fbd7"
+  },
+  {
+    "file": "gipszkarton/seam-layout.js",
+    "sha256": "188a029dae9442f67d7cc1d9db9890845836b6c90ac7257db91ac5ddda6588a5",
+    "sha256_lf": "188a029dae9442f67d7cc1d9db9890845836b6c90ac7257db91ac5ddda6588a5"
+  },
+  {
+    "file": "munkafigyelo.js",
+    "sha256": "444a10a1b665d5ffe1e6aa7aa6943ad4defbdb0c0edecf0506f3c8f5b3a39b4c",
+    "sha256_lf": "2f184bfd87314b71ac0545454c7cad86e03467ac7c4e7de7fa132279c8f8585c"
+  },
+  {
+    "file": "supabase/admin_analytics.sql",
+    "sha256": "0a5d8d350c02dfebc6712a2254b06c8fc164e83395cc74d1c461b54427b2d758",
+    "sha256_lf": "0a5d8d350c02dfebc6712a2254b06c8fc164e83395cc74d1c461b54427b2d758"
+  },
+  {
+    "file": "supabase/admin_user_packages.sql",
+    "sha256": "a80c85f09c6e88ada752a057c8ec013075da4c083dfa6768ff780882b24b77b9",
+    "sha256_lf": "b7f9b5b8d695855372a446e4bf43f78a4f1343eb0a8f2ecbcff1445986aaad64"
+  },
+  {
+    "file": "supabase/ajanlat_elfogadas.sql",
+    "sha256": "f1f55288285ec769e228336b56e642a70a2b2d680c78b78d594d1261c00f4fcb",
+    "sha256_lf": "f1f55288285ec769e228336b56e642a70a2b2d680c78b78d594d1261c00f4fcb"
+  },
+  {
+    "file": "supabase/ajanlatok_schema.sql",
+    "sha256": "e50eda3ee99b0c86306b8ebcc4023d5c523b979a332b7fe921ae17d8e76d7170",
+    "sha256_lf": "f8a62ce008e48cd56a88beb2722b17265aa915b42c2f105bc948724ac00554a9"
+  },
+  {
+    "file": "supabase/authenticated_features.sql",
+    "sha256": "668ce37bb31723c62fe4d72bbbd3b435b8eb024a52011af8025bf89a0323801e",
+    "sha256_lf": "668ce37bb31723c62fe4d72bbbd3b435b8eb024a52011af8025bf89a0323801e"
+  },
+  {
+    "file": "supabase/config.toml",
+    "sha256": "a1cd44549775422a1c62bdcf4090f825b8acb1b21643f6e65d87efd72f4d7846",
+    "sha256_lf": "179e23af231244ac2c22ba1ffd789d40c92a34ad878e0b86d2ea94bcb348ec4e"
+  },
+  {
+    "file": "supabase/functions/360-dispatch/index.ts",
+    "sha256": "6396eb14f407f76c5eaa781e78a18929d76430964308f4e44ca0f64136a0b034",
+    "sha256_lf": "b107a86e70bb14fbe7b2ba5fa02284700dfb411275e4fb05c5bd7dde4a676882"
+  },
+  {
+    "file": "supabase/functions/360-notifications/index.ts",
+    "sha256": "aa1a1b374cc4d35ce72d87c7b39d5c03244d5da059af1f340cce136527968aba",
+    "sha256_lf": "aa1a1b374cc4d35ce72d87c7b39d5c03244d5da059af1f340cce136527968aba"
+  },
+  {
+    "file": "supabase/functions/admin-users/deno.json",
+    "sha256": "ab0beb33ea8f2e16f5da6edcf5fff1bd61d031e755ffe5de4ca30240477e1734",
+    "sha256_lf": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+  },
+  {
+    "file": "supabase/functions/admin-users/index.ts",
+    "sha256": "de897bfb828329d0652798a08431e6280cd27790d1aa37abb139745c7981354b",
+    "sha256_lf": "38a4cf686ad71743a74649b8c554f88f9dc6a8b3a57b02ca32cd62e652f96546"
+  },
+  {
+    "file": "supabase/functions/generate-ad/.npmrc",
+    "sha256": "2cc495d5b8918533470e2666eccfcc0532a2a75699e8ad7c887163c83322ab55"
+  },
+  {
+    "file": "supabase/functions/generate-ad/deno.json",
+    "sha256": "ab0beb33ea8f2e16f5da6edcf5fff1bd61d031e755ffe5de4ca30240477e1734",
+    "sha256_lf": "5f1c69e365acfb48147f4f9c2806b4228ba91f920fc7723b25185e275bd29537"
+  },
+  {
+    "file": "supabase/functions/generate-ad/index.ts",
+    "sha256": "bd798d5db051f9640243d9c3bde5fa90018675836082dff123b0af8847c2a896",
+    "sha256_lf": "bd798d5db051f9640243d9c3bde5fa90018675836082dff123b0af8847c2a896"
+  },
+  {
+    "file": "supabase/functions/generate-quote-text/index.ts",
+    "sha256": "3d0617e876490c16711939a91b143912b2017f5d62f5d8f6f94efc50b5d32e57",
+    "sha256_lf": "3d0617e876490c16711939a91b143912b2017f5d62f5d8f6f94efc50b5d32e57"
+  },
+  {
+    "file": "supabase/functions/manage-ad-cleanup/index.ts",
+    "sha256": "b0b0b074dc3a285e7b2a0744bec01d3519449775616405511dc1f95df13b2a1f",
+    "sha256_lf": "950f69776e868854ae395474bb03baa822c240cfd12ba1493d0efacd141c57f3"
+  },
+  {
+    "file": "supabase/functions/munkafigyelo-collector/index.ts",
+    "sha256": "939a0c5cb6db875af936551c7f81a90cc122fc835ea5ce9958329771e50debfe",
+    "sha256_lf": "ee508e5df562fb072316860171f97e699dbb92d69fdcee5d288a8265d7a247ff"
+  },
+  {
+    "file": "supabase/functions/munkafigyelo-push/index.ts",
+    "sha256": "fd5926efd4f75f3d8973eafaa2020b4aacd204a8fc7c19748766459c6ac7ecda",
+    "sha256_lf": "696ed118c33cdfc876e13184e4c56c3e4fbeab8957978bb2b68823cd6fb08e2b"
+  },
+  {
+    "file": "supabase/functions/paypal-order/index.ts",
+    "sha256": "f0bf3ad864c8a6a2635eb4f6d54a139b65302675983e7f1c932e07ba19c52bd6",
+    "sha256_lf": "8ed2706f3f86e7715408a4926bb9762da531dc2aa077435be2a61dbb381bdbb9"
+  },
+  {
+    "file": "supabase/functions/send-quote-to-epitesnaplo/index.ts",
+    "sha256": "c72c16d57c56b4dc9b571fabd28872bb6b0cb8eb2aa3da5ad89c4ff985cc6078",
+    "sha256_lf": "6e2ac9ccaac8447a879d815d8d8ab5500a714a3a9055739b0ea53cfbca8971cc"
+  },
+  {
+    "file": "supabase/kivitelezes_pro_schema.sql",
+    "sha256": "212d7231fcd4a429147a765c732420731d371ee64d914a812899e53549069858",
+    "sha256_lf": "37972631d86ca2383ef8e449d4be13ce1216fb01018f42595307078b73c7ddc3"
+  },
+  {
+    "file": "supabase/migrations/202610180001_quote_workflow_stabilization.sql",
+    "sha256": "92aa4fe6ffd5d669b84e26fdd67ae80a16d511563c574012621a83e63e561b87",
+    "sha256_lf": "92aa4fe6ffd5d669b84e26fdd67ae80a16d511563c574012621a83e63e561b87"
+  },
+  {
+    "file": "supabase/migrations/202610180002_project_save_retry.sql",
+    "sha256": "e1edc57e4bcfc5959885d3a43fe6f00c4abd64f6702b8eb7f8b38f04901e7e47",
+    "sha256_lf": "e1edc57e4bcfc5959885d3a43fe6f00c4abd64f6702b8eb7f8b38f04901e7e47"
+  },
+  {
+    "file": "supabase/migrations/202610210001_building_draft_share_guard.sql",
+    "sha256": "ec4955c5a94872e56f1cb00803cbb2280aee0b414729c3ed7ae7aa3b0e49a0a0",
+    "sha256_lf": "ec4955c5a94872e56f1cb00803cbb2280aee0b414729c3ed7ae7aa3b0e49a0a0"
+  },
+  {
+    "file": "supabase/migrations/202610220001_quote_archive.sql",
+    "sha256": "4d984b3b07a4c73aeeb9218617a7cc33d8cf6fbefa02bda7972b895c0adf0a44",
+    "sha256_lf": "4d984b3b07a4c73aeeb9218617a7cc33d8cf6fbefa02bda7972b895c0adf0a44"
+  },
+  {
+    "file": "supabase/migrations/202612040001_360_platform.sql",
+    "sha256": "984dbea9ba28769dc4cf02a3af3af5ccb38bd78c5d556b525c381c7a6f325a8e",
+    "sha256_lf": "590cb1c37b08bb23d216070271d85ad7eae44514516c1cd158b16d877d4c870c"
+  },
+  {
+    "file": "supabase/migrations/202612040002_360_jobs.sql",
+    "sha256": "f492881e0cbb79d9deaaade950e4bcd33f1936f3cf41fa6ac55f1dc88b7c141d",
+    "sha256_lf": "f492881e0cbb79d9deaaade950e4bcd33f1936f3cf41fa6ac55f1dc88b7c141d"
+  },
+  {
+    "file": "supabase/migrations/202612040003_360_catalog.sql",
+    "sha256": "76654df20e8b469cc3279adb9d1f1dbd1151250947ee01b4bf46276b8c1acdbe",
+    "sha256_lf": "55080f16a21c9b01e560963919d8fb9a5dc0cc8212472329b8485d072a7e0543"
+  },
+  {
+    "file": "supabase/migrations/202612040004_360_delivery_guards.sql",
+    "sha256": "d4114f7f8f3540500a4c1eb713e0408b9c3ccbd14cb7f7e52e34b567db76e012",
+    "sha256_lf": "d4114f7f8f3540500a4c1eb713e0408b9c3ccbd14cb7f7e52e34b567db76e012"
+  },
+  {
+    "file": "supabase/migrations/202612040005_360_roles_email.sql",
+    "sha256": "d94caeed129cc563311d0feff8985737870ac3392903927d17ebc6b0e1f36d1e",
+    "sha256_lf": "dae0bd2f8efd7aed037f90b50c886258faf3ab6a09ace4b2ba3e3ef19af3df0d"
+  },
+  {
+    "file": "supabase/migrations/202612040006_360_legacy_write_guard.sql",
+    "sha256": "8a5ad035e935b9a43bbe733aa387510af9cbf5bfcf0d20bd5e4d9f089f8106d4",
+    "sha256_lf": "f17de40c2984aa88d0695514f56b91df98a5154bbe0e2bdb3adf37e4fb648355"
+  },
+  {
+    "file": "supabase/migrations/202612040007_360_ad_package_events.sql",
+    "sha256": "11039ed30256db1157b0c1639402fae5b67653859ee338f0b31a7ceed6171296",
+    "sha256_lf": "11039ed30256db1157b0c1639402fae5b67653859ee338f0b31a7ceed6171296"
+  },
+  {
+    "file": "supabase/migrations/202612040008_360_push_retry.sql",
+    "sha256": "4d2bfc82bc07cbd07800ce0fd5e55e969ffdc2b53be973e6b80806c6a9e67957",
+    "sha256_lf": "4d2bfc82bc07cbd07800ce0fd5e55e969ffdc2b53be973e6b80806c6a9e67957"
+  },
+  {
+    "file": "supabase/migrations/202612040009_360_checkout_retry.sql",
+    "sha256": "6e952ef1d8657ec463e784dc63e923d5da9ddbd6c5017d51771093d7e6d2e919",
+    "sha256_lf": "6e952ef1d8657ec463e784dc63e923d5da9ddbd6c5017d51771093d7e6d2e919"
+  },
+  {
+    "file": "supabase/normaido_kalkulator_migration.sql",
+    "sha256": "79cfd8fc2402089938636bd106a479b1275d8b8a923865687117d34c7ff29987",
+    "sha256_lf": "79cfd8fc2402089938636bd106a479b1275d8b8a923865687117d34c7ff29987"
+  },
+  {
+    "file": "supabase/optional/sp360_preflight.sql",
+    "sha256": "00099ffe43c7d73675ca61c107fdb0d9953a0f488e952f3981504a0b81b77977",
+    "sha256_lf": "27454226577d2d174c146bcfe41b7d6b67e5086f62892c8be3a0380fb02abd83"
+  },
+  {
+    "file": "supabase/optional/sp360_scheduler.sql",
+    "sha256": "939f90df8ef7a495de839be9ea490138389fc4c1c4d46fd5318f5e6e1580da3d",
+    "sha256_lf": "939f90df8ef7a495de839be9ea490138389fc4c1c4d46fd5318f5e6e1580da3d"
+  },
+  {
+    "file": "supabase/price_catalog.sql",
+    "sha256": "07a3f1a505abae228f2f20ab435974918b89e77356866c4f868123e946b9dbc2",
+    "sha256_lf": "07a3f1a505abae228f2f20ab435974918b89e77356866c4f868123e946b9dbc2"
+  },
+  {
+    "file": "supabase/schema_extra.sql",
+    "sha256": "87c86611891500ae6c29dd9ee407c9c0466e47e8aaf12bf3f51199f89cf9388a",
+    "sha256_lf": "49bed9239de240959887f3ce46eeb95fd68418d556046cde545292b0aa4b0b69"
+  },
+  {
+    "file": "supabase/szakipiac_360.sql",
+    "sha256": "39345591bbe7d4ce7bb4c5ec7857d0833aa0a372e1ee9c54f6b4c931839dff04",
+    "sha256_lf": "39345591bbe7d4ce7bb4c5ec7857d0833aa0a372e1ee9c54f6b4c931839dff04"
+  },
+  {
+    "file": "szakipiac-360-tools.js",
+    "sha256": "6d6c43ce5b4e76703900a8a6bcb1aa68d670ab1d8abce7285816e0050863f389",
+    "sha256_lf": "8e057f613fd56fbf4bebe7a0d66b86edfc823f57ab08406c2a1b34468a51a09d"
+  },
+  {
+    "file": "tudastar/book.json",
+    "sha256": "dcfdf3c173201fe26c1315893992fc17ac6547f3453235bf6be02bbc4fa5d31a",
+    "sha256_lf": "dcfdf3c173201fe26c1315893992fc17ac6547f3453235bf6be02bbc4fa5d31a"
+  },
+  {
+    "file": "tudastar/reader.css",
+    "sha256": "d763a311ce36f6f1b08fefc70628e90379ef4b023bef2483444c431fc5b81590",
+    "sha256_lf": "1bae75e9aa8d2955d4f5ffe9403fa97bc136ed78b03766f9fe053a781c9e2207"
+  },
+  {
+    "file": "tudastar/reader.js",
+    "sha256": "a1e38705aa1198bc25bc474dc961d9f593383a1791d80bc748f3a0378fc5eb58",
+    "sha256_lf": "1c85135435db5860e5cb1b0d28173d6b64bcb2af1c42476aa158651fe502cbf4"
+  },
+  {
+    "file": "360/job-preferences-link.js",
+    "sha256": "bd5b71137f57c686c5ac361e532bacac9a591c79f3b06a047c398d2ceff81d90",
+    "sha256_lf": "bd5b71137f57c686c5ac361e532bacac9a591c79f3b06a047c398d2ceff81d90"
+  },
+  {
+    "file": "360/project-cloud.js",
+    "sha256": "81e51f4bc5582e0e03051f08ba7fa1aa3e42f9cc91e2282742c986eb057061a8",
+    "sha256_lf": "ebc621634d28c625e7ccc9452734af8f13664ae55510b3b55128d34226fb0e01"
+  },
+  {
+    "file": "360/tools-page.js",
+    "sha256": "24f8600b2580c5ed7462815900ced679d2df561cb4e41eacfa417269fd8e8bfb",
+    "sha256_lf": "24f8600b2580c5ed7462815900ced679d2df561cb4e41eacfa417269fd8e8bfb"
+  },
+  {
+    "file": "360/unsubscribe.js",
+    "sha256": "9fca7bb041ec7d4e0d7019039eddee0473c60c4147379143ff0bc9bceebdc714",
+    "sha256_lf": "9fca7bb041ec7d4e0d7019039eddee0473c60c4147379143ff0bc9bceebdc714"
+  },
+  {
+    "file": "360/vendor/html2pdf.js",
+    "sha256": "85e6ee9ce246e3ae4424313f7e46a5ed860a28d757811de8dc9c43f306049d65",
+    "sha256_lf": "85e6ee9ce246e3ae4424313f7e46a5ed860a28d757811de8dc9c43f306049d65"
+  },
+  {
+    "file": "360/vendor/supabase.js",
+    "sha256": "41d8bb734a812c41b876a55beb410fe817b5f3910effa2c0cae5199efdd1e474",
+    "sha256_lf": "41d8bb734a812c41b876a55beb410fe817b5f3910effa2c0cae5199efdd1e474"
+  },
+  {
+    "file": "360/vendor/tailwind.js",
+    "sha256": "176e894661aa9cdc9a5cba6c720044cbbf7b8bd80d1c9a142a7c24b1b6c50d15",
+    "sha256_lf": "176e894661aa9cdc9a5cba6c720044cbbf7b8bd80d1c9a142a7c24b1b6c50d15"
+  },
+  {
+    "file": "360/worker.js",
+    "sha256": "e2dbc2dd545d040b3dbf629ca44fdff434f30d98999b5cea8c04cf86ae350f90",
+    "sha256_lf": "e2dbc2dd545d040b3dbf629ca44fdff434f30d98999b5cea8c04cf86ae350f90"
+  },
+  {
+    "file": "tudastar/ELLENORZESI-JELENTES-V12.md",
+    "sha256": "7309c36a02c9faab5ec37328c81291560149e3adcb38f7f97cf8653f5d5c6ffa",
+    "sha256_lf": "5b7bf219b224428977f49f65c8d5b24ec6f16f47eeb101f48b77a20e4d2a1465"
+  },
+  {
+    "file": "tudastar/FELTOLTESI-UTMUTATO-V12.txt",
+    "sha256": "d8bd9ccca222dd77415e8d3a9b957ed31798900dfd999ddb48152278b4ae7b7f",
+    "sha256_lf": "627702a6b6889ebb2cf02a06913fc73fb34fd059f76998ddc5dce0e025b0f79d"
+  },
+  {
+    "file": "tudastar/favicon.svg",
+    "sha256": "4bb3e127e120e43e3c01b54c3dced3a8dcb175accb47c396b6b03112f3405cd4",
+    "sha256_lf": "4bb3e127e120e43e3c01b54c3dced3a8dcb175accb47c396b6b03112f3405cd4"
+  },
+  {
+    "file": "tudastar/images/bontas-sorrend.png",
+    "sha256": "6a9a3dda502f445a0d4effa823bf76cb586fc7f9c06696e123f30c9f72220f5c"
+  },
+  {
+    "file": "tudastar/images/bontas-sorrend.svg",
+    "sha256": "81fddd2be1e3959c605219b05bc10724e1f42a7699bfe18cf30f1c68e547c853",
+    "sha256_lf": "88f9d71ce4f907a56b66e97dcac67a4f8cc16e8d7d59921d9e726f658dfc4dbf"
+  },
+  {
+    "file": "tudastar/images/chapter-07.png",
+    "sha256": "5c72c6cfd1fba5de5ab95c5a9115a1ed735b4cabf8207dd9be8ba86fb701b759"
+  },
+  {
+    "file": "tudastar/images/chapter-07.svg",
+    "sha256": "582e7af58f77b0575fb8ecd8c327cb2cf97e64a53fba755b3c4e72496e34d325",
+    "sha256_lf": "582e7af58f77b0575fb8ecd8c327cb2cf97e64a53fba755b3c4e72496e34d325"
+  },
+  {
+    "file": "tudastar/images_v12/ablak-csomopont.png",
+    "sha256": "aa43fa1ba7a11d3a51a2606ada061655de21175dda52c7237745a1305b6bdbfc"
+  },
+  {
+    "file": "tudastar/images_v12/kulso-kozmu-viz.png",
+    "sha256": "345b4d597fd5df05a15244e6014295bcd1059439cc0ec328e2c3858c07eb8e56"
+  },
+  {
+    "file": "tudastar/images_v12/lepcso-geometria.png",
+    "sha256": "4b9f290efd61c1a1e69aa06e092f89ad1995759ed189e2c90667a4e27d5dd6e1"
+  },
+  {
+    "file": "tudastar/images_v12/mintahaz-folyamat.png",
+    "sha256": "14cba78bcbaf0d1cbcc968d4ea6451fa53cbc110245c257916606986e3a47eaa"
+  },
+  {
+    "file": "tudastar/images_v12/munkasorrend.png",
+    "sha256": "75757dbcf47baa13fbd6a8cb87d240ca5beeaca1468d84a31b68c748afd1daf2"
+  },
+  {
+    "file": "tudastar/images_v12/takara-elotti-ellenorzes.png",
+    "sha256": "c02736eed49c40ba964914ee66d0692563d0ef2f34da7475731ddfaa851b454a"
+  },
+  {
+    "file": "tudastar/images_v12/teto-retegrend.png",
+    "sha256": "dcc15472efb245efc8c214c766fbc78b8ebf6b77866400c7a2fdd754e643b08f"
+  },
+  {
+    "file": "tudastar/images_v12/tuzgatlo-attoresek.png",
+    "sha256": "9798632a6570635179cd1d22372b2bfbc8316fd2f55c563cf59707525c17f1d2"
+  },
+  {
+    "file": "tudastar/images_v12/vizes-helyiseg.png",
+    "sha256": "81ee5f7242ff4f14336c55dad9d2b3ac17dae69773aa67da328b27aa491c62c7"
+  },
+  {
+    "file": "tudastar/images_v5/v5-alapozas-metszet.png",
+    "sha256": "919e8de656a1eaac6d8f4606f0500dc4ef0622c96d08378e08752f709233764a"
+  },
+  {
+    "file": "tudastar/images_v5/v5-alapozas-metszet.svg",
+    "sha256": "b36d6cb38c13420ad4184c6f25dc8a979c4cd62f7fb75e45edcd75057e611076",
+    "sha256_lf": "b36d6cb38c13420ad4184c6f25dc8a979c4cd62f7fb75e45edcd75057e611076"
+  },
+  {
+    "file": "tudastar/images_v5/v5-athidalo-felfekves.png",
+    "sha256": "90a7e534ffbc24e78545981dd5c0350d0028bdc337322183ea90396753724601"
+  },
+  {
+    "file": "tudastar/images_v5/v5-athidalo-felfekves.svg",
+    "sha256": "43ccfb650fb90e03b70b5cf6f698454e760c248f5e61fbb69ef426423105afd2",
+    "sha256_lf": "43ccfb650fb90e03b70b5cf6f698454e760c248f5e61fbb69ef426423105afd2"
+  },
+  {
+    "file": "tudastar/images_v5/v5-bontas-utemezes.png",
+    "sha256": "4ee265b20f54c8e67afa80d288ec46bb472142ff271a60155f8898f051a53a81"
+  },
+  {
+    "file": "tudastar/images_v5/v5-bontas-utemezes.svg",
+    "sha256": "5fb867148fa72fe80469dd9dfa518b724c1ed1255bfb6b62302bba9a8904e07f",
+    "sha256_lf": "d525ba897d8c41b4707165fc0e5305e32aeed99a81ca114b336d1dda9828a9b0"
+  },
+  {
+    "file": "tudastar/images_v5/v5-esztrich-padloretegrend.png",
+    "sha256": "488b26df7df9986c81c3a3a71ef84b707a1e1e0dea09ddb52c1ab6d077e2892f"
+  },
+  {
+    "file": "tudastar/images_v5/v5-esztrich-padloretegrend.svg",
+    "sha256": "654a2a1fffd982f1e0be321ea9d5f1e0da66f220959b4ca0273f6938547e7f85",
+    "sha256_lf": "a62df8ab7e3de62b0b112ae1bf202d2059988f82e4b82b8a90be94316ebcf164"
+  },
+  {
+    "file": "tudastar/images_v5/v5-etics-retegrend.png",
+    "sha256": "c16269bcf5d1ada404743e007318118394c441ab4788138a23333ac311bc8df2"
+  },
+  {
+    "file": "tudastar/images_v5/v5-etics-retegrend.svg",
+    "sha256": "c452f87956f3bfccfddae2c7812f3d8f3dd2974dcfbb516f018666cc828d89d4",
+    "sha256_lf": "b5eac0d5f696d7daadf0aa786e22252f3a3d50be05c02be89f50fea85cc650a1"
+  },
+  {
+    "file": "tudastar/images_v5/v5-falazati-kotes.png",
+    "sha256": "326ed8fe78138422a1a05c17b4880d721937ef6ca41ac77d746566b1e2e768a0"
+  },
+  {
+    "file": "tudastar/images_v5/v5-falazati-kotes.svg",
+    "sha256": "7d0ea4792353463c672f909a7751de45f54faa7b7e7bf7cff7eabcf4cf4eb78e",
+    "sha256_lf": "0acaeab6d71ae01a467178a3eba71524ec88e2019fc1ec6829aa1f4fb8597115"
+  },
+  {
+    "file": "tudastar/images_v5/v5-fodem-alatamasztas.png",
+    "sha256": "a7636be8cd51faba3d2d69bb8a5ce43008ec18c8099946b085608bd8879dafed"
+  },
+  {
+    "file": "tudastar/images_v5/v5-fodem-alatamasztas.svg",
+    "sha256": "b445c10c6cdd5f82833093fb1cb159abc20023d1989a365fd1ce1db7c5820213",
+    "sha256_lf": "e1909474ac17258c9ea4fa90cfbdf6c2ce67114dcf2804eebecaf84512343396"
+  },
+  {
+    "file": "tudastar/images_v5/v5-kemeny-rendszermetszet.png",
+    "sha256": "e649a2dcc7aac47ed3f53eee203593f7819e802da25f856cefa84da860d2e4e4"
+  },
+  {
+    "file": "tudastar/images_v5/v5-kemeny-rendszermetszet.svg",
+    "sha256": "5fe47765598dff6ab05dfeb65eecd0db094d763b5e2f927609ea6b166d79f109",
+    "sha256_lf": "80ef0a4c246c626f613f40ab38e2e4574dfd537bba3fb7101aaec78d2130bfe1"
+  },
+  {
+    "file": "tudastar/images_v5/v5-koszoru-homlokzati-csomopont.png",
+    "sha256": "93635612d75b9cf7521c6cf7c9d46e2768d7c85d9f72cb0a79f1dfc5588a1512"
+  },
+  {
+    "file": "tudastar/images_v5/v5-koszoru-homlokzati-csomopont.svg",
+    "sha256": "de350d17092e50a20a0b741583a0fee822f26a8ecc3d569b2fd9d8f539922073",
+    "sha256_lf": "d740643be7f80a0a661bea094455eb1a666bc97b9d2c03665e75dc34a23f6b5d"
+  },
+  {
+    "file": "tudastar/images_v5/v5-leier-lmf-kiosztas.png",
+    "sha256": "508f9b82670db236c6cabc99713c3f8f04819b21f5cd64fb0904cafeab008792"
+  },
+  {
+    "file": "tudastar/images_v5/v5-leier-lmf-kiosztas.svg",
+    "sha256": "fe4987d63c11820ed43b3ac40a4e20f6f6e9e0be7674ed9ae3441abd8ec06fd1",
+    "sha256_lf": "fe4987d63c11820ed43b3ac40a4e20f6f6e9e0be7674ed9ae3441abd8ec06fd1"
+  },
+  {
+    "file": "tudastar/images_v5/v5-lepcso-geometria.png",
+    "sha256": "d4588db3bcdd2f15ea0c1163aeb6770a7adec0dc05c3fd469a3c1f5215c6c240"
+  },
+  {
+    "file": "tudastar/images_v5/v5-lepcso-geometria.svg",
+    "sha256": "52e82d8efc4db16aabc0f28544c6dfb05cd168f72e3dbb8cca67171456c15dce",
+    "sha256_lf": "fac81a1ec60fa1fd42c88d8edc7a7269efb4214052b009d5c9a4ef6cb7edf2c3"
+  },
+  {
+    "file": "tudastar/images_v5/v5-terburkolat-retegrend.png",
+    "sha256": "2773572fd6eab0ebefea53753ad83272af7149469446e5afb0e7d871cac8d4fd"
+  },
+  {
+    "file": "tudastar/images_v5/v5-terburkolat-retegrend.svg",
+    "sha256": "c42c080aaa79f43ac9ae311678b5efe9eab7f3fc17011c2219b02a168d7670a9",
+    "sha256_lf": "b5034e018e3e89c10ded54b1dec0cafb2e065bfa29dad5b8870a439ec8ec9f61"
+  },
+  {
+    "file": "tudastar/images_v5/v5-vakolat-retegrend.png",
+    "sha256": "e073d9f6b50f65a836d60e7e8f5a9cee4d3c87125a7468a819ffc8b3bd7adcb7"
+  },
+  {
+    "file": "tudastar/images_v5/v5-vakolat-retegrend.svg",
+    "sha256": "09a82759d8022b3843797854aef3cb93517eb29c658dffe7571bc0769beb3009",
+    "sha256_lf": "e68ff4558af4ee863d86d4fba6e81601188a58801a0b7165cce59340f58b7e55"
+  },
+  {
+    "file": "tudastar/images_v5/v5-vasbeton-keresztmetszet.png",
+    "sha256": "db28a35912e6a9d743bcb791e6d36f5294bc378cae0a5eb5a5575159aed5e0fe"
+  },
+  {
+    "file": "tudastar/images_v5/v5-vasbeton-keresztmetszet.svg",
+    "sha256": "dd7f70359c4bdb27d3c08f94a36b0e95fc5a5fb03d40150de40d1a3b2c8d3612",
+    "sha256_lf": "2fb4fa12a10e910f10012c3d1d55005141159afb4e9180b4c71410e8b8bcd4c1"
+  },
+  {
+    "file": "tudastar/images_v5/v5-vizszigeteles-fal-labazat.png",
+    "sha256": "0fa85da501b8e418eaf170edab16895b22dfcf6ecd3a8494d2babfebd54da638"
+  },
+  {
+    "file": "tudastar/images_v5/v5-vizszigeteles-fal-labazat.svg",
+    "sha256": "80f86b28ad62ffff5e8d8f14b3be995562b6e2ef27e7cfd86a7c3274c0812606",
+    "sha256_lf": "0ff9dfa88f195c5bf657e932365e41d0e0b53341329f2146e7a0ed77f4c46831"
+  },
+  {
+    "file": "tudastar/images_v9/etics-halo.png",
+    "sha256": "e3803af437296f911f87ddaf832cb97fa021c66071459e88221f69023dcb2acc"
+  },
+  {
+    "file": "tudastar/images_v9/etics-halo.svg",
+    "sha256": "a4f4cb0d61119a0d6f4dd0350e5197d11e1ea25e607460efdabc402ef7135630",
+    "sha256_lf": "a4f4cb0d61119a0d6f4dd0350e5197d11e1ea25e607460efdabc402ef7135630"
+  },
+  {
+    "file": "tudastar/images_v9/fal-mennyiseg.png",
+    "sha256": "ff788ae241b3475505f49ea8d10eb6685997ef02e092ae89267626a3ac1f163a"
+  },
+  {
+    "file": "tudastar/images_v9/fal-mennyiseg.svg",
+    "sha256": "52f35e4e1f69f2c158e0e75e261e986cc09589530c71a49e7bc0e204c787f918",
+    "sha256_lf": "52f35e4e1f69f2c158e0e75e261e986cc09589530c71a49e7bc0e204c787f918"
+  },
+  {
+    "file": "tudastar/images_v9/m25-ducolas.png",
+    "sha256": "855ad1146c43d4ac1be910a8e778ccb24e53b1ca18298a846d40543aa7b34787"
+  },
+  {
+    "file": "tudastar/images_v9/m25-ducolas.svg",
+    "sha256": "32185a1827c8d7ff6448a39f65fa5907e318c85ecff1f065c5bdaf1f4ea38672",
+    "sha256_lf": "32185a1827c8d7ff6448a39f65fa5907e318c85ecff1f065c5bdaf1f4ea38672"
+  },
+  {
+    "file": "tudastar/images_v9/porotherm-felfekves.png",
+    "sha256": "eb312a77780363ef8d0e6add64e903bc3dce5836038e9c8fcd3bb978ea07eaf3"
+  },
+  {
+    "file": "tudastar/images_v9/porotherm-felfekves.svg",
+    "sha256": "98c671403815afe464fab8c3aa0d167c72b349ab6d6eb6c992287c40abf30672",
+    "sha256_lf": "98c671403815afe464fab8c3aa0d167c72b349ab6d6eb6c992287c40abf30672"
+  },
+  {
+    "file": "tudastar/komuves-mester-mestervizsga-felkeszito-V12.docx",
+    "sha256": "aa2abddbb95630a62446e30e5877b41df3d5ac09886c12fdb01f051ec30450dd"
+  },
+  {
+    "file": "tudastar/komuves-mester-mestervizsga-felkeszito-V12.pdf",
+    "sha256": "62c5aaf3c0e6823f43babb362efd542869422b8bc90589ec2e6c30ae521fa8d9"
+  }
+]

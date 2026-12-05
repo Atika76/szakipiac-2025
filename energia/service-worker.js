@@ -1,0 +1,2 @@
+self.SP360_APP={"id": "energia", "version": "20261204-1", "start": "index.html", "icon": "/energia/sp360-icon-192.png", "assets": ["embed.html", "index.html", "main.js", "sp360-icon-192.png", "sp360-icon-512.png", "sp360.webmanifest", "style.css", "/360/install.js", "/360/app.css", "/360/common.js", "/360/config.js", "/360/vendor/supabase.js", "/energia/style.css", "/energia/sp360.webmanifest", "/energia/main.js", "/360/project-cloud.js", "/360/local-mode.js", "/360/shell.js", "/360/shell.css", "/szakipiac-logo-promo.png"]};
+importScripts("/360/worker.js");

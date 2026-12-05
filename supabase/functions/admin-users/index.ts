@@ -4,7 +4,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-const ADMIN_EMAIL = "atika.76@windowslive.com";
+
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -44,7 +44,9 @@ serve(async (req) => {
     }
 
     const currentUser = await userResponse.json();
-    if (currentUser?.email !== ADMIN_EMAIL) {
+    const roleResponse=await fetch(`${supabaseUrl}/rest/v1/sp360_roles?user_id=eq.${encodeURIComponent(currentUser.id)}&active=eq.true&select=user_id`,{headers:{apikey:serviceRoleKey,Authorization:`Bearer ${serviceRoleKey}`}});
+    const roles=roleResponse.ok?await roleResponse.json():[];
+    if (!Array.isArray(roles) || roles.length===0) {
       return new Response(JSON.stringify({ error: "Forbidden" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 403,

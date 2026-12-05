@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="hu">
-<head>
+<head><script src="/360/shell.js"></script><script src="/360/local-mode.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Építőipari árajánlat-készítő PRO+ | SzakiPiac</title>
 
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/logo.png">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/360/vendor/tailwind.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="/360/vendor/supabase.js"></script>
+  <script src="/360/vendor/html2pdf.js"></script>
 
   <style>
     body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans"; }
@@ -121,30 +121,12 @@
   <meta name="twitter:description" content="Tételes építőipari árajánlat anyag- és munkadíjjal, mennyiségekkel, rezsiórával és áfával. Saját adatok megadása, mentés és PDF a PRO+ kalkulátorban." />
   <meta name="twitter:image" content="https://szakipiac-2025.hu/og-szakipiac-2025.jpg" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-</head>
+<link rel="stylesheet" href="/360/app.css"><script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
 
-<body class="bg-gray-50 text-gray-800">
+<body class="sp-shell-page bg-gray-50 text-gray-800"><div id="sp-site-header" data-active=""></div><script>window.SP360_SHELL.mount();</script>
 
   <!-- HEADER -->
-  <header class="bg-white shadow-md sticky top-0 z-50 no-print">
-    <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <div class="flex items-center gap-3">
-          <a href="index.html#home" class="flex items-center gap-2 font-extrabold text-gray-900">
-            <img class="h-9 w-auto" src="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/szakipiac-logo-promo.png" alt="Logo">
-            <span class="hidden sm:inline">SzakiPiac 360</span>
-          </a>
-        </div>
-
-        <div class="calc-nav-links flex items-center gap-2">
-          <a href="index.html#home" class="px-3 py-2 rounded-md text-sm font-semibold text-gray-600 hover:bg-gray-100">🏠 Főoldal</a>
-          <a href="index.html#feltoltes" class="px-3 py-2 rounded-md text-sm font-semibold text-gray-600 hover:bg-gray-100">📢 Hirdetés</a>
-          <a href="kivitelezes-pro.html" class="px-3 py-2 rounded-md text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100">🏗️ KivitelezésPRO</a>
-          <div id="nav-auth" class="ml-2 text-sm"></div>
-        </div>
-      </div>
-    </nav>
-  </header>
+  <div id="nav-auth" hidden aria-hidden="true"></div>
 
   <!-- TOAST -->
   <div id="toast" class="fixed top-5 right-5 z-[200] text-white py-3 px-5 rounded-lg shadow-xl transform translate-x-[120%] transition-transform duration-300 no-print"></div>
@@ -649,7 +631,10 @@ const SUPABASE_URL = "https://bxtpnotswnwrbycvfypz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Mb8TFdTfXZqemImigup9Ig_RpJhUrx8";
 const supa = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const ADMIN_EMAIL = "atika.76@windowslive.com";
+let adminUserId = null;
+function isAdminSession(session) { return Boolean(session?.user?.id && session.user.id === adminUserId); }
+async function loadAdminRole(session) { adminUserId = null; if(session?.user?.id && supa) { const result=await supa.rpc("sp360_admin"); if(!result.error && result.data===true) adminUserId=session.user.id; } }
+
 
 /* =========================
    3) SEGÉDEK
@@ -1089,6 +1074,7 @@ function importJson(file) {
 async function refreshSession() {
   const res = await supa.auth.getSession();
   window.__session = res;
+  await loadAdminRole(res.data.session);
   return res.data.session;
 }
 
@@ -1129,12 +1115,16 @@ async function applyUsageGate(session) {
     el.removeAttribute("data-auth-title-before");
   });
 
-  let plan = session.user.email === ADMIN_EMAIL ? "admin" : "free";
+  let plan = isAdminSession(session) ? "admin" : "free";
   if (plan !== "admin") {
     const { data } = await supa.from("szakipiac_360_entitlements").select("plan,expires_at").eq("user_id", session.user.id).maybeSingle();
-    if (["basic", "pro"].includes(data?.plan) && (!data.expires_at || new Date(data.expires_at).getTime() >= Date.now())) plan = data.plan;
+    if (["basic", "pro", "bundle"].includes(data?.plan) && (!data.expires_at || new Date(data.expires_at).getTime() >= Date.now())) plan = data.plan;
   }
-  const canSaveAndPdf = ["basic", "pro", "admin"].includes(plan);
+  if (plan !== "admin" && typeof supa.rpc === "function") {
+    const effective = await supa.rpc("sp360_access", {p_app:"ajanlat"});
+    if (!effective.error && effective.data) plan = effective.data.individual ? "pro" : effective.data.plan;
+  }
+  const canSaveAndPdf = ["basic", "pro", "bundle", "admin"].includes(plan);
   gate?.classList.toggle("hidden", canSaveAndPdf);
   if (!canSaveAndPdf && gate) gate.innerHTML = `<div class="font-extrabold">ℹ️ Ingyenes kalkulátorhasználat</div><p class="mt-1 text-sm">Számolni és tájékozódni ingyenesen is lehet. Mentéshez és PDF-készítéshez 360 Alap vagy 360 PRO csomag szükséges.</p><a href="index.html#szakipiac360" class="mt-2 inline-block font-extrabold underline">Csomagok megtekintése</a>`;
   ["btnPrint", "btnPrintBottom", "btnPdfPro", "btnPdfProBottom", "btnSave"].forEach(id => {
@@ -1155,7 +1145,7 @@ function renderAuthNav(session) {
     return;
   }
 
-  const isAdmin = session.user.email === ADMIN_EMAIL;
+  const isAdmin = isAdminSession(session);
   nav.innerHTML = `
     <div class="flex items-center gap-3">
       <span class="text-sm font-extrabold truncate max-w-[180px]">${escapeHtml(session.user.email)}</span>
@@ -1212,7 +1202,7 @@ function renderAuthBox(session) {
     return;
   }
 
-  const isAdmin = session.user.email === ADMIN_EMAIL;
+  const isAdmin = isAdminSession(session);
   box.innerHTML = `
     <div class="space-y-2">
       <div class="text-sm text-gray-700">Belépve mint:</div>
@@ -1313,7 +1303,7 @@ async function loadSaved() {
     return;
   }
 
-  const isAdmin = session.user.email === ADMIN_EMAIL;
+  const isAdmin = isAdminSession(session);
   const showAll = isAdmin && $("savedQuoteScope")?.value === "all";
   const archiveView = $("savedArchiveView")?.value || "active";
   $("savedQuoteScopeControls")?.classList.toggle("hidden", !isAdmin);
@@ -1776,5 +1766,5 @@ boot();
 <script src="epulet-adatfeltoltes.js"></script>
 <script src="epulet-koltsegvetes.js"></script>
 
-</body>
+<div id="sp-site-footer"></div></body>
 </html>

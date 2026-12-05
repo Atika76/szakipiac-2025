@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="hu">
-<head>
+<head><script src="/360/shell.js"></script><script src="/360/local-mode.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Szakemberkeresés térképen, város szerint | SzakiPiac</title>
   <meta name="description" content="Böngészd a SzakiPiac hirdetéseit térképen. Szűrj városra és szakmára, majd nézd meg az adott hirdetés részleteit és kapcsolatfelvételi lehetőségét." />
   <link rel="canonical" href="https://szakipiac-2025.hu/mapa.html" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/360/vendor/tailwind.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/360/vendor/supabase.js"></script>
   <style>
     #map { min-height: 70vh; }
     .ad-card.active { border-color: #16a34a; box-shadow: 0 0 0 2px rgba(22,163,74,.12); }
@@ -20,9 +20,9 @@
   <meta property="og:url" content="https://szakipiac-2025.hu/mapa.html" />
   <meta name="twitter:title" content="Szakemberkeresés térképen, város szerint | SzakiPiac" />
   <meta name="twitter:description" content="Böngészd a SzakiPiac hirdetéseit térképen. Szűrj városra és szakmára, majd nézd meg az adott hirdetés részleteit és kapcsolatfelvételi lehetőségét." />
-</head>
-<body class="bg-slate-50 text-slate-800">
-  <header class="sticky top-0 z-20 bg-white border-b border-slate-200">
+<script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<body class="sp-shell-page bg-slate-50 text-slate-800"><div id="sp-site-header" data-active=""></div><script>window.SP360_SHELL.mount();</script>
+  <header class="sp-app-toolbar sticky top-0 z-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
       <div class="flex items-center gap-3">
         <img src="logo.png" alt="SzakiPiac" class="w-10 h-10 rounded" />
@@ -221,5 +221,5 @@ document.getElementById('cityInput').addEventListener('keydown', e => { if (e.ke
 initMap();
 loadAds();
 </script>
-</body>
+<div id="sp-site-footer"></div></body>
 </html>
