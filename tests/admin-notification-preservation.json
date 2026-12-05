@@ -1,0 +1,10 @@
+{
+  "360/account.js": {
+    "sha256_lf": "f4b3b882f3930121e62cc3e4bcecb6b2b0056732010f0ac31c74c8aa2691f83b",
+    "reason": "User-approved default-on preferences, configurable opt-out; authentication and calculation code unchanged"
+  },
+  "supabase/functions/360-notifications/index.ts": {
+    "sha256_lf": "fb273c29936ba81f95df6f69dcecc95880106e31a52ca5e41c1b86e5d9ea7fab",
+    "reason": "User-approved sender display name and configured Reply-To, with browser CORS compatibility"
+  }
+}

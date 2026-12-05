@@ -46,10 +46,12 @@ serve(async req=>{if(req.method==='OPTIONS')return new Response('ok',{headers});
    if(item.attempts>1&&Date.now()-Date.parse(event.created_at)>23*3600000)throw Error('manual_review_after_idempotency_window');
    const apiKey=Deno.env.get('RESEND_API_KEY')||'',from=settings.verified_from_email||Deno.env.get('SP360_MAIL_FROM')||'',origin=Deno.env.get('SP360_PUBLIC_URL')||'https://szakipiac-2025.hu';
    if(!apiKey||!from)throw Error('email_provider_not_configured');
+   const senderName=String(settings.verified_from_name||'SzakiPiac 360').replace(/[<>"\r\n]/g,' ').trim();
+   const replyTo=settings.support_email||settings.admin_notification_email||undefined;
    const {data:prefs}=await admin.from('sp360_preferences').select('unsubscribe_token').eq('user_id',item.user_id).maybeSingle();
    // Optional mail always has a real unsubscribe token; service mail needs no consent.
    if(['news','job','digest'].includes(event.kind)&&!prefs?.unsubscribe_token)throw Error('unsubscribe_token_missing');
-   const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json','Idempotency-Key':'sp360-'+item.id},body:JSON.stringify({from,to:[recipient],subject:String(event.payload.title||'SzakiPiac 360'),text:message(event,prefs?.unsubscribe_token||'',origin)})});
+   const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json','Idempotency-Key':'sp360-'+item.id},body:JSON.stringify({from:senderName?senderName+' <'+from+'>':from,reply_to:replyTo,to:[recipient],subject:String(event.payload.title||'SzakiPiac 360'),text:message(event,prefs?.unsubscribe_token||'',origin)})});
    const result=await response.json().catch(()=>({}));if(!response.ok)throw Error('mail_provider_'+response.status);providerId=result.id||'';
   }else{
    const pub=Deno.env.get('MUNKAFIGYELO_VAPID_PUBLIC_KEY')||Deno.env.get('VAPID_PUBLIC_KEY'),priv=Deno.env.get('MUNKAFIGYELO_VAPID_PRIVATE_KEY')||Deno.env.get('VAPID_PRIVATE_KEY');

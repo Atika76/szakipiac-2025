@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hu">
-<head><script src="/360/shell.js"></script><script src="/360/about.js"></script><script src="/360/checkout.js"></script><script src="/360/local-mode.js"></script>
+<head><script src="/360/shell.js"></script><script src="/360/about.js"></script><script src="/360/checkout.js"></script><script src="/360/local-mode.js"></script><script src="/360/admin-user-packages.js" defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SzakiPiac 360 – Szakemberkeresés, tervezés és kivitelezés</title>
@@ -1911,7 +1911,6 @@
                 <option value="bundle" ${entitlementActive && entitlement?.plan === "bundle" ? "selected" : ""}>Szaki Digitális Csomag</option>
               </select>
               <input id="plan360-exp-${u.user_id}" type="date" value="${dateInputValue(entitlement?.expires_at, 30)}" class="mt-1 border rounded p-1.5 w-full text-xs">
-              <button type="button" onclick="window.save360Access('${u.user_id}')" class="mt-1 w-full rounded bg-indigo-700 px-2 py-1 text-xs font-bold text-white hover:bg-indigo-800">360 mentés</button>
             </td>
             <td class="p-2 text-sm leading-tight">${statusHtml}</td>
             <td class="p-2">
@@ -1920,7 +1919,7 @@
                 <span>aktív hirdetések frissítése</span>
               </label>
               <div class="grid grid-cols-1 gap-1">
-                <button onclick="window.saveUserPackage('${u.user_id}')" class="bg-green-600 text-white px-2 py-1 rounded font-bold hover:bg-green-700 text-xs">Mentés</button>
+                <button type="button" id="save-user-${u.user_id}" onclick="window.saveUserPackage('${u.user_id}')" class="bg-green-600 text-white px-2 py-1 rounded font-bold hover:bg-green-700 text-xs">Változtatások mentése</button>
                 <button onclick="window.revokeUserPackage('${u.user_id}')" class="text-red-600 px-2 py-1 border border-red-200 rounded hover:bg-red-50 text-xs">Visszavonás</button>
               </div>
             </td>
@@ -1962,9 +1961,9 @@
                 <tr class="bg-gray-100 text-left">
                   <th class="p-2">Felhasználó</th>
                   <th class="p-2">Hird.</th>
-                  <th class="p-2">Csomag</th>
-                  <th class="p-2">Érvényes</th>
-                  <th class="p-2">360 hozzáférés</th>
+                  <th class="p-2">Hirdetési csomag</th>
+                  <th class="p-2">Hirdetési lejárat</th>
+                  <th class="p-2">Alkalmazás-hozzáférés</th>
                   <th class="p-2">Állapot</th>
                   <th class="p-2">Művelet</th>
                 </tr>
@@ -2067,59 +2066,11 @@
       await showAdminPage();
     };
 
-    window.save360Access = async (userId) => {
-      const {data:{session}}=await supaClient.auth.getSession();
-      if(!session||!(await hasAdmin(supaClient,session)))return showToast("Nincs admin jogosultságod.","error");
-      const plan=document.getElementById(`plan360-${userId}`)?.value||"free";
-      const raw=document.getElementById(`plan360-exp-${userId}`)?.value;
-      if(plan!=="free"&&!raw)return showToast("Adj meg lejárati dátumot.","error");
-      const reason=prompt("A hozzáférés módosításának indoka:");if(!reason||reason.trim().length<3)return;
-      const payload={user_id:userId,plan,expires_at:raw?new Date(`${raw}T23:59:59`).toISOString():null,reason:reason.trim()};
-      const preview=await supaClient.rpc("sp360_admin_preview",{p_action:"legacy_access",p_payload:payload});
-      if(preview.error)return showToast(preview.error.message,"error");
-      if(!confirm("Hozzáférés módosításának előnézete:\n"+JSON.stringify(preview.data,null,2)+"\nA többi aktív alkalmazás- és vásárlási jog megmarad. Folytatod?"))return;
-      const applied=await supaClient.rpc("sp360_admin_apply",{p_id:preview.data.command_id});
-      if(applied.error)return showToast(applied.error.message,"error");
-      supaClient.functions.invoke("sp360-dispatch",{body:{}}).catch(()=>{});
-      showToast("A hozzáférés módosítását elmentettük és naplóztuk.","success");await showAdminPage();
-    };
-
-    window.saveUserPackage = async (userId) => {
-      const { data: { session } } = await supaClient.auth.getSession();
-      if (!session || !(await hasAdmin(supaClient, session))) return showToast("Nincs jogod.", "error");
-
-      const csomag = document.getElementById(`pkg-${userId}`)?.value || "alap";
-      const expiresRaw = document.getElementById(`pkg-exp-${userId}`)?.value;
-      const syncAds = !!document.getElementById(`pkg-ads-${userId}`)?.checked;
-      if (!expiresRaw) return showToast("Adj meg lejárati dátumot.", "error");
-
-      const expiresAt = new Date(`${expiresRaw}T23:59:59`).toISOString();
-      const reason=prompt("A hirdetési csomag módosításának indoka:");if(!reason||reason.trim().length<3)return;
-      const payload = {
-        user_id: userId,
-        csomag,
-        expires_at: expiresAt,
-        created_by: session.user.id,
-        note: reason.trim()
-      };
-
-      if(!confirm("Hirdetési csomag módosításának előnézete:\n"+JSON.stringify(payload,null,2)+"\nAktív hirdetések frissítése: "+(syncAds?"igen":"nem")))return;
-      const { error } = await supaClient.from("user_packages").upsert(payload, { onConflict: "user_id" });
-      if (error) return showToast("Csomag mentési hiba: " + error.message, "error");
-
-      if (syncAds) {
-        const { error: adError } = await supaClient
-          .from("hirdetesek")
-          .update({ csomag, "lejárati_datum": expiresAt })
-          .eq("user_id", userId)
-          .gte("lejárati_datum", new Date().toISOString());
-        if (adError) return showToast("Csomag mentve, de a hirdetések frissítése hibázott: " + adError.message, "error");
-      }
-
-      trackEvent("admin_user_package_saved", { userId, csomag, expiresAt, syncAds });
-      showToast("Csomag mentve.", "success");
-      showAdminPage();
-    };
+    window.saveUserPackage = window.SP360_ADMIN_USER_PACKAGES.createSaveHandler({
+      client:supaClient,hasAdmin,showToast,refresh:showAdminPage
+    });
+    // Existing bookmarks/scripts retain the same entry point; one visible save per row.
+    window.save360Access = window.saveUserPackage;
 
     window.revokeUserPackage = async (userId) => {
       const { data: { session } } = await supaClient.auth.getSession();
