@@ -33,4 +33,4 @@ root.SP360_TILE_ENGINE={calculate};
 })(globalThis);
 `;
 const target=path.join(root,'supabase/functions/premium-planner/tile-engine.js');
-if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==content)throw Error('Tile server engine is out of sync')}else fs.writeFileSync(target,content);
+if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n')!==content)throw Error('Tile server engine is out of sync')}else fs.writeFileSync(target,content);
