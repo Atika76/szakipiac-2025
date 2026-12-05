@@ -1,5 +1,15 @@
 const test=require('node:test'),assert=require('node:assert/strict');const {edge}=require('./helpers.cjs');
 const U='11111111-1111-4111-8111-111111111111';
+test('Notification endpoints accept the real supabase-js browser preflight headers',async()=>{
+ for(const name of ['sp360-dispatch','sp360-notifications']){
+  const handler=edge('supabase/functions/'+name+'/index.ts',{});
+  const requestHeaders=['authorization','apikey','content-type','x-client-info'];
+  const response=await handler(new Request('https://test.invalid',{method:'OPTIONS',headers:{Origin:'https://szakipiac-2025.hu','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':requestHeaders.join(',')}}));
+  assert.equal(response.status,200);assert.equal(response.headers.get('access-control-allow-origin'),'*');
+  const allowed=response.headers.get('access-control-allow-headers').toLowerCase().split(',').map(s=>s.trim());
+  assert(requestHeaders.every(h=>allowed.includes(h)));
+ }
+});
 function builder(rows,onWrite=()=>{}){let filters=[],insert=null,update=null;const b={select(){return b},eq(k,v){filters.push([k,v]);return b},limit(){return b},insert(x){insert=x;return b},update(x){update=x;return b},then(ok,fail){if(insert)onWrite('insert',insert);if(update)onWrite('update',update);const data=rows.filter(r=>filters.every(([k,v])=>r[k]===v));return Promise.resolve({data,error:null}).then(ok,fail)},maybeSingle:async()=>({data:rows.find(r=>filters.every(([k,v])=>r[k]===v))||null,error:null}),single:async()=>({data:rows.find(r=>filters.every(([k,v])=>r[k]===v))||null,error:null})};return b}
 function payment({activationFails=0,unapproved=false,foreign=false}={}){const calls=[],payments=[],snapshots=[];let captured=0,activated=0;const product={code:'plan_bundle_30d',name:'Szaki Digitális Csomag',amount:6990,currency:'HUF',days:30,plan:'bundle',app_ids:[],approved:!unapproved,active:true};
  const client={auth:{getUser:async()=>({data:{user:{id:U}},error:null})},from(table){if(table==='sp360_products')return builder([product]);if(table==='szakipiac_360_payments')return builder(foreign?[]:payments,(mode,p)=>{if(mode==='insert'){payments.push({id:'pay1',...p});snapshots.push(p.product_snapshot)}});throw Error('unexpected table '+table)},rpc:async(name,args)=>{assert.equal(name,'sp360_finalize_payment');if(activationFails-->0)return {error:{message:'simulated database outage'},data:null};if(!activated){activated++;payments[0].activated_at='2026-12-04T20:00:00Z'}return {error:null,data:{verified:true,product_code:product.code}}}};
