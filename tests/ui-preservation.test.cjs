@@ -10,6 +10,10 @@ test('A védett tartalom változatlan a dokumentált élesítési kompatibilitá
   // Only the old price-admin link changed to the shared server-role helper.
   // The baseline still protects every calculation statement byte for byte.
   if(row.file==='arakalkulator-pro.js')text=text.replace('document.getElementById("priceAdminLink")?.classList.toggle("hidden", !isAdminSession(session));','if ((session?.user?.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) document.getElementById("priceAdminLink")?.classList.remove("hidden");');
+  // The actual supabase-js browser preflight also sends x-client-info. Normalize
+  // only that exact header addition in these two notification endpoints; their
+  // authentication, processing and all protected calculation code stay checked.
+  if(['supabase/functions/360-dispatch/index.ts','supabase/functions/360-notifications/index.ts'].includes(row.file))text=text.replace('"authorization,apikey,content-type,x-client-info"','"authorization,apikey,content-type"');
   const bytes=text===raw.toString('utf8')&&!text.includes('sp360-notifications')&&!text.includes('sp360-dispatch')?raw:Buffer.from(text.replaceAll('sp360-notifications','360-notifications').replaceAll('sp360-dispatch','360-dispatch'),'utf8');
   const hash=data=>crypto.createHash('sha256').update(data).digest('hex');assert(hash(bytes)===row.sha256||row.sha256_lf&&hash(Buffer.from(bytes.toString('utf8').replace(/\r\n/g,'\n'),'utf8'))===row.sha256_lf,row.file)
  }
