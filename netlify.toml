@@ -2,3 +2,8 @@
 [build]
 command = "node scripts/netlify-build.cjs"
 publish = "dist"
+
+# Keep .html customer links and same-named app directories distinct; PWA caches
+# must receive the exact URLs declared in their independent manifests.
+[build.processing.html]
+pretty_urls = false
