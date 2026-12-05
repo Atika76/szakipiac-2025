@@ -17,10 +17,12 @@
   try{
    const changes=collectChanges(doc,id);if(!Object.keys(changes).length){showToast('Nincs mentendő változás.','info');return;}
    const session=await client.auth.getSession();if(session.error)throw session.error;if(!session.data.session||!await hasAdmin(client,session.data.session))throw Error('Nincs admin jogosultságod.');
-   const reason=askReason('A módosítások indoka:');if(!reason||reason.trim().length<3)return;
+   const reason=askReason('A módosítások indoka (legalább 3 karakter):');
+   if(reason===null){showToast('A mentést megszakítottad. A változtatások nincsenek elmentve.','info');return;}
+   if(!reason||reason.trim().length<3){showToast('Nem történt mentés: az indok legalább 3 karakter hosszú legyen. A beállításokat megtartottuk; kattints újra a mentésre.','error');return;}
    const preview=await client.rpc('sp360_admin_user_preview',{p_user:id,p_changes:changes,p_reason:reason.trim()});if(preview.error)throw preview.error;
    if(preview.data.no_changes){showToast('A beállítások már el vannak mentve.','info');await refresh();return;}
-   if(!confirmChange('A következő módosításokat mentjük:\n\n'+describe(preview.data.after)+'\n\nMented a változtatásokat?'))return;
+   if(!confirmChange('A következő módosításokat mentjük:\n\n'+describe(preview.data.after)+'\n\nMented a változtatásokat?')){showToast('A mentést megszakítottad. A változtatások nincsenek elmentve.','info');return;}
    const applied=await client.rpc('sp360_admin_user_apply',{p_id:preview.data.command_id});if(applied.error)throw applied.error;if(applied.data?.ok!==true)throw Error('A mentést a szerver nem igazolta vissza.');
    client.functions.invoke('sp360-dispatch',{body:{}}).catch(()=>{});
    showToast('A módosításokat elmentettük és naplóztuk.','success');await refresh();
