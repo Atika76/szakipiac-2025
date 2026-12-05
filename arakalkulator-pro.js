@@ -189,7 +189,7 @@
     const dates = data.map(x => x.frissitve).filter(Boolean).sort();
     document.getElementById("pricesUpdated").textContent = `Árak frissítve: ${dates[dates.length-1] || "nincs dátum"} • ${data.length} aktív tétel`;
     const session = await refreshSession();
-    if ((session?.user?.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) document.getElementById("priceAdminLink")?.classList.remove("hidden");
+    document.getElementById("priceAdminLink")?.classList.toggle("hidden", !isAdminSession(session));
   }
 
   const oldRenderItems = renderItems;
