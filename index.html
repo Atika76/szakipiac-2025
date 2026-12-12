@@ -258,6 +258,18 @@
     /* =========================
        2) SEGÉDFÜGGVÉNYEK
     ========================= */
+    function adWebsiteHref(value) {
+      const raw = String(value || '').trim();
+      if (!raw || /[\s<>"\\]/.test(raw)) return '';
+      const bareDomain = /^(?:[\w-]+\.)+[\w-]+(?::\d+)?(?:[/?#]|$)/i;
+      if (!/^https?:\/\//i.test(raw) && !bareDomain.test(raw)) return '';
+      try {
+        const url = new URL(bareDomain.test(raw) ? 'https://' + raw : raw);
+        if (url.username || url.password) return '';
+        return url.href.replace(/&/g, '&amp;');
+      } catch { return ''; }
+    }
+
     function getYouTubeEmbedUrl(url) {
       if (!url) return null;
       try {
@@ -1038,6 +1050,7 @@
         const pajzsHtml = `<span class="bizalmi-pajzs pajzs-zold" data-title="✅ Ellenőrzött, megbízható vállalkozás">🛡️</span>`;
         const rating = h.user_id ? ratingSummaryMap.get(h.user_id) : null;
         const profileInfo = h.user_id ? profileSummaryMap.get(h.user_id) : null;
+        const websiteHref = adWebsiteHref(h.weboldal);
         const avatarUrl = (profileInfo?.avatar_url || "").trim();
         const safeAvatar = avatarUrl.startsWith("data:image/") ? avatarUrl : (function(){ try { return avatarUrl ? new URL(avatarUrl).href : ""; } catch { return ""; } })();
         const avatarHtml = safeAvatar
@@ -1084,7 +1097,7 @@
               <div class="flex gap-2 flex-wrap">
                 <a href="mailto:${h.email || ""}" class="bg-green-600 text-white px-3 py-1.5 rounded text-sm flex items-center gap-1">📧 Email</a>
                 ${h.telefonszam ? `<a href="tel:${h.telefonszam}" class="bg-gray-100 text-gray-700 px-3 py-1.5 rounded text-sm flex items-center gap-1">📞 Hívás</a>` : ""}
-                ${h.weboldal ? `<a href="${h.weboldal}" target="_blank" class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm flex items-center gap-1 hover:bg-blue-700">🌐 Weboldal</a>` : ""}
+                ${websiteHref ? `<a href="${websiteHref}" target="_blank" class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm flex items-center gap-1 hover:bg-blue-700">🌐 Weboldal</a>` : ""}
                 ${h.user_id ? `<a href="szakember.html?uid=${h.user_id}" class="bg-indigo-600 text-white px-3 py-1.5 rounded text-sm flex items-center gap-1 hover:bg-indigo-700">👤 Profil</a>` : ""}
                 ${h.user_id ? `<a href="uzenetek.html?uid=${h.user_id}" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-300 active:scale-[0.99]">💬 Üzenet küldése</a>` : ""}
                 ${h.user_id ? `<a href="uzenetek.html?uid=${h.user_id}&prefill=${getRequestPrefill(h)}" class="bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-200 active:scale-[0.99]">📝 Ajánlatkérés</a>` : ""}
