@@ -2099,6 +2099,7 @@
        9) INDÍTÁS
     ========================= */
     async function init() {
+      if(location.hash==='#admin'&&new URLSearchParams(location.search).get('adminEmbed')==='users'){location.replace('/admin360.html?tab=users');return}
       if(location.hash==='#admin'&&!new URLSearchParams(location.search).has('adminEmbed')){location.replace('/admin360.html');return}
       const navAuth = document.getElementById("nav-auth-section");
       const mobileNavAuth = document.getElementById("mobile-nav-auth-section");

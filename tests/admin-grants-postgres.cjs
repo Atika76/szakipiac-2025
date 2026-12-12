@@ -1,0 +1,21 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {fixture}=require('./pricing-postgres.cjs'),{run,U,V,A}=require('./platform-postgres.cjs');
+(async()=>{const db=await fixture();try{
+ await db.exec(fs.readFileSync('supabase/migrations/202612120002_360_admin_grant_editor.sql','utf8'));
+ const as=(u,s,p=[])=>run(db,u,'authenticated',s,p),scalar=async(s,p=[])=>Object.values((await db.query(s,p)).rows[0])[0];
+ const grant=async(plan,source,key)=>scalar("insert into sp360_grants(user_id,plan,source,source_key,expires_at) values($1,$2,$3,$4,now()+interval '30 days') returning id",[U,plan,source,key]);
+ const manual=await grant('pro','gift','gift-test'),paid=await grant('bundle','paypal','payment-test');
+ const paidBefore=await scalar('select to_jsonb(g) from sp360_grants g where id=$1',[paid]);
+ const expiry=new Date(Date.now()+20*86400000).toISOString(),preview=async(id,p='basic',rev=false,actor=A)=>(await as(actor,'select sp360_admin_grant_preview($1,$2,null,$3,$4) p',[id,p,expiry,rev]))[0].p;
+ const apply=async(c,actor=A)=>(await as(actor,'select sp360_admin_grant_apply($1) p',[c.command_id]))[0].p;
+ await assert.rejects(preview(manual,'basic',false,V),/forbidden/);await assert.rejects(preview(paid),/manual_grant_required/);await assert.rejects(preview(paid,'bundle',true),/manual_grant_required/);
+ const cmd=await preview(manual);await assert.rejects(apply(cmd,V),/forbidden/);await apply(cmd);assert((await apply(cmd)).already_applied);
+ assert.equal(await scalar('select plan from sp360_grants where id=$1',[manual]),'basic');
+ assert.deepEqual(await scalar('select to_jsonb(g) from sp360_grants g where id=$1',[paid]),paidBefore);
+ assert.equal((await as(U,'select sp360_access(null) p'))[0].p.plan,'bundle');
+ const stale=await preview(manual,'pro');await db.query('update sp360_grants set expires_at=now()+interval \'21 days\' where id=$1',[manual]);await assert.rejects(apply(stale),/stale_preview/);
+ await apply(await preview(manual,'basic',true));assert(await scalar('select revoked_at from sp360_grants where id=$1',[manual]));assert.deepEqual(await scalar('select to_jsonb(g) from sp360_grants g where id=$1',[paid]),paidBefore);
+ assert.equal(await scalar("select count(*)::int from sp360_audit where action='manual_grant_edit'"),2);
+ assert.equal((await as(U,'select sp360_access(null) p'))[0].p.plan,'bundle');
+ console.log('PASS edit and revoke one manual grant, paid rights preserved, authorization, stale preview and idempotence');
+}finally{await db.close()}})().catch(e=>{console.error(e);process.exitCode=1});

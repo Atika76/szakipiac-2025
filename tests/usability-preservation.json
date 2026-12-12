@@ -4,8 +4,8 @@
     "reason": "2026-12-12: jóváhagyott kezelhetőségi, értesítési vagy navigációs javítás"
   },
   "360/admin.js": {
-    "sha256_lf": "71ad5f258757929e3721af6e325e5851ff374669f3220c1ee678bd18bf7cf97d",
-    "reason": "2026-12-12: jóváhagyott kezelhetőségi, értesítési vagy navigációs javítás"
+    "sha256_lf": "a8c71650b5c60e1faedd58db4dee1621123c0c012e72d5cb937bbb4cfe544819",
+    "reason": "2026-12-12: közös felhasználói/jogosultságkezelő, forrásfeliratok és célzott szerkesztés"
   },
   "360/purchases.js": {
     "sha256_lf": "853d6f8a555ce444df330bebd481695a5493bbf48e7f5934634ad3bec318dc73",
