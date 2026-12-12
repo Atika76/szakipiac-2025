@@ -67,7 +67,7 @@ test('a meglévő űrlapok, azonosítók és script-belépési pontok megmaradna
     // The full 360 change intentionally extends inline access checks and vendors existing libraries.
     // Keep every original entry point and function; behavioral tests cover the changed gates separately.
     const sources = source => [...source.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]);
-    const vendored = {'https://cdn.tailwindcss.com':'/360/vendor/tailwind.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2':'/360/vendor/supabase.js','https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js':'/360/vendor/html2pdf.js'};
+    const vendored = {'./szakipiac-360-tools.js?v=20260726-bundle-6990':'./szakipiac-360-tools.js?v=20261212-access','https://cdn.tailwindcss.com':'/360/vendor/tailwind.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2':'/360/vendor/supabase.js','https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js':'/360/vendor/html2pdf.js'};
     for (const src of sources(old)) assert.ok((sources(s).includes(src)||sources(s).includes(vendored[src])),f+': '+src);
     const funcs = source => [...source.matchAll(/function\s+([A-Za-z_$][\w$]*)\s*\(/g)].map(m=>m[1]);
     for (const fn of funcs(old)) assert.ok(funcs(s).includes(fn),f+': '+fn);

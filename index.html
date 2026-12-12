@@ -22,7 +22,7 @@
   <!-- Image compression -->
   <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js" defer></script>
   <script src="/360/vendor/html2pdf.js" defer></script>
-  <script src="./szakipiac-360-tools.js?v=20260726-bundle-6990" defer></script>
+  <script src="./szakipiac-360-tools.js?v=20261212-access" defer></script>
 
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #f7fafc; }
@@ -217,7 +217,7 @@
   <div id="search-run-feedback" class="fixed left-1/2 bottom-5 z-[120] hidden -translate-x-1/2 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-amber-950 shadow-2xl max-w-[92vw] w-auto min-w-[280px] text-sm font-bold"></div>
 
   <script type="module">
-    import { createMunkafigyelo } from "./munkafigyelo.js?v=7bbe609";
+    import { createMunkafigyelo } from "./munkafigyelo.js?v=20261212-push";
     /* =========================
        1) KONFIGURÁCIÓ
     ========================= */
@@ -489,13 +489,9 @@
       let entitlementReady = true;
 
       if (session?.user?.id && plan !== "admin") {
-        const { data, error } = await supaClient
-          .from("szakipiac_360_entitlements")
-          .select("plan,expires_at")
-          .eq("user_id", session.user.id)
-          .maybeSingle();
-        if (error) entitlementReady = false;
-        if (["basic", "pro", "bundle"].includes(data?.plan) && (!data.expires_at || new Date(data.expires_at).getTime() >= Date.now())) plan = data.plan;
+        const { data, error } = await supaClient.rpc("sp360_access", {});
+        if (error || !["free","basic","pro","bundle","admin"].includes(data?.plan)) entitlementReady = false;
+        else plan = data.plan;
 
         const today = new Date().toISOString().slice(0, 10);
         const { data: usage } = await supaClient
@@ -521,15 +517,15 @@
               </div>
               <div class="min-w-[230px] rounded-2xl border border-white/15 bg-white/10 p-4">
                 <div class="text-xs font-black uppercase tracking-wider text-indigo-200">Jelenlegi hozzáférés</div>
-                <div class="mt-1 text-2xl font-black">${planLabel}</div>
-                <div class="mt-2 text-sm text-indigo-100">Gemini AI-keret: ${usedToday} felhasználva · ${dailyLimit}</div>
+                <div class="mt-1 text-2xl font-black">${entitlementReady ? planLabel : "Ellenőrzés szükséges"}</div>
+                ${entitlementReady ? `<div class="mt-2 text-sm text-indigo-100">Gemini AI-keret: ${usedToday} felhasználva · ${dailyLimit}</div>` : ""}
               </div>
             </div>
           </section>
 
           <div class="rounded-2xl bg-white border p-5"><a class="font-bold text-emerald-800" href="/alkalmazasok.html">Összes alkalmazás, kedvencek és közvetlen telepítés</a> · <a href="/fiokom.html">Fiókom és értesítéseim</a></div><div id="sp360-workspace"></div>
 
-          ${!entitlementReady ? `<div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"><b>A SzakiPiac 360 adatbázis-beállítása még nincs telepítve.</b> A meglévő eszközök ettől tovább működnek.</div>` : ""}
+          ${!entitlementReady ? `<div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">A hozzáférést nem sikerült ellenőrizni. Frissítsd az oldalt.</div>` : ""}
 
           <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="mb-5">

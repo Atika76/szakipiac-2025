@@ -1,4 +1,12 @@
 {
+  "munkafigyelo.js": {
+    "sha256_lf": "707be84659932bb9c7a2ce0d1c6cbee2a069187306368d8bdb25ed716cc0526b",
+    "reason": "Saját értesítési cím kezelése fiókonként, megerősített böngészőváltással és magyar hibajelzéssel."
+  },
+  "szakipiac-360-tools.js": {
+    "sha256_lf": "06e9549c99313a1353280541625c389956a541b89a40321b05b8c621a62205b2",
+    "reason": "Az aktív és alacsonyabb csomagok ismételt vásárlásának kizárása, ellenőrzés a rendelés előtt."
+  },
   "360/account.js": {
     "sha256_lf": "fab6cfd8a6b21b08e9f5b6340d4f11f763c085db221a88935f18d79d20c9bc53",
     "reason": "2026-12-12: jóváhagyott kezelhetőségi, értesítési vagy navigációs javítás"

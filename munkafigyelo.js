@@ -455,10 +455,12 @@ export function createMunkafigyelo({ client, showToast = () => {}, trackEvent = 
     const registration = await navigator.serviceWorker.getRegistration();
     const subscription = await registration?.pushManager?.getSubscription();
     if (!subscription) return;
-    const { data } = await client.from("munkafigyelo_push_feliratkozasok")
+    const { data, error } = await client.from("munkafigyelo_push_feliratkozasok")
       .select("szakmak,megyek,surgossegek,aktiv")
+      .eq("user_id", currentSession.user.id)
       .eq("endpoint", subscription.endpoint)
       .maybeSingle();
+    if (error) return pushStatus("Az értesítési beállításokat nem sikerült betölteni.", true);
     if (!data) return;
     root.querySelector("[data-push-szakma]").value = data.szakmak?.[0] || "";
     root.querySelector("[data-push-megye]").value = data.megyek?.[0] || "";
@@ -466,7 +468,37 @@ export function createMunkafigyelo({ client, showToast = () => {}, trackEvent = 
     if (data.aktiv) pushStatus("Az értesítés aktív ezen az eszközön.");
   }
 
+  function pushError(error) {
+    if (error?.code === "42501") return "A fiók nem jogosult erre a módosításra. Jelentkezz be újra, majd próbáld meg.";
+    if (error?.code === "23505") return "Az értesítési cím már használatban van. A beállításokat nem mentettük.";
+    if (error?.code || /row.level security|edge function/i.test(error?.message || "")) return "Az értesítési beállításokat nem sikerült menteni. Próbáld újra később.";
+    return error?.message || "Nem sikerült módosítani az értesítést.";
+  }
+
+  async function savePush(subscription, userId, filters) {
+    const json = subscription.toJSON();
+    const table = () => client.from("munkafigyelo_push_feliratkozasok");
+    const own = query => query.eq("user_id", userId).eq("endpoint", json.endpoint);
+    const existing = await own(table().select("id")).maybeSingle();
+    if (existing.error) throw existing.error;
+    const settings = { ...filters, p256dh: json.keys?.p256dh, auth_key: json.keys?.auth,
+      aktiv: true, updated_at: new Date().toISOString() };
+    if (existing.data) {
+      const saved = await own(table().update(settings)).select("id").single();
+      if (saved.error) throw saved.error;
+      return true;
+    }
+    // Egy másik fiók címét az admin felületéről sem írjuk felül.
+    const added = await table().insert({ ...settings, user_id: userId, endpoint: json.endpoint });
+    if (added.error?.code === "23505") return false;
+    if (added.error) throw added.error;
+    return true;
+  }
+
+  let pushBusy = false;
   async function enablePush() {
+    if (pushBusy) return;
+    pushBusy = true;
     try {
       const session = await refreshSession();
       if (!session?.user?.id) throw new Error("Értesítéshez jelentkezz be.");
@@ -474,45 +506,65 @@ export function createMunkafigyelo({ client, showToast = () => {}, trackEvent = 
       if (await Notification.requestPermission() !== "granted") throw new Error("Az értesítési engedély nincs megadva.");
       const registration = await navigator.serviceWorker.register("/service-worker.js");
       let subscription = await registration.pushManager.getSubscription();
-      if (!subscription) subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) });
-      const json = subscription.toJSON();
+      const subscribe = () => registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) });
+      if (!subscription) subscription = await subscribe();
       const szakma = root.querySelector("[data-push-szakma]").value;
       const megye = root.querySelector("[data-push-megye]").value;
       const surgosseg = root.querySelector("[data-push-surgosseg]").value;
-      const result = await client.from("munkafigyelo_push_feliratkozasok").upsert({
-        user_id: session.user.id,
-        endpoint: json.endpoint,
-        p256dh: json.keys?.p256dh,
-        auth_key: json.keys?.auth,
+      const filters = {
         szakmak: szakma ? [szakma] : [],
         megyek: megye ? [megye] : [],
-        surgossegek: surgosseg ? [surgosseg] : [],
-        aktiv: true,
-        updated_at: new Date().toISOString()
-      }, { onConflict: "endpoint" });
-      if (result.error) throw result.error;
+        surgossegek: surgosseg ? [surgosseg] : []
+      };
+      if ((await refreshSession())?.user?.id !== session.user.id) throw new Error("Megváltozott a bejelentkezés. Frissítsd az oldalt.");
+      if (!await savePush(subscription, session.user.id, filters)) {
+        if (!confirm("Ebben a böngészőben már van másik értesítési beállítás. Átváltasz a mostani fiókra? A korábbi értesítések ebben a böngészőben megszűnnek.")) {
+          return pushStatus("A korábbi értesítési beállítás megmaradt. Az új beállítást nem mentettük.", true);
+        }
+        if ((await refreshSession())?.user?.id !== session.user.id || !await subscription.unsubscribe()) {
+          throw new Error("Nem sikerült átváltani. Frissítsd az oldalt.");
+        }
+        try {
+          const replacement = await subscribe();
+          if (replacement.endpoint === subscription.endpoint || !await savePush(replacement, session.user.id, filters)) {
+            throw new Error("A böngésző nem adott új értesítési címet.");
+          }
+        } catch {
+          throw new Error("A korábbi értesítés megszűnt ebben a böngészőben. Az újat nem sikerült bekapcsolni. Próbáld meg újra.");
+        }
+      }
       pushStatus("Értesítés bekapcsolva a kiválasztott szűrőkkel.");
       showToast("Munkafigyelő értesítés bekapcsolva.");
     } catch (error) {
-      pushStatus(error.message || String(error), true);
-      showToast(`Értesítés hiba: ${error.message || error}`, "error");
+      pushStatus(pushError(error), true);
+      showToast(pushError(error), "error");
+    } finally {
+      pushBusy = false;
     }
   }
 
   async function disablePush() {
+    if (pushBusy) return;
+    pushBusy = true;
     try {
+      const session = await refreshSession();
+      if (!session?.user?.id) throw new Error("Az értesítés kikapcsolásához jelentkezz be.");
       const registration = await navigator.serviceWorker?.getRegistration?.();
       const subscription = await registration?.pushManager?.getSubscription?.();
       if (subscription) {
         const result = await client.from("munkafigyelo_push_feliratkozasok")
           .update({ aktiv: false, updated_at: new Date().toISOString() })
-          .eq("endpoint", subscription.endpoint);
+          .eq("user_id", session.user.id)
+          .eq("endpoint", subscription.endpoint).select("id").maybeSingle();
         if (result.error) throw result.error;
-        await subscription.unsubscribe();
+        if (!result.data) return pushStatus("Ehhez a fiókhoz nincs értesítés ebben a böngészőben. A korábbi beállítás megmaradt.", true);
+        if (!await subscription.unsubscribe()) throw new Error("A fiók értesítése kikapcsolva, a böngészőben próbáld meg újra.");
       }
       pushStatus("Értesítés kikapcsolva ezen az eszközön.");
     } catch (error) {
-      pushStatus(`Nem sikerült kikapcsolni: ${error.message || error}`, true);
+      pushStatus(pushError(error), true);
+    } finally {
+      pushBusy = false;
     }
   }
 
