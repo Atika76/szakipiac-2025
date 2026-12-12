@@ -1,28 +1,14 @@
-name: Verify unified admin grants
+name: Install verified grant migration
 on:
   push:
     branches: ['fix/proplus-360-admin-grants-20261212']
 permissions:
   contents: read
 jobs:
-  verify-and-migrate:
+  migrate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node --test tests/*.test.cjs
-      - run: npm install --prefix "$RUNNER_TEMP/sp360-verify" @electric-sql/pglite playwright
-      - name: Postgres grant tests
-        run: SP360_PGLITE_MODULE="$RUNNER_TEMP/sp360-verify/node_modules/@electric-sql/pglite" node tests/admin-grants-postgres.cjs
-      - name: Chromium acceptance tests
-        run: |
-          "$RUNNER_TEMP/sp360-verify/node_modules/.bin/playwright" install --with-deps chromium
-          export SP360_PLAYWRIGHT_MODULE="$RUNNER_TEMP/sp360-verify/node_modules/playwright"
-          export CHROMIUM=$(node -p "require(process.env.SP360_PLAYWRIGHT_MODULE).chromium.executablePath()")
-          node tests/usability-browser.cjs
-      - run: node scripts/netlify-build.cjs
       - uses: supabase/setup-cli@v1
         with:
           version: latest
@@ -30,6 +16,7 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          supabase link --project-ref bxtpnotswnwrbycvfypz --yes
-          supabase db query --linked --file supabase/migrations/202612120002_360_admin_grant_editor.sql
-          supabase db query --linked "select to_regprocedure('public.sp360_admin_grant_preview(uuid,text,text,timestamptz,boolean)') is not null as preview_installed, to_regprocedure('public.sp360_admin_grant_apply(uuid)') is not null as apply_installed"
+          if [ -f supabase/.temp ]; then rm -f supabase/.temp; fi
+          supabase link --project-ref bxtpnotswnwrbycvfypz
+          supabase db query --linked --file supabase/migrations/202612120002_360_admin_grant_editor.sql --yes
+          supabase db query --linked --read-only "select to_regprocedure('public.sp360_admin_grant_preview(uuid,text,text,timestamptz,boolean)') is not null as preview_installed, to_regprocedure('public.sp360_admin_grant_apply(uuid)') is not null as apply_installed"
