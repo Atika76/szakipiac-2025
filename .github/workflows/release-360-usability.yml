@@ -1,0 +1,53 @@
+name: SzakiPiac 360 approved December 12 release
+on:
+  push:
+    branches: ['fix/proplus-360-usability-20261212']
+    paths: ['.github/workflows/release-360-usability.yml', 'supabase/migrations/202612120001_360_usability.sql', 'tests/usability-*.cjs']
+permissions:
+  contents: read
+concurrency:
+  group: sp360-dec12-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/*.test.cjs
+      - run: npm install --prefix "$RUNNER_TEMP/sp360-verify" @electric-sql/pglite playwright
+      - run: node tests/usability-postgres.cjs
+        env:
+          NODE_PATH: ${{ runner.temp }}/sp360-verify/node_modules
+      - run: |
+          "$RUNNER_TEMP/sp360-verify/node_modules/.bin/playwright" install --with-deps chromium
+          export CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
+          node tests/usability-browser.cjs
+        env:
+          NODE_PATH: ${{ runner.temp }}/sp360-verify/node_modules
+      - run: SP360_TEST_OUTPUT="$RUNNER_TEMP" node tests/platform-build.cjs
+  backend:
+    needs: verify
+    if: github.ref == 'refs/heads/fix/proplus-360-usability-20261212'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Apply only approved usability migration
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          test -n "$SUPABASE_ACCESS_TOKEN"
+          supabase link --project-ref bxtpnotswnwrbycvfypz
+          supabase db query --linked --file supabase/migrations/202612120001_360_usability.sql
+          supabase db query --linked "select to_regprocedure('public.sp360_my_inbox(integer)') is not null as inbox_ready, to_regprocedure('public.sp360_check_purchase_access(uuid,text)') is not null as purchase_guard_ready, exists(select 1 from pg_trigger where tgname='sp360_new_ad_notify') as ad_notification_ready"
+      - name: Deploy affected functions
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          supabase functions deploy paypal-order --project-ref bxtpnotswnwrbycvfypz --use-api
+          supabase functions deploy munkafigyelo-push --project-ref bxtpnotswnwrbycvfypz --use-api
