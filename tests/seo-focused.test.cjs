@@ -74,7 +74,12 @@ test('a meglévő űrlapok, azonosítók és script-belépési pontok megmaradna
     const ids = source => [...source.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
     for (const id of ids(old)) assert.ok(ids(s).includes(id), f + ': ' + id);
     const forms = source => [...source.matchAll(/<(?:form|input|select)\b[^>]*>/g)].map(m => m[0]);
-    assert.deepEqual(forms(s), forms(old), f + ' forms');
+    if(f==='ar-admin.html'){
+      // The requested responsive editor changes layout, not the editable data fields.
+      const keys=x=>[...x.matchAll(/data-k="([^"]+)"/g)].map(m=>m[1]).sort();
+      assert.deepEqual(keys(s),keys(old),f+' editable fields');
+      assert.match(s,/id="price-filter"/);
+    }else assert.deepEqual(forms(s), forms(old), f + ' forms');
   }
   assert.ok(changed.length>0, 'Expected the reviewed local 360 changes');
 });

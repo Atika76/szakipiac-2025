@@ -76,7 +76,7 @@ serve(async (req) => {
       const ownerRole=await supabase.rpc("sp360_has_admin",{p_user:subscription.user_id});
       if(ownerRole.error)return json({error:"subscription_role_check_failed"},503);
       if(ownerRole.data!==true) continue;
-      if(!preference.data.jobs_push||preference.data.jobs_mode!=="instant")continue;
+      if(!preference.data.jobs_push||preference.data.jobs_mode==="off")continue;
       const match=await supabase.rpc("sp360_job_matches_user",{p_user:subscription.user_id,p_lead:hirdetesId});
       if(match.error)return json({error:"subscription_filter_check_failed"},503);
       if(!match.data)continue;

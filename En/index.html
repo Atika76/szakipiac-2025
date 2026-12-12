@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SzakiPiac 360 – Find work, plan and build</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/logo.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/logo.png">
+    
+    
     <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/logo.png">
-    <link rel="shortcut icon" href="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/logo.png">
+    
     <script src="/360/vendor/tailwind.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,7 @@
   <link rel="alternate" hreflang="en" href="https://szakipiac-2025.hu/en/" />
   <link rel="alternate" hreflang="x-default" href="https://szakipiac-2025.hu/" />
 <script defer src="../seo-route-meta.js"></script>
-<script defer src="/360/config.js"></script><script defer src="/360/pricing.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<script defer src="/360/config.js"></script><script defer src="/360/pricing.js"></script><link rel="stylesheet" href="/360/shell.css"><link rel="icon" type="image/png" href="/logo.png"></head>
 <body class="sp-shell-page bg-gray-50 text-gray-800"><div id="sp-site-header" data-active="home" data-legacy="true"></div><script>window.SP360_SHELL.mount();</script>
 
     
@@ -297,7 +297,7 @@ async function generateAdContent() { // JAVÍTVA: Teljesen angol
 async function handleAuthUI(){ // JAVÍTVA: Teljesen angol
     const{data:{session}}=await supaClient.auth.getSession(),navAuth=document.getElementById("nav-auth-section"),mobileNavAuth=document.getElementById("mobile-nav-auth-section");
     let authHTML="";
-    if(session){const isAdmin=await hasAdmin(session);authHTML=`<div class="flex items-center gap-4"><span class="text-sm hidden lg:inline">${session.user.email}</span>${isAdmin?`<a href="#admin" class="text-sm font-medium text-yellow-600">Admin</a>`:""}<button id="logoutBtn" class="text-sm font-medium">Sign Out</button></div>`}
+    if(session){const isAdmin=await hasAdmin(session);authHTML=`<div class="flex items-center gap-4"><span class="text-sm hidden lg:inline">${session.user.email}</span><a href="/profilom.html">My profile</a><a href="/uzenetek.html">Messages</a><a href="/fiokom.html#inbox">Notifications</a><a href="/fiokom.html#plan-catalog">Packages</a>${isAdmin?`<a href="/admin360.html" class="text-sm font-medium text-yellow-600">Administration</a>`:""}<button id="logoutBtn" class="text-sm font-medium">Sign Out</button></div>`}
     else{authHTML=`<a href="#auth" class="text-base font-medium text-gray-500 hover:text-gray-900">Sign In</a>`}
     navAuth.innerHTML=authHTML;mobileNavAuth.innerHTML=authHTML.replace("hidden lg:inline","");
     if(session)document.querySelectorAll("#logoutBtn").forEach(btn=>btn.addEventListener("click",async()=>{await supaClient.auth.signOut();showToast("Signed out successfully!");window.location.hash="#home"}))

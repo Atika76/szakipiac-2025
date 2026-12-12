@@ -67,6 +67,8 @@ serve(async req => {
         if(found.error)return json({ok:false,error:'A szerveroldali termékkatalógus nem érhető el.'},503);
         product=found.data;
         if(product){
+          const guard=await admin.rpc("sp360_check_purchase_access",{p_user:userData.user.id,p_product:productCode});
+          if(guard.error)return json({ok:false,error:guard.error.message==="already_active_access"?"A hozzáférés már aktív.": "A hozzáférés nem ellenőrizhető."},409);
           // Older installed clients also receive today's server-calculated sale price.
           const price=await admin.rpc('sp360_product_price',{p:product});
           if(price.error)return json({ok:false,error:'A termék aktuális ára nem ellenőrizhető.'},503);

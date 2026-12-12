@@ -35,7 +35,7 @@
   <meta name="twitter:description" content="Belső oldal a SzakiPiac felhasználói számára." />
   <meta name="twitter:image" content="https://szakipiac-2025.hu/og-szakipiac-2025.jpg" />
   <meta name="robots" content="noindex,follow" />
-<script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"><link rel="icon" type="image/png" href="/logo.png"></head>
 
 <body class="sp-shell-page bg-slate-50 text-slate-900"><div id="sp-site-header" data-active=""></div><script>window.SP360_SHELL.mount();</script>
 <script>document.documentElement.classList.add("loading");</script>
@@ -150,10 +150,10 @@
 
             <div id="messagesBox" class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
               <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-                <div class="text-sm font-medium text-slate-700" id="chatTitle">Beszélgetés</div>
+                <div class="text-sm font-medium text-slate-700" id="chatTitle">Beszélgetés</div><button id="hide-thread" type="button" class="hidden text-red-700 text-sm">Beszélgetés törlése</button>
                 <div class="text-xs text-slate-500" id="msgHint"></div>
               </div>
-              <div id="messagesList" class="p-4 space-y-3 min-h-[180px]">
+              <div id="messagesList" class="p-4 space-y-3 min-h-[180px]" style="max-height:48vh;overflow-y:auto;overflow-wrap:anywhere">
                 <div class="text-slate-500 text-sm">Betöltés…</div>
               </div>
             </div>
@@ -213,6 +213,7 @@
       }
     });
 
+    window.SP360_SHELL.setAuthClient(supabase);
     // ---------- UI helpers ----------
     const $ = (id) => document.getElementById(id);
 
@@ -343,8 +344,9 @@
       return prefill ? prefill.trim() : "";
     }
 
+    function cleanMessage(value){return String(value||"").replace(/^\[Munkafigyelő\s*[–-]\s*[0-9a-f-]{36}\]\s*/i,"Munkafigyelő: ");}
     function renderMessages(rows){
-      currentThreadLabel = currentThreadLabel || targetUid || "Beszélgetés";
+      currentThreadLabel = currentThreadLabel || "Beszélgetés";
       messagesList.innerHTML = "";
       if (!rows || rows.length === 0){
         messagesList.innerHTML = `<div class="text-slate-500 text-sm">Még nincs üzenet.</div>`;
@@ -365,7 +367,7 @@
               <div class="flex items-start gap-3">
                 <div class="flex-1 min-w-0">
                   <div class="text-[11px] font-semibold mb-1 ${mine ? "text-white/80" : "text-slate-500"}">${senderLabel}</div>
-                  <div class="text-sm leading-relaxed whitespace-pre-line">${escapeHtml(row.message || "")}</div>
+                  <div class="text-sm leading-relaxed whitespace-pre-line">${escapeHtml(cleanMessage(row.message))}</div>
                   <div class="mt-1 text-[11px] ${mine ? "text-white/70" : "text-slate-500"}">${escapeHtml(fmtTime(row.created_at))}</div>
                 </div>
                 ${canDelete ? `<button data-del="${escapeHtml(String(row.id))}" class="shrink-0 text-[12px] ${mine ? "text-white/70 hover:text-white" : "text-slate-400 hover:text-slate-700"}" title="Törlés">🗑️</button>` : ""}
@@ -382,9 +384,9 @@
           if (!id) return;
           if (!confirm("Biztos törlöd ezt az üzenetet?")) return;
           try{
-            const { error } = await supabase.from("szakember_messages").delete().eq("id", id);
+            const { error } = await supabase.rpc("sp360_hide_messages",{p_message:id});
             if (error){
-              showError("Nem sikerült törölni (RLS/policy?).");
+              showError("Nem sikerült törölni a saját fiókodból.");
               return;
             }
             await loadConversation();
@@ -418,7 +420,7 @@
             <div class="h-11 w-11 shrink-0 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">${initial}</div>
             <div class="min-w-0">
               <div class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(t.label)}</div>
-              <div class="text-xs text-slate-500 truncate">${escapeHtml(t.last || "")}</div>
+              <div class="text-xs text-slate-500 truncate">${escapeHtml(cleanMessage(t.last))}</div>
             </div>
           </div>
           <div class="shrink-0 flex items-center gap-2">
@@ -430,11 +432,12 @@
           currentThreadLabel = t.label;
           targetUid = t.otherId;
           badgeTarget.classList.remove("hidden");
-          targetUidEl.textContent = targetUid;
+          targetUidEl.textContent = currentThreadLabel || "Beszélgetés";
           inboxWrap.classList.add("hidden");
           btnInbox.classList.remove("hidden");
           await markThreadRead(t.otherId);
           await loadConversation();
+          document.getElementById("messagesBox").scrollIntoView({block:"start",behavior:"smooth"});
         });
         threadsList.appendChild(row);
       }
@@ -466,16 +469,12 @@
       badgeTarget.classList.add("hidden");
       subtitle.textContent = "Itt látod a beérkező üzeneteket. Kattints egy beszélgetésre.";
       chatTitle.textContent = "Beszélgetés";
+      document.getElementById("hide-thread").classList.add("hidden");
       messagesList.innerHTML = `<div class="text-slate-500 text-sm">Válassz fentebb egy beszélgetést.</div>`;
       inboxHint.textContent = "Kattints egy beszélgetésre a megnyitáshoz.";
 
       try{
-        const { data, error } = await supabase
-          .from("szakember_messages")
-          .select("id,to_user_id,from_visitor_id,from_email,message,created_at,is_read")
-          .or(`to_user_id.eq.${me.id},from_visitor_id.eq.${me.id}`)
-          .order("created_at", { ascending: false })
-          .limit(300);
+        const { data, error } = await supabase.rpc("sp360_visible_messages",{p_limit:300});
 
         if (error){
           showError("Nem tudtam lekérni az inboxot. (RLS/policy?)");
@@ -527,23 +526,17 @@
 
       showOnly(panelMain);
       badgeTarget.classList.remove("hidden");
-      targetUidEl.textContent = targetUid;
+      targetUidEl.textContent = currentThreadLabel || "Beszélgetés";
 
       subtitle.textContent = "Beszélgetés";
       msgHint.textContent = "Tipp: Ctrl+Enter = küldés.";
       chatTitle.textContent = currentThreadLabel || "Beszélgetés";
+      document.getElementById("hide-thread").classList.remove("hidden");
 
       // Beszélgetés: (én -> szakember) vagy (szakember -> én)
       // Ehhez az kell, hogy a szakember válasznál a from_visitor_id = saját user.id, to_user_id = a látogató user.id legyen.
       try{
-        const { data, error } = await supabase
-          .from("szakember_messages")
-          .select("id, to_user_id, from_visitor_id, message, created_at, is_read")
-          .or(
-            `and(from_visitor_id.eq.${me.id},to_user_id.eq.${targetUid}),and(from_visitor_id.eq.${targetUid},to_user_id.eq.${me.id})`
-          )
-          .order("created_at", { ascending: true })
-          .limit(200);
+        const { data, error } = await supabase.rpc("sp360_visible_messages",{p_other:targetUid,p_limit:300});
 
         if (error){
           showError("Nem tudtam lekérni az üzeneteket. (RLS/policy beállítás szükséges)");
@@ -551,7 +544,7 @@
           return;
         }
 
-        renderMessages(data || []);
+        renderMessages((data || []).slice().reverse());
 
         if (me?.id && targetUid){
           await markThreadRead(targetUid);
@@ -562,6 +555,7 @@
       }
     }
 
+    document.getElementById("hide-thread").onclick=async()=>{if(!targetUid||!confirm("Törlöd ezt a beszélgetést a saját fiókodból? A másik fél példánya megmarad."))return;const r=await supabase.rpc("sp360_hide_messages",{p_other:targetUid});if(r.error){showError("A beszélgetés nem törölhető: "+r.error.message);return}location.href="/uzenetek.html"};
     async function sendMessage(){
       clearError();
       if (!session || !me) return;

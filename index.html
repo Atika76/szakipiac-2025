@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SzakiPiac 360 – Szakemberkeresés, tervezés és kivitelezés</title>
 
-  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Atika76/szakipiac-2025/main/logo.png" />
+  
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -165,7 +165,7 @@
   <link rel="alternate" hreflang="hu" href="https://szakipiac-2025.hu/" />
   <link rel="alternate" hreflang="en" href="https://szakipiac-2025.hu/en/" />
   <link rel="alternate" hreflang="x-default" href="https://szakipiac-2025.hu/" />
-<link rel="stylesheet" href="/360/app.css"><script defer src="/360/job-preferences-link.js"></script><script defer src="/360/config.js"></script><script defer src="/360/pricing.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<link rel="stylesheet" href="/360/app.css"><script defer src="/360/job-preferences-link.js"></script><script defer src="/360/config.js"></script><script defer src="/360/pricing.js"></script><link rel="stylesheet" href="/360/shell.css"><link rel="icon" type="image/png" href="/logo.png"></head>
 
 <body class="sp-shell-page bg-gray-50 text-gray-800"><div id="sp-site-header" data-active="home" data-legacy="true"></div><script>window.SP360_SHELL.mount();</script>
 
@@ -416,6 +416,7 @@
        - ha nincs policy / nincs login: csendben eldobja
     ========================= */
     async function trackEvent(eventType, meta = {}) {
+      if(new URLSearchParams(location.search).has('adminEmbed'))return;
       try {
         const { data: { session } } = await supaClient.auth.getSession();
         const userEmail = session?.user?.email || null;
@@ -558,6 +559,7 @@
 
     async function handleRouteChange() {
       const requestedHash = window.location.hash || "#home";
+      const embeddedAdmin=new URLSearchParams(location.search).get("adminEmbed");if(requestedHash==="#admin"&&!embeddedAdmin){location.replace("/admin360.html");return;}
       const resolvedHash = router[requestedHash] ? requestedHash : "#home";
       const loader = document.getElementById("main-loader");
 
@@ -566,6 +568,7 @@
       document.querySelectorAll(".page-content").forEach(p => p.style.display = "none");
       if (loader) loader.style.display = "none";
 
+      document.body.classList.toggle("sp-admin-embedded",resolvedHash==="#admin"&&!!embeddedAdmin);
       const activePage = document.getElementById(resolvedHash.substring(1) + "-page");
       if (activePage) activePage.style.display = "block";
 
@@ -1893,11 +1896,11 @@
           : `<span class="text-gray-500">Nincs külön csomag</span>`;
         return `
           <tr class="border-b align-top user-package-row" data-search="${escapeHtml(((displayName || "") + " " + (city || "") + " " + (u.email || "") + " " + (u.user_id || "")).toLowerCase())}">
-            <td class="p-2 max-w-0">
+            <td class="p-2">
               ${displayName ? `<div class="font-bold text-gray-900 break-words leading-tight">${escapeHtml(displayName)}</div>` : ""}
               <div class="${displayName ? "text-xs text-gray-700" : "font-semibold"} break-words leading-tight">${escapeHtml(u.email || "Nincs email")}</div>
               ${city ? `<div class="text-[11px] text-gray-500 break-words leading-tight mt-0.5">${escapeHtml(city)}</div>` : ""}
-              <div class="text-[11px] text-gray-500 break-all leading-tight mt-1">${escapeHtml(u.user_id)}</div>
+              <details class="text-xs text-gray-500"><summary>Azonosító</summary><span class="break-all">${escapeHtml(u.user_id)}</span></details>
             </td>
             <td class="p-2 text-gray-600 whitespace-normal leading-tight">${u.active_ads_count} aktív<br><span class="text-xs text-gray-500">${u.ads_count} összes</span></td>
             <td class="p-2">
@@ -1954,7 +1957,7 @@
             Nincs találat erre a keresésre.
           </div>
           <div class="overflow-x-auto border border-gray-200 rounded-lg">
-            <table class="w-full min-w-[980px] text-xs md:text-sm table-fixed">
+            <table class="w-full text-xs md:text-sm table-fixed sp-user-table">
               <colgroup>
                 <col style="width:22%">
                 <col style="width:10%">
@@ -1983,17 +1986,16 @@
 
       document.getElementById("admin-page").innerHTML = `
         <div class="bg-white p-6 rounded shadow">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-xl font-bold">Admin Panel</h2>
-            <div class="flex items-center gap-3"><a href="ar-admin.html" class="rounded-xl bg-emerald-700 px-3 py-2 text-sm font-black text-white">Ár-adatbázis szerkesztése</a><div class="text-sm text-gray-500">Bejelentkezve: <b>${session.user.email}</b></div></div>
+          <div class="flex items-center justify-between mb-4" data-admin-view="overview">
+            <h2 class="text-xl font-bold">Áttekintés</h2>
+            <div class="flex items-center gap-3"><div class="text-sm text-gray-500">Bejelentkezve: <b>${session.user.email}</b></div></div>
           </div>
 
-          ${statsHtml}
-          ${adminPackagesHtml}
+          <div data-admin-view="overview">${statsHtml}</div>
+          <div data-admin-view="users">${adminPackagesHtml}</div>
+          <div data-admin-view="jobs" id="munkafigyelo-admin"></div>
 
-          <div id="munkafigyelo-admin"></div>
-
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto" data-admin-view="ads"><h3 class="font-bold mb-3">Hirdetések kezelése</h3>
             <table class="w-full text-sm">
               <thead>
                 <tr class="bg-gray-100 text-left">
@@ -2021,6 +2023,7 @@
         </div>
       `;
 
+      const adminView=new URLSearchParams(location.search).get("adminEmbed");if(adminView)document.querySelectorAll("[data-admin-view]").forEach(el=>{el.hidden=el.dataset.adminView!==adminView});
       const adminUserSearch = document.getElementById("admin-user-search");
       if (adminUserSearch) {
         const rows = Array.from(document.querySelectorAll(".user-package-row"));
@@ -2096,6 +2099,7 @@
        9) INDÍTÁS
     ========================= */
     async function init() {
+      if(location.hash==='#admin'&&!new URLSearchParams(location.search).has('adminEmbed')){location.replace('/admin360.html');return}
       const navAuth = document.getElementById("nav-auth-section");
       const mobileNavAuth = document.getElementById("mobile-nav-auth-section");
       const loggedOutHTML = `<a href="#auth" class="text-green-600 font-bold hover:underline">Belépés</a>`;
@@ -2141,8 +2145,7 @@
 
       // Első oldalrajzolás azonnal, minden lassú művelet előtt.
       handleRouteChange();
-      renderReklam();
-      resetReklamTimer();
+      if(!new URLSearchParams(location.search).has('adminEmbed')){renderReklam();resetReklamTimer();}
 
       trackEvent("page_view", {
         page: window.location.hash || "#home",
@@ -2154,13 +2157,13 @@
       (async () => {
         try {
           const { data: { session } } = await supaClient.auth.getSession();
-          if (await hasAdmin(supaClient, session)) {
+          if (!new URLSearchParams(location.search).has("adminEmbed") && await hasAdmin(supaClient, session)) {
             supaClient.functions.invoke("manage-ad-cleanup", {
               body: { action: "delete_expired" }
             }).catch(e => console.warn("Lejárt hirdetések takarítása kihagyva:", e));
           }
           const adminLink = (session && await hasAdmin(supaClient, session))
-            ? '<a href="#admin" class="text-yellow-600 font-bold text-sm ml-2">ADMIN</a>'
+            ? '<a href="/admin360.html" class="text-yellow-600 font-bold text-sm ml-2">Adminisztráció</a>'
             : '';
 
           unreadMessageCount = session
@@ -2182,7 +2185,7 @@
             ? `<div class="flex items-center gap-2 justify-center flex-wrap">
                  <span class="text-sm font-bold truncate max-w-[145px]">${session.user.email}</span>
                  ${profileLink}
-                 ${inboxLink}
+                 ${inboxLink}<a href="/fiokom.html#inbox">Értesítéseim</a><a href="/fiokom.html#plan-catalog">Csomagjaim</a>
                  ${adminLink}
                  <button onclick="window.doLogout()" class="text-sm text-red-600 hover:underline">Kilépés</button>
                </div>`

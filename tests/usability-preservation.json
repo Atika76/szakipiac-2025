@@ -1,0 +1,22 @@
+{
+  "360/account.js": {
+    "sha256_lf": "fab6cfd8a6b21b08e9f5b6340d4f11f763c085db221a88935f18d79d20c9bc53",
+    "reason": "2026-12-12: jóváhagyott kezelhetőségi, értesítési vagy navigációs javítás"
+  },
+  "360/admin.js": {
+    "sha256_lf": "71ad5f258757929e3721af6e325e5851ff374669f3220c1ee678bd18bf7cf97d",
+    "reason": "2026-12-12: jóváhagyott kezelhetőségi, értesítési vagy navigációs javítás"
+  },
+  "360/purchases.js": {
+    "sha256_lf": "853d6f8a555ce444df330bebd481695a5493bbf48e7f5934634ad3bec318dc73",
+    "reason": "2026-12-12: jóváhagyott kezelhetőségi, értesítési vagy navigációs javítás"
+  },
+  "supabase/functions/munkafigyelo-push/index.ts": {
+    "sha256_lf": "618c48c48272c9b845e1c67c60793710895995a4eedb484b25c10c83b25e9f51",
+    "reason": "2026-12-12: jóváhagyott kezelhetőségi, értesítési vagy navigációs javítás"
+  },
+  "supabase/functions/paypal-order/index.ts": {
+    "sha256_lf": "0dd2803fe2b87c3f589705f624d39f6781312ac5601bfa962c367c62fdb89a9a",
+    "reason": "2026-12-12: jóváhagyott kezelhetőségi, értesítési vagy navigációs javítás"
+  }
+}

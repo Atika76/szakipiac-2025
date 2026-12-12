@@ -33,9 +33,9 @@
   const p=document.createElement('p');p.setAttribute('role','status');p.textContent=text('Az aktuális hozzáférés és ár betöltése…','Loading access and price…');section.append(p);
   (document.querySelector('main')||document.body).append(section);
   try{await load();const product=forApp(id);p.textContent=(['gipszkarton','burkolat','energia'].includes(id)?text('Ingyenes alapfunkciók. PRO: ','Free basic features. PRO: '):'')+label(product)+text(' · Elérhető csomagok: ',' · Included in: ')+rows.filter(p=>p.plan&&p.app_ids?.includes(id)).map(p=>p.name).join(', ')+'.';
-   const client=window.SP360?.client||(typeof supa!=='undefined'?supa:null);
-   if(client){const current=await client.auth.getSession();if(!current.error&&current.data?.session){const r=await client.rpc('sp360_access',{p_app:id});if(!r.error&&r.data?.pro)p.append(document.createTextNode(text(' Aktív hozzáférés.',' Active access.')))}}
-   if(product){const a=document.createElement('a');a.className='button';a.href='/fiokom.html?product='+encodeURIComponent(product.code)+'#plan-catalog';a.textContent=text('Hozzáférés és csomagok','Access and packages');section.append(a)}
+   const client=window.SP360?.client||(typeof supa!=='undefined'?supa:null);let owned=false;
+   if(client){const current=await client.auth.getSession();if(!current.error&&current.data?.session){const r=await client.rpc('sp360_access',{p_app:id});if(!r.error&&r.data?.pro){owned=true;p.append(document.createTextNode(text(' Aktív hozzáférés.',' Active access.')))}}}
+   if(product&&!owned){const a=document.createElement('a');a.className='button';a.href='/fiokom.html?product='+encodeURIComponent(product.code)+'#plan-catalog';a.textContent=text('Hozzáférés és csomagok','Access and packages');section.append(a)}
   }catch(e){p.textContent=e.message+text(' A helyi alapfunkciók tovább használhatók.',' Local basic features remain available.')}
  }
  async function refresh(root=document){let products;try{products=await load()}catch(e){root.querySelectorAll('[data-product-price]').forEach(n=>n.textContent=e.message);return}

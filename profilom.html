@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profilom – SzakiPiac</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  
   <script src="/360/vendor/tailwind.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
   <meta name="twitter:description" content="Belső oldal a SzakiPiac felhasználói számára." />
   <meta name="twitter:image" content="https://szakipiac-2025.hu/og-szakipiac-2025.jpg" />
   <meta name="robots" content="noindex,follow" />
-<script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"></head>
+<script defer src="/360/config.js"></script><link rel="stylesheet" href="/360/shell.css"><link rel="icon" type="image/png" href="/logo.png"></head>
 <body class="sp-shell-page text-slate-900"><div id="sp-site-header" data-active=""></div><script>window.SP360_SHELL.mount();</script>
   <header class="sp-app-toolbar sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -139,6 +139,7 @@
   const SUPABASE_URL = "https://bxtpnotswnwrbycvfypz.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Mb8TFdTfXZqemImigup9Ig_RpJhUrx8";
   const supaClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  window.SP360_SHELL.setAuthClient(supaClient);
 
   const $ = (id) => document.getElementById(id);
   let feedbackTimer = null;

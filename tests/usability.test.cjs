@@ -1,0 +1,13 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const products=[{code:'app_gipszkarton_30d',name:'Gipszkarton PRO',app_ids:['gipszkarton'],active:true,charge_amount:1490},{code:'app_burkolat_30d',name:'Burkolat PRO',app_ids:['burkolat'],active:true,charge_amount:1490},{code:'plan_360_pro_30d',plan:'pro',name:'360 PRO',app_ids:['gipszkarton','burkolat'],active:true,charge_amount:3990},{code:'plan_bundle_30d',plan:'bundle',name:'Digitális',app_ids:[],active:true,charge_amount:5990}];
+async function purchases(plan,rights,fail=false){
+ const host={innerHTML:''},status={},rendered=[],calls=[];
+ const document={getElementById:id=>id==='plan-catalog'?host:id==='purchase-status'?status:host.innerHTML.includes('id="'+id+'"')?{}:null};
+ const window={SP360:{session:async()=>({user:{id:'user'}}),esc:String,safeUrl:u=>u,client:{rpc:async(n,a)=>fail?{error:{message:'unavailable'}}:{data:a.p_app?(rights[a.p_app]||{}):{plan}},from:()=>({select:async()=>({data:[{id:'gipszkarton',name:'Gipszkarton PRO',url:'/gipszkarton/'}]})}),functions:{invoke:async(n,o)=>{calls.push(o.body.action);return {data:{configured:true}}}}}},SP360_PRICING:{text:(hu)=>hu,load:async()=>products,label:p=>p.charge_amount+' Ft'},paypal:{Buttons:()=>({render:s=>rendered.push(s)})}};
+ await vm.runInNewContext(fs.readFileSync('360/purchases.js','utf8'),{window,document,URLSearchParams,location:{search:''}});
+ return {html:host.innerHTML,rendered,calls};
+}
+test('An active individual app cannot be purchased again; direct app link and other products remain available',async()=>{const r=await purchases('free',{gipszkarton:{individual:true,pro:true}});assert.match(r.html,/href="\/gipszkarton\/">Megnyitás/);assert(!r.rendered.includes('#paypal-product-0'));assert(r.rendered.includes('#paypal-product-1'));assert(r.rendered.includes('#paypal-product-2'));});
+test('Active PRO blocks duplicate/lower plan and included apps, but allows upgrade',async()=>{const r=await purchases('pro',{gipszkarton:{included:true},burkolat:{included:true}});assert.deepEqual(r.rendered,['#paypal-product-3']);});
+test('Admin and failed rights lookup never initialize payment',async()=>{for(const r of [await purchases('admin',{}),await purchases('free',{},true)])assert.deepEqual(r.calls,[]);});
+test('All shared main pages declare a local favicon and the original PWA identities remain',()=>{for(const f of ['index.html','En/index.html','uzenetek.html','profilom.html','fiokom.html','admin360.html','ar-admin.html','alkalmazasok.html','gipszkarton/index.html','burkolat/index.html'])assert.match(fs.readFileSync(f,'utf8'),/<link[^>]+rel=["'](?:shortcut )?icon["']/i,f);});

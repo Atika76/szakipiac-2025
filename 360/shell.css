@@ -97,3 +97,29 @@ body[data-sp-context=book] .site-footer{background:transparent}
 .sp-about-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sp-about-panel{padding:26px;border:1px solid #f3f4f6;border-radius:16px;background:white;box-shadow:0 1px 3px #0f172a0d;margin-bottom:20px;min-width:0}
 .sp-about-text-link{color:#15803d;font-weight:650;text-underline-offset:3px}.sp-about-library{margin:6px 0 20px;padding:28px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:20px}.sp-about-library .sp-about-kicker{color:#15803d;margin-bottom:10px}
 @media(max-width:720px){.sp-about-page main{padding:20px 16px}.sp-about-hero{padding:24px}.sp-about-columns{grid-template-columns:1fr;gap:0}.sp-about-panel,.sp-about-card{padding:22px}.sp-about h2{font-size:23px}.sp-about-library{padding:24px}}
+
+/* Compact management views; do not make an entire page horizontally scrollable. */
+[hidden]{display:none!important}
+.sp-admin-embedded #sp-site-header,.sp-admin-embedded #header,.sp-admin-embedded #sp-site-footer,.sp-admin-embedded .sp-app-toolbar,.sp-admin-embedded #seo-service-links,.sp-admin-embedded main aside{display:none!important}
+.sp-admin-embedded main{max-width:none!important;margin:0!important;padding:0!important;min-height:0!important}
+.sp-admin-embedded main>.grid{display:block!important}
+.sp-admin-embedded .sp-user-table{width:100%;table-layout:fixed}
+.sp-admin-embedded .sp-user-table input,.sp-admin-embedded .sp-user-table select{min-width:0;width:100%;font-size:13px}
+.sp-admin-embedded .sp-user-table td{overflow-wrap:anywhere}
+.sp-admin-embedded .sp-user-table input[type=checkbox]{width:auto}
+.sp-admin-frame{display:block;background:transparent}
+.price-records{display:grid;gap:12px;margin-top:12px}
+.price-record{display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(3,minmax(120px,1fr)) minmax(100px,.65fr);gap:10px;padding:12px;border:1px solid #dbe3e7;border-radius:12px;background:#fff;align-items:start}
+.price-record label{display:block;font-size:12px;color:#475569}
+.price-record input:not([type=checkbox]){display:block;width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:6px;padding:6px;color:#1f2937;font-size:14px}
+.price-group>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.price-group b{font-size:13px}
+#messagesBox{scroll-margin-top:85px}
+@media(max-width:1050px){.price-record{grid-template-columns:repeat(2,minmax(0,1fr))}.price-record>div:first-child{grid-column:1/-1}}
+@media(max-width:1000px){.price-record{grid-template-columns:1fr}.sp-admin-embedded .sp-user-table,.sp-admin-embedded .sp-user-table tbody,.sp-admin-embedded .sp-user-table tr,.sp-admin-embedded .sp-user-table td{display:block;width:100%}.sp-admin-embedded .sp-user-table thead,.sp-admin-embedded .sp-user-table colgroup{display:none}.sp-admin-embedded .sp-user-table tr{border:1px solid #dbe3e7;margin-bottom:12px;padding:8px}.sp-admin-embedded .sp-user-table td:nth-child(3):before{content:"Hirdetési csomag"}.sp-admin-embedded .sp-user-table td:nth-child(4):before{content:"Hirdetési lejárat"}.sp-admin-embedded .sp-user-table td:nth-child(5):before{content:"Alkalmazás-hozzáférés"}.sp-admin-embedded .sp-user-table td:nth-child(6):before{content:"Állapot: "}}
+.admin-tabs button[aria-pressed=true]{background:#15803d;color:white}
+#notification-detail{width:min(640px,95vw);max-height:85vh;overflow:auto}
+#notification-detail .notification-body{white-space:pre-wrap;overflow-wrap:anywhere}
+#notification-detail dl,.panel dl{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:6px;margin:12px 0}
+#notification-detail dd,.panel dd{margin:0;overflow-wrap:anywhere}
+.panel pre,dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
