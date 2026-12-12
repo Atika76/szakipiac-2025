@@ -2,7 +2,8 @@
 'use strict';const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),out=path.resolve(process.argv[2]||path.join(root,'dist'));
 if(out===root||!out.startsWith(root+path.sep)&&!process.argv[2])throw Error('Explicit separate output directory required');
-if(out.startsWith(root+path.sep)&&out!==path.join(root,'dist'))throw Error('Do not build inside a source application directory');
+const relativeOut=path.relative(root,out).split(path.sep).join('/');
+if(out.startsWith(root+path.sep)&&out!==path.join(root,'dist')&&!/^\.sp360-netlify-[A-Za-z0-9]{6}\/public$/.test(relativeOut))throw Error('Do not build inside a source application directory');
 if(fs.existsSync(out)&&fs.readdirSync(out).length)throw Error('Output already contains files; choose a fresh empty directory. Nothing deleted.');
 fs.mkdirSync(out,{recursive:true});const folders=new Set(['360','ajanlat','burkolat','gipszkarton','energia','kivitelezes','eszkozok','napi-asszisztens','tudastar','En','kalkulator','kivitelezes-pro','docs']);
 const extensions=new Set(['.html','.js','.css','.json','.png','.jpg','.jpeg','.svg','.webmanifest','.pdf','.docx','.csv','.wasm','.xml']);const special=new Set(['CNAME','.nojekyll','_redirects','robots.txt']);const manifest=[];

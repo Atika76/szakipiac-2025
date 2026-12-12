@@ -7,3 +7,5 @@ tests/local-results/
 supabase/.temp/
 __pycache__/
 *.log
+
+.sp360-netlify-*/

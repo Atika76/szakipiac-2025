@@ -11,10 +11,10 @@ function fixture(){
 }
 test('Netlify rebuild publishes fresh output and preserves the previous build',()=>{
  const root=fixture();build(root);fs.writeFileSync(path.join(root,'dist/stale.js'),'old');
- const before=new Set(fs.readdirSync(path.dirname(root)));build(root);
+ const before=new Set(fs.readdirSync(root));build(root);
  assert.deepEqual(fs.readdirSync(path.join(root,'dist')),['index.html']);
- const staging=fs.readdirSync(path.dirname(root)).find(x=>x.startsWith('.sp360-netlify-')&&!before.has(x));
- assert.equal(fs.readFileSync(path.join(path.dirname(root),staging,'previous-public/stale.js'),'utf8'),'old');
+ const staging=fs.readdirSync(root).find(x=>x.startsWith('.sp360-netlify-')&&!before.has(x));
+ assert.equal(fs.readFileSync(path.join(root,staging,'previous-public/stale.js'),'utf8'),'old');
 });
 test('Failed fresh build leaves the published directory unchanged',()=>{
  const root=fixture();fs.mkdirSync(path.join(root,'dist'));fs.writeFileSync(path.join(root,'dist/index.html'),'working');
