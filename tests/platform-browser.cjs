@@ -19,6 +19,27 @@ await g.locator('#addL').click();await g.waitForFunction(()=>document.querySelec
  await check('Offline reload keeps original planner engines and saved project',async()=>{await context.setOffline(true);await g.reload();await tile.reload();await g.locator('#metrics').waitFor();assert.match(await g.locator('#metrics').innerText(),/19 m²/);assert(await tile.evaluate(()=>document.scripts.length>1));assert(await g.evaluate(()=>!!localStorage.getItem('drywall.project.v2')));await context.setOffline(false)});
  await check('Updating drywall cannot delete tile cache or saved project',async()=>{await g.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/gipszkarton/service-worker.js'));const before=await tile.evaluate(()=>caches.keys());await g.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open('sp360-update-proof',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,t=db.transaction('projects','readwrite');t.objectStore('projects').put({name:'Megőrzendő projekt'},'proof');t.oncomplete=()=>{db.close();resolve(true)}}}));version='sp360-test-update-v2';await g.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/gipszkarton/');await r.update()});await g.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration('/gipszkarton/')).waiting);await g.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/gipszkarton/');r.waiting?.postMessage({type:'SP360_ACTIVATE'})});await g.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('sp360:gipszkarton:sp360-test-update-v2')&&keys.filter(k=>k.startsWith('sp360:gipszkarton:')).length===1});const after=await tile.evaluate(()=>caches.keys());assert(before.filter(k=>k.startsWith('sp360:burkolat:')).every(k=>after.includes(k)));assert(await g.evaluate(()=>!!localStorage.getItem('drywall.project.v2')));const preserved=await g.evaluate(()=>new Promise(resolve=>{const r=indexedDB.open('sp360-update-proof');r.onsuccess=()=>{const db=r.result,q=db.transaction('projects').objectStore('projects').get('proof');q.onsuccess=()=>{db.close();resolve(q.result)}}}));assert.equal(preserved.name,'Megőrzendő projekt')});
  await check('Book V12 opens without account; energy and daily assistant open on mobile',async()=>{for(const u of ['/tudastar/','/energia/','/napi-asszisztens/']){await page.goto(origin+u);await page.waitForLoadState('domcontentloaded');assert((await page.locator('body').innerText()).length>100);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),u)}await page.goto(origin+'/tudastar/');await page.waitForTimeout(300);assert.match(await page.locator('body').innerText(),/Kőműves|mester|Mester/)});
+ await check('Energy Advisor keeps its dark theme and calculates in the shared site and embed',async()=>{
+  for(const [route,w] of [['/energia/',1366],['/energia/',360],['/energia/embed.html',360]]){
+   await page.setViewportSize({width:w,height:800});
+   await page.goto(origin+route);
+   const background=await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundImage);
+   assert.match(background,/linear-gradient.*rgb\(10, 33, 71\)/,route+' dark background');
+   if(route==='/energia/'){
+    const cloud=page.locator('.sp360-cloud').first();
+    await cloud.waitFor({state:'visible'});
+    assert.equal(await cloud.evaluate(el=>getComputedStyle(el).backgroundColor), 'rgba(255, 255, 255, 0.06)');
+    await page.locator('#homeGoCalc').click();
+   }
+   await page.fill('#annualCostNow','500000');
+   await page.fill('#area','120');
+   await page.locator('#btnCalcRun').click();
+   assert.match(await page.innerText('#resultBox'),/Ft/);
+   assert.doesNotMatch(await page.innerText('#resultBox'),/NaN|Infinity/);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow');
+  }
+  await page.setViewportSize({width:390,height:844});
+ });
  await check('Existing marketplace, English page and original quote/project tools boot on mobile',async()=>{
   for(const u of ['/index.html#home','/index.html#feltoltes','/kalkulator.html','/kivitelezes-pro.html','/En/index.html']){await page.goto(origin+u);await page.waitForTimeout(250);const text=await page.locator('body').innerText();if(text.length<=100)console.error('SHORT PAGE',u,text);assert(text.length>100,u);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),u+' mobile overflow')}
   await tile.setViewportSize({width:390,height:844});assert(await tile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'tile mobile overflow');

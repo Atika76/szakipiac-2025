@@ -33,8 +33,7 @@ const APP_SHELL_URLS = [
   '/kalkulator.html',
   '/kivitelezes-pro.html',
   '/icon-192.png',
-  '/icon-512.png',
-  '/logo.png'
+  '/icon-512.png'
 ];
 
 self.addEventListener('install', event => {

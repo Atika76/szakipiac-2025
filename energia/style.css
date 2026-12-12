@@ -17,13 +17,36 @@
 }
 
 *{box-sizing:border-box}
-html,body{height:100%}
-body{
+html{height:100%}
+/* A közös SzakiPiac-keret világos oldalhátterét csak itt írjuk felül. */
+body, html body.sp-shell-page{
+  min-height:100%;
   margin:0;
   font-family:var(--font);
   color:var(--text);
   background: linear-gradient(140deg, #0a2147 0%, #0b1530 35%, #201a4f 100%);
 }
+
+/* A közös fejléc és lábléc megtartja a saját világos témáját. */
+#sp-site-footer{position:relative; background:var(--sp-paper,#f7fafc)}
+.wrap .sp360-cloud{
+  color:var(--text);
+  background:var(--card);
+  border-color:var(--stroke);
+  overflow-wrap:anywhere;
+}
+.sp360-cloud h2{margin-top:0; font-size:1.2rem}
+.sp360-cloud .row-actions{display:flex; flex-wrap:wrap; gap:10px}
+.sp360-cloud :is(a,button){
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 14px; border-radius:14px; border:1px solid var(--stroke);
+  background:var(--btn); color:var(--text); font:inherit;
+  text-decoration:none; cursor:pointer;
+}
+.sp360-cloud :is(a,button:enabled):hover{background:var(--btn2)}
+.sp360-cloud button:disabled{color:var(--muted); cursor:not-allowed}
+.wrap :is(input,select){color-scheme:dark}
+.wrap input::placeholder{color:var(--muted)}
 
 .bg{
   position:fixed; inset:0;
@@ -56,7 +79,22 @@ body{
 .brandTitle{font-weight:800; letter-spacing:0.2px}
 .brandSub{font-size:13px; color:var(--muted)}
 
-.nav{display:flex; gap:10px; align-items:center}
+.nav{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+.brand .logo{flex-shrink:0}
+@media(max-width:1120px){
+  .topbar{flex-direction:column; align-items:stretch; gap:12px}
+  .topbar .nav{justify-content:flex-start}
+}
+@media(max-width:620px){
+  .topbar{padding:12px 14px}
+  .topbar .nav{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+  .topbar .nav .navBtn{display:grid; place-items:center; min-height:44px; padding:8px 4px; font-size:14px}
+  .topbar #btnPro{grid-column:1/-1}
+  .wrap :is(.grid2,.grid3,.hero)>*{min-width:0}
+  .wrap .hero h1{font-size:clamp(28px,8.5vw,40px); overflow-wrap:anywhere}
+  .wrap :is(.btn,.chipBtn){min-height:44px}
+  .sp360-cloud .row-actions>*{flex:1 1 100%}
+}
 .navBtn{
   border:1px solid rgba(255,255,255,0.12);
   background: rgba(255,255,255,0.06);
